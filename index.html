@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#090b0e">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Stafford Kitchens">
+<link rel="manifest" href="manifest.webmanifest" id="sk-manifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Stafford Kitchens</title>
+<style>
+/* Stafford Kitchens front page (SK_FRONT_V1_20261217, Claude). Black and gold, one screen: the logo, one line of status, one button at most. */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#090b0e;color:#e6eaee;font:400 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom))}
+#sk-front{width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.sk-logo{width:min(64vw,250px);aspect-ratio:1;border-radius:28px;border:2px solid #c8962f;box-shadow:0 0 0 1px #3a2f12,0 18px 50px #000,0 0 60px #e9b54822;overflow:hidden;position:relative;background:#06070b}
+.sk-logo img{width:100%;height:100%;display:block}
+.sk-logo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff26 50%,transparent 65%);transform:translateX(-120%);animation:sk-sheen 2.6s ease-in-out infinite}
+@keyframes sk-sheen{0%,35%{transform:translateX(-120%)}75%,100%{transform:translateX(120%)}}
+@media (prefers-reduced-motion:reduce){.sk-logo::after{animation:none;display:none}}
+#sk-status{margin:0;min-height:1.5em;color:#9da9b5}
+#sk-status strong{color:#e9b548;font-weight:600}
+.sk-btn{appearance:none;width:100%;border:0;border-radius:14px;padding:16px 18px;font-family:inherit;font-weight:700;font-size:18px;line-height:1.2;background:linear-gradient(180deg,#f1c765,#c8962f);color:#14100a;cursor:pointer}
+.sk-btn:active{filter:brightness(.9)}
+.sk-btn:focus-visible,.sk-link:focus-visible,.sk-input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sk-link{appearance:none;background:none;border:0;color:#e9b548;font:inherit;text-decoration:underline;padding:10px;cursor:pointer}
+.sk-input{width:100%;padding:14px;border-radius:12px;border:1px solid #2a313a;background:#14181e;color:#e6eaee;font:inherit}
+.sk-help{margin:0;color:#9da9b5;font-size:15px}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<main id="sk-front">
+  <div class="sk-logo"><img src="icon-512.png" alt="Stafford Kitchens" width="512" height="512"></div>
+  <p id="sk-status" role="status" aria-live="polite">Opening…</p>
+  <div id="sk-actions" hidden></div>
+</main>
+<script>
+(function () {
+  'use strict';
+  // What this page does, in order:
+  //  1. Finds this phone's set-up code. It is put on the phone once, from the set-up link Brendan gives out. The code is NOT written in this
+  //     page: only its fingerprint is (ALLOWED), so this public page tells nobody where the app's server is, and a made-up link from
+  //     somebody else can never point the app at a different server.
+  //  2. In a browser tab it offers Install. Opened from the home screen it goes straight on.
+  //  3. Asks the app's server (Apps Script) for the newest screens and shows them. A copy is kept on the phone so the app still opens
+  //     with no signal. Every update is published in Apps Script exactly as before; nothing here needs touching.
+  var ALLOWED = ["d58c244238ee7a9826f7a2ed93c1e9f78671d4257c0fe866729570c4d3b76e80"];
+  var KEY = 'sk-shell-k', PAGE_CACHE = 'sk-shell-page-v1', PAGE_URL = 'page.json';
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var standalone = (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches)) || navigator.standalone === true;
+  var statusEl = document.getElementById('sk-status'), actions = document.getElementById('sk-actions');
+  var installEvent = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvent = e; var b = document.getElementById('sk-install'); if (b) b.dataset.ready = '1'; });
+
+  function say(html) { statusEl.innerHTML = html; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function show(html) { actions.innerHTML = html; actions.hidden = !html; }
+  function stored() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function store(k) { try { localStorage.setItem(KEY, k); } catch (e) {} }
+  function sha(text) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    });
+  }
+  function allowed(k) {
+    if (!/^[A-Za-z0-9_-]{8,200}$/.test(k || '')) return Promise.resolve(false);
+    return sha(k).then(function (h) { return ALLOWED.indexOf(h) >= 0; }).catch(function () { return false; });
+  }
+  // A pasted set-up link or a bare code both work.
+  function codeFrom(text) {
+    var t = String(text || '').trim(), m = /[?&#]k=([A-Za-z0-9_-]{8,200})/.exec(t);
+    return m ? m[1] : t;
+  }
+  function readPage() {
+    if (!window.caches) return Promise.resolve(null);
+    return caches.open(PAGE_CACHE).then(function (c) { return c.match(PAGE_URL); }).then(function (r) { return r ? r.json() : null; })
+      .then(function (p) { return p && p.v && p.html ? p : null; }).catch(function () { return null; });
+  }
+  function writePage(p) {
+    if (!window.caches) return Promise.resolve();
+    return caches.open(PAGE_CACHE).then(function (c) { return c.put(PAGE_URL, new Response(JSON.stringify(p), { headers: { 'content-type': 'application/json' } })); }).catch(function () {});
+  }
+  function timeout(promise, ms) {
+    return new Promise(function (resolve, reject) { var t = setTimeout(function () { reject(new Error('timeout')); }, ms); promise.then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); }); });
+  }
+  // Hand the whole page over to the app's screens. The few lines added to the top keep it an installable app with our icon.
+  function render(html) {
+    var head = (isIOS ? '' : '<link rel="manifest" href="manifest.webmanifest">') +
+      '<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">' +
+      '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Stafford Kitchens"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">';
+    html = html.replace(/<meta name="theme-color"[^>]*>/i, '<meta name="theme-color" content="#090b0e">').replace(/<head>/i, '<head>' + head);
+    document.open(); document.write(html); document.close();
+  }
+  function openApp(k) {
+    show(''); say('Opening…');
+    var api = 'https://script.google.com/macros/s/' + k + '/exec';
+    return readPage().then(function (kept) {
+      if (kept && navigator.onLine === false) { render(kept.html); return; }
+      var call = fetch(api, { method: 'POST', body: JSON.stringify({ token: '', method: 'GET', path: '/shell/page', body: { have: kept ? kept.v : '' } }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', redirect: 'follow', cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+      // With a copy on the phone, don't keep him waiting on a weak signal: 7 seconds, then open the copy. Without one, give it longer.
+      return timeout(call, kept ? 7000 : 30000).then(function (res) {
+        var body = res && res.status === 200 && res.body;
+        if (body && body.same && kept) { render(kept.html); return; }
+        if (body && typeof body.html === 'string' && body.html.length > 1000) { return writePage({ v: body.v, html: body.html }).then(function () { render(body.html); }); }
+        throw new Error('bad_answer');
+      }).catch(function () {
+        if (kept) { render(kept.html); return; }
+        say('<strong>No signal.</strong> The app needs a connection the first time it opens on this phone.');
+        show('<button class="sk-btn" data-sk="retry">Try again</button>');
+      });
+    });
+  }
+  function installScreen(k) {
+    if (isIOS) {
+      say('<strong>Add it to your Home Screen.</strong> Tap the Share button at the bottom of Safari, then “Add to Home Screen”.');
+      show('<button class="sk-link" data-sk="here">Open it here for now</button>');
+      return;
+    }
+    say('<strong>This phone is set up.</strong> Install the app to get it on your home screen.');
+    show('<button class="sk-btn" id="sk-install" data-sk="install"' + (installEvent ? ' data-ready="1"' : '') + '>Install Stafford Kitchens</button><p class="sk-help" id="sk-install-help" hidden>Tap the three dots at the top of Chrome, then “Add to Home screen”, then “Install”.</p><button class="sk-link" data-sk="here">Open it here for now</button>');
+  }
+  function setupScreen(message) {
+    say(message || '<strong>This phone is not set up yet.</strong> Open the set-up link Brendan sent you, or paste it here.');
+    show('<input class="sk-input" id="sk-code" placeholder="Paste the set-up link" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Set-up link"><button class="sk-btn" data-sk="setup">Set up this phone</button>');
+  }
+  var current = '';
+  function start() {
+    var fromLink = '';
+    try { fromLink = new URLSearchParams(location.search).get('k') || ''; } catch (e) {}
+    return allowed(fromLink).then(function (linkOk) {
+      if (linkOk) store(fromLink);
+      var k = linkOk ? fromLink : stored();
+      return allowed(k).then(function (ok) {
+        if (!ok) k = '';
+        // Android and computers: take the code out of the address bar once it is saved. iPhone: leave it there (and put it there), because
+        // "Add to Home Screen" remembers the address it was added from and the home-screen app has its own, empty, storage.
+        try {
+          if (isIOS) { var mf = document.getElementById('sk-manifest'); if (mf) mf.remove(); if (k && fromLink !== k) history.replaceState(null, '', location.pathname + '?k=' + k); }
+          else if (fromLink) history.replaceState(null, '', location.pathname);
+        } catch (e) {}
+        current = k;
+        if (!k) { setupScreen(fromLink ? '<strong>That set-up link is not right.</strong> Ask Brendan for the link again, or paste it here.' : ''); return; }
+        if (navigator.storage && navigator.storage.persist) { try { navigator.storage.persist(); } catch (e) {} }
+        if (!standalone) { installScreen(k); return; }
+        return openApp(k);
+      });
+    });
+  }
+  document.addEventListener('click', function (event) {
+    var b = event.target.closest && event.target.closest('[data-sk]'); if (!b) return;
+    var kind = b.dataset.sk;
+    if (kind === 'retry' || kind === 'here') { if (current) openApp(current); else start(); return; }
+    if (kind === 'setup') {
+      var k = codeFrom(document.getElementById('sk-code').value);
+      allowed(k).then(function (ok) { if (!ok) { setupScreen('<strong>That is not the right link.</strong> Paste the whole set-up link Brendan sent you.'); return; } store(k); start(); });
+      return;
+    }
+    if (kind === 'install') {
+      if (installEvent) { var e = installEvent; installEvent = null; e.prompt(); if (e.userChoice) e.userChoice.then(function (c) { if (c && c.outcome === 'accepted') { say('<strong>Installed.</strong> Open Stafford Kitchens from your home screen.'); show(''); } }); }
+      else { var help = document.getElementById('sk-install-help'); if (help) help.hidden = false; }
+    }
+  });
+  window.addEventListener('appinstalled', function () { say('<strong>Installed.</strong> Open Stafford Kitchens from your home screen.'); show(''); });
+  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
+  start().catch(function () { say('<strong>Something went wrong opening the app.</strong>'); show('<button class="sk-btn" data-sk="retry">Try again</button>'); });
+})();
+</script>
+</body></html>
