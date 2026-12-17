@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Stafford Kitchens">
 <link rel="manifest" href="manifest.webmanifest" id="sk-manifest">
 <link rel="icon" type="image/png" href="icon-192-v2.png">
-<link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-v3.png">
 <title>Stafford Kitchens</title>
 <style>
 /* Stafford Kitchens front page (SK_FRONT_V1_20261217, Claude). Black and gold, one screen: the logo, one line of status, one button at most. */
@@ -94,7 +94,7 @@ a.sk-btn{display:block;text-decoration:none;text-align:center}
   // Hand the whole page over to the app's screens. The few lines added to the top keep it an installable app with our icon.
   function render(html) {
     var head = (isIOS ? '' : '<link rel="manifest" href="manifest.webmanifest">') +
-      '<link rel="icon" type="image/png" href="icon-192-v2.png"><link rel="apple-touch-icon" href="apple-touch-icon-v2.png">' +
+      '<link rel="icon" type="image/png" href="icon-192-v2.png"><link rel="apple-touch-icon" href="apple-touch-icon-v3.png">' +
       '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Stafford Kitchens"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">';
     html = html.replace(/<meta name="theme-color"[^>]*>/i, '<meta name="theme-color" content="#090b0e">').replace(/<head>/i, '<head>' + head);
     document.open(); document.write(html); document.close();

@@ -1,6 +1,6 @@
 /* Stafford Kitchens front page: keeps the front page itself on the phone so the app still opens with no signal.
    It only ever touches this site's own few files. Calls to the app's server are never intercepted. */
-const C = 'sk-shell-v2', FILES = ['./', 'manifest.webmanifest', 'icon-192-v2.png', 'icon-512-v2.png', 'icon-maskable-512-v2.png', 'apple-touch-icon-v2.png', 'logo-1024.png'];
+const C = 'sk-shell-v3', FILES = ['./', 'manifest.webmanifest', 'icon-192-v2.png', 'icon-512-v2.png', 'icon-maskable-512-v3.png', 'apple-touch-icon-v3.png', 'logo-1024.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf('sk-shell-v') === 0 && k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
