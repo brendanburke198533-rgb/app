@@ -10,34 +10,34 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Stafford Kitchens">
 <link rel="manifest" href="manifest.webmanifest" id="sk-manifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192-v2.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
 <title>Stafford Kitchens</title>
 <style>
 /* Stafford Kitchens front page (SK_FRONT_V1_20261217, Claude). Black and gold, one screen: the logo, one line of status, one button at most. */
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:#090b0e;color:#e6eaee;font:400 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom))}
-#sk-front{width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
-.sk-logo{width:min(64vw,250px);aspect-ratio:1;border-radius:28px;border:2px solid #c8962f;box-shadow:0 0 0 1px #3a2f12,0 18px 50px #000,0 0 60px #e9b54822;overflow:hidden;position:relative;background:#06070b}
+#sk-front{width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center}
+.sk-logo{width:min(84vw,56vh,520px);aspect-ratio:1;border-radius:11%;border:4px solid #d9aa54;box-shadow:0 0 0 1px #3a2f12,0 18px 50px #000,0 0 60px #e9b54822;overflow:hidden;position:relative;background:#000}
 .sk-logo img{width:100%;height:100%;display:block}
 .sk-logo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff26 50%,transparent 65%);transform:translateX(-120%);animation:sk-sheen 2.6s ease-in-out infinite}
 @keyframes sk-sheen{0%,35%{transform:translateX(-120%)}75%,100%{transform:translateX(120%)}}
 @media (prefers-reduced-motion:reduce){.sk-logo::after{animation:none;display:none}}
-#sk-status{margin:0;min-height:1.5em;color:#9da9b5}
+#sk-status{margin:0;min-height:1.5em;color:#9da9b5;font-size:20px}
 #sk-status strong{color:#e9b548;font-weight:600}
-.sk-btn{appearance:none;width:100%;border:0;border-radius:14px;padding:16px 18px;font-family:inherit;font-weight:700;font-size:18px;line-height:1.2;background:linear-gradient(180deg,#f1c765,#c8962f);color:#14100a;cursor:pointer}
+.sk-btn{appearance:none;width:100%;max-width:400px;border:0;border-radius:14px;padding:16px 18px;font-family:inherit;font-weight:700;font-size:18px;line-height:1.2;background:linear-gradient(180deg,#f1c765,#c8962f);color:#14100a;cursor:pointer}
 a.sk-btn{display:block;text-decoration:none;text-align:center}
 .sk-btn:active{filter:brightness(.9)}
 .sk-btn:focus-visible,.sk-link:focus-visible,.sk-input:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .sk-link{appearance:none;background:none;border:0;color:#e9b548;font:inherit;text-decoration:underline;padding:10px;cursor:pointer}
-.sk-input{width:100%;padding:14px;border-radius:12px;border:1px solid #2a313a;background:#14181e;color:#e6eaee;font:inherit}
+.sk-input{width:100%;max-width:400px;padding:14px;border-radius:12px;border:1px solid #2a313a;background:#14181e;color:#e6eaee;font:inherit}
 .sk-help{margin:0;color:#9da9b5;font-size:15px}
 [hidden]{display:none!important}
 </style></head>
 <body>
 <main id="sk-front">
-  <div class="sk-logo"><img src="icon-512.png" alt="Stafford Kitchens" width="512" height="512"></div>
+  <div class="sk-logo"><img src="logo-1024.png" alt="Stafford Kitchens" width="1024" height="1024"></div>
   <p id="sk-status" role="status" aria-live="polite">Opening…</p>
   <div id="sk-actions" hidden></div>
 </main>
@@ -94,7 +94,7 @@ a.sk-btn{display:block;text-decoration:none;text-align:center}
   // Hand the whole page over to the app's screens. The few lines added to the top keep it an installable app with our icon.
   function render(html) {
     var head = (isIOS ? '' : '<link rel="manifest" href="manifest.webmanifest">') +
-      '<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">' +
+      '<link rel="icon" type="image/png" href="icon-192-v2.png"><link rel="apple-touch-icon" href="apple-touch-icon-v2.png">' +
       '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Stafford Kitchens"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">';
     html = html.replace(/<meta name="theme-color"[^>]*>/i, '<meta name="theme-color" content="#090b0e">').replace(/<head>/i, '<head>' + head);
     document.open(); document.write(html); document.close();
