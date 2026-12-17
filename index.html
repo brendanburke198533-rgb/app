@@ -27,6 +27,7 @@ body{background:#090b0e;color:#e6eaee;font:400 17px/1.45 system-ui,-apple-system
 #sk-status{margin:0;min-height:1.5em;color:#9da9b5}
 #sk-status strong{color:#e9b548;font-weight:600}
 .sk-btn{appearance:none;width:100%;border:0;border-radius:14px;padding:16px 18px;font-family:inherit;font-weight:700;font-size:18px;line-height:1.2;background:linear-gradient(180deg,#f1c765,#c8962f);color:#14100a;cursor:pointer}
+a.sk-btn{display:block;text-decoration:none;text-align:center}
 .sk-btn:active{filter:brightness(.9)}
 .sk-btn:focus-visible,.sk-link:focus-visible,.sk-input:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .sk-link{appearance:none;background:none;border:0;color:#e9b548;font:inherit;text-decoration:underline;padding:10px;cursor:pointer}
@@ -124,8 +125,18 @@ body{background:#090b0e;color:#e6eaee;font:400 17px/1.45 system-ui,-apple-system
       show('<button class="sk-link" data-sk="here">Open it here for now</button>');
       return;
     }
+    // Claude 17/12/2026: Brendan's set-up link opened in Samsung Internet (his phone's own browser), and "add to home screen" there only
+    // makes a shortcut with that browser's badge on it. Only Chrome installs it as a real app, so from any other Android browser the one
+    // button hands this same page, with the code, straight to Chrome.
+    var isAndroid = /Android/i.test(ua), realChrome = /Chrome\/\d+/.test(ua) && !/SamsungBrowser|EdgA|OPR\/|Firefox|YaBrowser|DuckDuckGo|; wv\)/i.test(ua);
+    if (isAndroid && !realChrome) {
+      var target = location.host + location.pathname + '?k=' + k;
+      say('<strong>One more tap.</strong> This has opened in your phone’s own browser. It only installs as a proper app from Chrome.');
+      show('<a class="sk-btn" id="sk-chrome" href="intent://' + esc(target) + '#Intent;scheme=https;package=com.android.chrome;end">Open in Chrome</a><button class="sk-link" data-sk="here">Open it here for now</button>');
+      return;
+    }
     say('<strong>This phone is set up.</strong> Install the app to get it on your home screen.');
-    show('<button class="sk-btn" id="sk-install" data-sk="install"' + (installEvent ? ' data-ready="1"' : '') + '>Install Stafford Kitchens</button><p class="sk-help" id="sk-install-help" hidden>Tap the three dots at the top of Chrome, then “Add to Home screen”, then “Install”.</p><button class="sk-link" data-sk="here">Open it here for now</button>');
+    show('<button class="sk-btn" id="sk-install" data-sk="install"' + (installEvent ? ' data-ready="1"' : '') + '>Install Stafford Kitchens</button><p class="sk-help" id="sk-install-help" hidden>Tap the three dots at the top of Chrome, then “Add to Home screen”, then choose “Install” (not “Create shortcut”).</p><button class="sk-link" data-sk="here">Open it here for now</button>');
   }
   function setupScreen(message) {
     say(message || '<strong>This phone is not set up yet.</strong> Open the set-up link Brendan sent you, or paste it here.');
