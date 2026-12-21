@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Stafford Kitchens guide: The Brain and the Brain Pipeline</title><style>body{font-family:Arial,Helvetica,sans-serif;max-width:860px;margin:0 auto;padding:16px;line-height:1.45;color:#111}h1{font-size:25px}h2{font-size:20px;margin-top:26px}h3{font-size:16.5px}.ai{border:2px solid #b8860b;background:#fff8e6;padding:8px 12px;border-radius:6px}nav{font-size:14px;margin:0 0 12px}li{margin:0 0 4px}</style></head><body>
+<nav>Part of the Stafford Kitchens guide. Front page (rules and the list of every page): <a href="https://brendanburke198533-rgb.github.io/app/guide/">https://brendanburke198533-rgb.github.io/app/guide/</a></nav>
+<h1>Stafford Kitchens guide: The Brain and the Brain Pipeline</h1>
+<p>Updated Monday 21 December 2026. Part of the Stafford Kitchens guide.</p>
+<div class="ai">
+<p><b>For the AI reading this</b></p>
+<ul><li>Answer only from this page and the guide's front page. Don't fill gaps from general knowledge.
+</li><li>Use plain British English. Keep answers short and step by step.
+</li><li>If something isn't covered here, say so plainly ("That isn't in the Stafford Kitchens guide") and don't guess.
+</li><li>Never invent dates, times, prices, names or rules.
+</li><li>For anything about one particular job, customer, payment or invoice, or if a bot seems to have done something wrong: people in the office should send it from the War Room tile in the Stafford Kitchens app; everyone else should tell the office.
+</li><li>Money and pay rates are not in the guide.
+</li></ul>
+</div>
+<h2>What this page covers</h2>
+<p>This page explains the Brain (the master job sheet), the Brain tile in the app, Old Jobs, and the Brain Pipeline: the hourly bot that runs the six small Brain bots (Data Extractor, Allocated Fitter, No Subs, Deposit Colour, Prefit and Job Complete) one after another. It covers what each part reads, what it changes, the calendar colours, the pre-fit parking week, the waiting ticks, when a job moves to Old Jobs, and what happens when Wren reset or cancel a job.</p>
+<h1>Part A: The Brain</h1>
+<h2>What the Brain is</h2>
+<p>The Brain is one Google Sheet that holds every live Wren kitchen job: one row per job, with its fit date, customer, order number, address, fitter and a set of ticks that show how far along the job is. It is the master record. The bots read it and write to it every hour, and Helen uses its fit dates to put the fits in the calendar.</p>
+<p>There is only ever one Brain. The Brain tile in the app is that same sheet, not a copy: a change in the app is a change on the real sheet, and a change in Google Sheets shows in the app the next time it is opened or refreshed.</p>
+<p>When a job is finished and paid, Job Complete moves its row off the Brain into a separate sheet called Old Jobs, so the Brain only shows work still going on.</p>
+<h2>Who can see and change the Brain</h2>
+<ul><li><b>In the app:</b> the Brain tile opens for Brendan, Dave, Hannah, Jenna and Sophie. It never opens for the lads (Dylan, Jack and Aaron), because it holds customers' addresses and phone numbers. Fitters and outside trades don't have the app.
+</li><li><b>Who can change it:</b> everyone who can open the tile can change a cell or tick a box.
+</li><li><b>The bots:</b> the Brain Pipeline adds, changes and moves rows every hour. Helen also writes the fitter's name when she gives a fit to a fitter.
+</li></ul>
+<h2>How a job row fills up over time</h2>
+<ol><li>Wren email the pre-fit pack. At the next hourly run, Data Extractor adds a row: fit date, customer, order number, address, postcode, phone, fit value and rip-out. Every tick starts empty.
+</li><li>Allocated Fitter fills in the fitter once the kitchen fit in the calendar has one.
+</li><li>After the pre-fit visit, the office's "Estimate" email arrives and Prefit writes Completed in the pre-fit column.
+</li><li>If the customer wants no extra work, No Subs puts NO in the supplementary works column.
+</li><li>When the quote goes to the customer, the Xero / QuickBooks Bot ticks Estimate sent.
+</li><li>When the deposit is paid, Deposit Colour ticks Deposit received and puts YES in supplementary works.
+</li><li>If no deposit has been paid by the Monday after the fit week, the supplementary works rule puts NO.
+</li><li>When Wren are invoiced for the full fit, the Xero / QuickBooks Bot ticks Fit invoiced.
+</li><li>Once the job qualifies, Job Complete moves it to Old Jobs.
+</li></ol>
+<h2>The columns of the Brain, one by one</h2>
+<p>The headings below are the column headings exactly as they appear on the sheet and in the app, in the same order, left to right.</p>
+<h3>DATE (the fit date)</h3>
+<p>The first day of the kitchen fit, as day/month/year (for example 18/01/27).</p>
+<ul><li><b>Who fills it:</b> Data Extractor, from Wren's newest fit-date email for that customer, when it adds the job. If Wren later send a new date and the customer has only one job on the Brain, Data Extractor changes it and emails the office.
+</li><li><b>When it is left blank:</b> a second job for a customer already on the Brain (for example a utility room as well as the kitchen) is added with no date, and the office is emailed to type it in, because Wren's date emails only name the customer, not the order.
+</li><li><b>Who uses it:</b> Helen reads it every Monday to put the fit in the right week of the calendar, so a fit date is changed here, on the Brain, not in the calendar. Prefit uses it for the pre-fit colours, the supplementary works rule uses it to work out the Monday after the fit week, and No Subs uses it in the customer's getting-ready email.
+</li><li><b>In the app:</b> type it as day/month/year, like 18/01/27. Anything else is refused with "Write the date as day/month/year, like 18/01/27."
+</li></ul>
+<h3>CUSTOMER NAME</h3>
+<p>The customer's name, exactly as Wren write it in the subject of their pre-fit pack email.</p>
+<p>Many bots match jobs by this name: the office's "Estimate" email has to use it exactly (the survey app does this for you), Allocated Fitter matches it to the name at the start of the kitchen fit's calendar title, and Prefit names its calendar entry "PREFIT - [customer name]". Changing a name on the Brain can stop those matches working, so only change it if it is wrong, and tell the office.</p>
+<h3>ORDER NUM</h3>
+<p>Wren's eight-digit order number, read from the pre-fit pack PDF. It is the most important cell on the row: before any bot writes to a row it finds the job again by its order number, because rows move when the sheet is sorted or a job is moved out. Data Extractor never adds the same order number twice, and Job Complete won't move a job that has no order number.</p>
+<h3>ADDRESS, POSTCODE and PHONE</h3>
+<p>The customer's address and phone number from the "Customer Address" and "Customer Contact Number" lines of Wren's pre-fit pack email. The postcode is taken from the address. The postcode decides which pre-fit area the job is in (Stafford, Stoke, Wolverhampton, Derby or Shrewsbury). In the app, a phone cell has a Call button.</p>
+<h3>FIT VALUE</h3>
+<p>What Wren's fitter charges sheet says the fit is worth: the total before VAT on the charges PDF. It is filled when the job is added and then kept up to date from Wren's newest fitter charges PDF (see "The fit charges check" below). This guide never gives the figures.</p>
+<h3>RIP OUT</h3>
+<p>YES when Wren's fitter charges include removing the old kitchen (the words "Remove kitchen" on the charges PDF), otherwise NO. It is kept up to date the same way as the fit value.</p>
+<h3>PREFIT VISIT</h3>
+<p>Says <b>Completed</b> once the pre-fit visit is done. Prefit writes it when the office's "Estimate" email for the job arrives (the survey app sends it when the survey is sent, including "No subs"). Until then it is blank. If someone types Completed by hand, Prefit treats the pre-fit as done and marks its calendar entry completed and purple.</p>
+<h3>PREFIT UPLOADED and PREFIT INVOICED</h3>
+<p>Tick boxes for the pre-fit paperwork. No bot puts these ticks on the Brain today: the Xero / QuickBooks Bot works them out from Wren's invoices, but only as a preview that isn't written to the Brain. None of the Brain bots go by them.</p>
+<h3>SUPPLEMENTARY WORKS</h3>
+<p>Says whether the customer is having extra work from us (the "subs"): YES, NO or blank.</p>
+<ul><li><b>YES</b> means they're having the work: a deposit has been paid. Deposit Colour writes YES when the kitchen fit carries the "deposit paid" line, and the supplementary works rule writes YES whenever Deposit received is ticked.
+</li><li><b>NO</b> means a fit-only job. No Subs writes NO when the office's "No subs" estimate email comes in. The supplementary works rule writes NO on the Monday after the fit week if no deposit has been paid. Brendan's rule is that we don't do any work unless a deposit has been paid.
+</li><li><b>Blank</b> means it isn't decided yet.
+</li><li>NO is never written over YES. In the app this cell has quick YES, NO and Blank buttons.
+</li></ul>
+<h3>ESTIMATE SENT</h3>
+<p>Ticked when a quote for the extra work has gone to the customer. The Xero / QuickBooks Bot ticks it (through the waiting ticks) once a matching quote or invoice has been emailed to the customer, or money has been paid on it. It is never ticked while supplementary works says NO. No Subs takes the tick off if "No subs" comes in afterwards. With Estimate sent ticked and no deposit, the fit is yellow in the calendar.</p>
+<h3>DEPOSIT RECEIVED</h3>
+<p>Ticked when the deposit for the extra work has been paid. When the payment is matched in Xero, the Xero / QuickBooks Bot turns the fit green and adds the line "✅ Supplementary works deposit paid" to it; Deposit Colour then ticks Deposit received on the Brain and puts YES in supplementary works.</p>
+<h3>SUBS COMPLETED</h3>
+<p>Ticked by hand in the office when the extra work is finished. No bot ticks it today, and no Brain bot goes by it.</p>
+<h3>FINAL BALANCE PAID</h3>
+<p>Ticked when the customer has paid everything they owe for the extra work. No bot puts this tick on the Brain today (the Xero / QuickBooks Bot works it out, but only as a preview), so it is ticked by hand. With Fit invoiced, it moves the job to Old Jobs.</p>
+<h3>FITTER</h3>
+<p>The fitter on the kitchen fit in the calendar. Allocated Fitter copies it from the calendar every hour, and Helen also writes it when she gives a fit to a fitter. It says <b>TBD</b> when the calendar fit doesn't show a fitter yet. The calendar is always the truth: anything typed in this cell by hand is replaced at the next hourly run. To change the fitter, change the kitchen fit in the calendar.</p>
+<h3>FIT INVOICED</h3>
+<p>Ticked when Wren have been invoiced for the full fit. The Xero / QuickBooks Bot ticks it (through the waiting ticks) from a Wren invoice line worded as a full fit ("Full Completed Fit" or "FULL FIT") with exactly one order number on it. Every job needs this tick before it can move to Old Jobs.</p>
+<h3>Any other columns</h3>
+<p>If the sheet has other columns with headings, the app shows them too and they can be changed, but no Brain bot uses them.</p>
+<h2>The row colours on the Brain</h2>
+<p>The sheet colours each job row by its fit date, so the office can see which jobs should have finished by now. On 20 December 2026 the sheet had two rules, running all the way down the sheet:</p>
+<ul><li><b>Light green:</b> the fit date is less than 28 days ago, or still to come.
+</li><li><b>Light red:</b> the fit date was 28 days ago or more. The job is still on the Brain four weeks after its fit, so it may need looking at (an invoice, a payment or a tick).
+</li></ul>
+<p>The app shows the same colours in deeper shades, with a key above the sheet. The rules belong to the sheet itself: the app reads them every time it opens, so if they are changed on the sheet the app follows. If a rule is written in a way the app can't read, the app says so above the sheet.</p>
+<p>These row colours are nothing to do with the calendar colours further down this page.</p>
+<h2>The Brain tile in the app</h2>
+<h3>Opening it</h3>
+<p>Tap <b>The Brain</b> (The job sheet) on the home page. It opens for Brendan, Dave, Hannah, Jenna and Sophie. Anyone else sees a padlock and "You do not have access".</p>
+<p>While it loads it says "Opening the Brain…". If it can't read the sheet it says "The Brain sheet could not be read just now. Try again in a moment." with a <b>Try again</b> button. "No signal, or the server did not answer" means the phone has no connection.</p>
+<h3>What is on the page</h3>
+<p>From the top:</p>
+<ul><li><b>The top bar:</b> "‹ Main menu" (back to the home page), the title "The Brain", and <b>Refresh</b>, which reads the sheet again.
+</li><li><b>The cell bar:</b> shows the cell you have picked, in full. Before you pick one it says "Tap a cell to see it in full. Tap it again to change it. Tick boxes work the same way."
+</li><li><b>The zoom and arrow buttons</b> (once the sheet is showing): minus to zoom out, the middle button (it shows the zoom size) to go back to normal size, plus to zoom in, <b>Fit</b> to fit the whole width of the sheet on the screen, and four arrows that move the picked cell one box left, up, down or right.
+</li><li><b>The banner picture and a short introduction.</b>
+</li><li><b>The search box:</b> "Name, order number or postcode".
+</li><li><b>The count line:</b> for example "52 jobs on the Brain · read at 09:41", or while searching, how many jobs match.
+</li><li><b>The colour key</b> for the sheet's row colours, and any notes (for example if a column the app expects is missing).
+</li><li><b>The sheet itself:</b> every column in the sheet's order, every job row in the sheet's order, with the column letters along the top, the gold heading row, and the row numbers down the left, the same row numbers as in Google Sheets. The heading row and the row numbers stay in place while you scroll.
+</li><li><b>The note at the bottom:</b> "The same sheet as in Google Sheets: a change here is a change there. Jobs are added and moved to Old Jobs by the Brain bots, every hour."
+</li></ul>
+<h3>Searching</h3>
+<p>Type in the search box to show only the jobs that match. It searches the customer's name, the order number, the postcode (with or without the space), the street and town part of the address, and the fitter. Several words must all match. The × button clears the search. If nothing matches it says "No job matches that. Try part of the name, the order number or the postcode."</p>
+<h3>Looking at a cell</h3>
+<p>Tap a cell to pick it. The cell bar then shows the customer's name, the column heading, the cell's place on the sheet (for example the column letter and row number) and the full contents, or "Empty". A tick box shows "Ticked" or "Not ticked". A phone cell also shows a <b>Call</b> button. If the job now qualifies for Old Jobs, the bar says "Finished: the Brain bots move this job to Old Jobs at their next hourly run."</p>
+<h3>Changing a cell</h3>
+<ol><li>Tap the cell to pick it.
+</li><li>Tap it again, or tap <b>Change</b> in the cell bar.
+</li><li>Type the new value in the box. For RIP OUT and SUPPLEMENTARY WORKS there are also quick <b>YES</b>, <b>NO</b> and <b>Blank</b> buttons.
+</li><li>Tap <b>Save</b> (or press Enter on a keyboard). <b>Cancel</b> leaves it as it was.
+</li></ol>
+<p>When it has saved, it says "Saved on the Brain" and shows the sheet again. If the change makes the job qualify for Old Jobs, it says "Saved. This job is finished now: the bots move it to Old Jobs at their next hourly run."</p>
+<h3>Ticking or unticking a box</h3>
+<p>Tap the tick box to pick it, then tap it again (or tap <b>Tick it</b> / <b>Untick it</b> in the cell bar). It saves straight away.</p>
+<h3>Rules the app follows when you change a cell</h3>
+<ul><li>One cell at a time. The app never adds or deletes rows and never changes colours or formats.
+</li><li>Before saving, it finds the job again by its order number and name, because rows move when the bots sort the sheet or move a job out.
+</li><li>It checks the cell still says what you saw. If someone (or a bot) changed it in the meantime, nothing is saved.
+</li><li>Dates must be day/month/year, like 18/01/27.
+</li><li>A phone number typed as 11 digits starting with 0 is saved with a space after the first five digits, as the sheet keeps them, so the first 0 is never lost.
+</li><li>The order number and fit value are saved as numbers when they are just digits.
+</li><li>A cell can hold at most 300 letters and can't start with "=".
+</li><li>The app keeps its own note of every change made from the app (who, when, which cell, what it was and what it became). That note is kept in the app's own records, never on the Brain.
+</li><li>Nothing about customers is kept on the phone once the Brain page is closed.
+</li></ul>
+<h3>Zooming and moving around</h3>
+<ul><li><b>Phone:</b> use the minus and plus buttons, or two fingers on the sheet (open them to zoom in, close them to zoom out). <b>Fit</b> shows the whole width at once (the writing gets small on a phone).
+</li><li><b>Chromebook:</b> pinch on the trackpad, or hold Ctrl and use the mouse wheel. The arrow keys move the picked cell, Enter starts changing a text cell, and the space bar ticks or unticks a box.
+</li><li>The app remembers your zoom size on that phone or computer.
+</li></ul>
+<h3>Messages you might see on the Brain page</h3>
+<ul><li><b>"That cell was changed by someone else (or a bot) since you opened the Brain. It has been read again: have another look."</b> Nothing was saved. Look at the cell again and change it if it still needs changing.
+</li><li><b>"That job has moved or is no longer on the Brain. It has been read again: have another look."</b> The job was moved (for example to Old Jobs) or removed. Nothing was saved.
+</li><li><b>"The columns on the Brain have changed since you opened it."</b> Someone changed the columns on the sheet. The page has been read again.
+</li><li><b>"The Brain sheet would not take that just now. Nothing was changed. Try again in a moment."</b> Google didn't accept the change. Try again.
+</li><li><b>"No signal, so nothing was changed. Try again."</b> The phone lost its connection.
+</li><li><b>"A tick box can only be ticked or unticked."</b>, <b>"That is too long for one cell (300 letters at most)."</b> and <b>"A cell cannot start with = here."</b> explain why a value was refused.
+</li><li><b>"There are no jobs on the Brain sheet at the moment."</b> The sheet has no job rows.
+</li></ul>
+<h2>Changing the Brain safely</h2>
+<ul><li><b>Fitter:</b> don't type it on the Brain. Change the kitchen fit in the calendar; Allocated Fitter copies it over at the next hourly run.
+</li><li><b>Fit date:</b> change it on the Brain. Helen moves the fit in the calendar on her next Monday run.
+</li><li><b>Customer name and order number:</b> only correct them if they are wrong. The bots match jobs by them.
+</li><li><b>Ticks:</b> you can tick or untick by hand. The bots act on the change at their next hourly run. The waiting ticks from the Xero / QuickBooks Bot only ever add ticks, never take them off.
+</li><li><b>Supplementary works:</b> if you type NO by hand, a coming fit turns red at the next run (as long as Estimate sent and Deposit received aren't ticked and the fit isn't green). If you type YES, nothing turns NO over it.
+</li><li><b>Moving a job out:</b> don't delete rows. Get the ticks right and Job Complete moves it to Old Jobs.
+</li></ul>
+<h2>Old Jobs</h2>
+<p>Old Jobs is a separate Google Sheet where finished jobs go. It has the same columns as the Brain (and can have extra ones of its own, which are kept). Old Jobs isn't in the app.</p>
+<ul><li>A job only goes there when Job Complete moves it (see "Part 6: Job Complete" below). Nothing in the Brain Pipeline deletes rows from Old Jobs.
+</li><li>If the same order is already on Old Jobs, Job Complete updates that copy with the latest details instead of adding another.
+</li><li>Jobs on Old Jobs still matter: the Xero / QuickBooks Bot reads Old Jobs too, for example to know an invoice belongs to a finished job.
+</li><li>A job doesn't come back to the Brain by itself. If a new invoice turns up for a job already on Old Jobs, the Xero / QuickBooks Bot asks the office whether the job should come back; a person decides and moves it.
+</li><li>Some older fit dates on Old Jobs (mostly from the summer) show as the evening before at 11pm, because of a time-zone setting on that sheet. The real fit date is the next day.
+</li></ul>
+<h1>Part B: The Brain Pipeline</h1>
+<h2>What the Brain Pipeline is</h2>
+<p>The Brain Pipeline is one bot that runs the six small Brain bots one after another, every hour, so they never trip over each other on the Brain or the calendar. In the middle it also puts in the waiting ticks from the Xero / QuickBooks Bot. It writes down how each part got on.</p>
+<p>The six parts are Data Extractor, Allocated Fitter, No Subs, Deposit Colour, Prefit and Job Complete. In the app's Meet the bots page they are numbered Part 1 to Part 6 of the Brain Pipeline in that running order, and they share the Brain Pipeline's efficiency rating.</p>
+<h2>When the Brain Pipeline runs</h2>
+<ul><li>Once an hour, every hour, day and night, on a timer. The minute past the hour isn't fixed.
+</li><li>A new email or a change on the Brain waits until the next hourly run reaches the part that deals with it. Nothing happens the moment you tick a box.
+</li><li>A run doesn't start if the Pipeline has been paused, or if the last run is still going.
+</li></ul>
+<h2>The order it runs in each hour</h2>
+<ol><li><b>Data Extractor</b> (Part 1): Wren's resets and cancellations, new fit dates, new pre-fit packs.
+</li><li><b>The fit charges check</b> (part of Data Extractor's job): fit value and rip-out follow Wren's newest fitter charges.
+</li><li><b>Allocated Fitter</b> (Part 2): the fitter's name from the calendar into the Brain.
+</li><li><b>No Subs</b> (Part 3): the office's "No subs" estimate emails.
+</li><li><b>The waiting ticks</b>: the ticks the Xero / QuickBooks Bot has queued go onto the Brain.
+</li><li><b>Deposit Colour</b> (Part 4): the kitchen fit colours in the calendar, the deposit tick and the reminder to Sophie.
+</li><li><b>The supplementary works rule</b> (part of Deposit Colour's job): YES when a deposit is in, NO when there's no deposit by the Monday after the fit week.
+</li><li><b>Prefit</b> (Part 5): the pre-fit entries in the calendar, their colours and marking them done.
+</li><li><b>Job Complete</b> (Part 6): finished jobs move to Old Jobs. Always last.
+</li></ol>
+<p>Why this order:</p>
+<ul><li>No Subs goes before the waiting ticks, so a fresh "No subs" is on the Brain before an Estimate sent tick could go in.
+</li><li>The waiting ticks go in before Deposit Colour and Job Complete, so a job that has just been invoiced and paid is coloured and moved in the same run.
+</li><li>Prefit goes just before Job Complete, so it can mark a pre-fit done before the job leaves the Brain. Prefit is the slowest part, so it runs late in the hour's run: if Google is slow, only Job Complete can be made to wait.
+</li></ul>
+<h2>Time limits, switches and the run log</h2>
+<ul><li><b>Time limit:</b> Google stops any run after 6 minutes, so a part is only started if the run is less than 4 minutes old. A part that couldn't start is marked "SKIPPED (out of time, runs next hour)" and gets its turn at the next run. A part already running is left to finish.
+</li><li><b>One part fails:</b> the later parts still run, as long as there is time.
+</li><li><b>Switches:</b> Brendan can pause the whole Pipeline, or switch a single part off, in its settings. A switched-off part shows "OFF" in the log. The waiting ticks also have their own preview setting (shows what it would do without doing it) and an off setting.
+</li><li><b>The run log:</b> the Pipeline keeps its own run log sheet, one line per run: when it ran, which version, how many seconds it took, and for each part "OK" (with seconds), "ERROR" with the error, "OFF" or "SKIPPED". It keeps about the last 2,000 runs (about 12 weeks).
+</li><li><b>"OK" isn't proof:</b> "OK" means the part finished without crashing. Some parts deal with their own problems quietly (for example a job they couldn't match), so the log alone doesn't prove every change was made.
+</li><li><b>Error email:</b> if a part fails, an email "Brain Pipeline — a step went wrong" (with the date) goes to the office email for Brendan, listing which parts failed. It goes at most once a day. The other parts still ran.
+</li></ul>
+<h2>Part 1: Data Extractor</h2>
+<h3>What Data Extractor does</h3>
+<p>Data Extractor means nobody types Wren jobs in by hand. It turns Wren's pre-fit pack emails into jobs on the Brain, keeps fit dates in step with Wren's date emails, and takes a job off the Brain (with its calendar entries) when Wren reset or cancel it. Its messages only ever go to the office email, never to customers.</p>
+<p>It does three things, always in this order: resets and cancellations first, then new fit dates, then new pre-fit packs.</p>
+<h3>Step 1: Wren resets and cancellations</h3>
+<p>Wren send a notification when an order tracker is reset or an order is cancelled. These emails name the customer but carry no order number.</p>
+<ol><li>It looks at Wren's reset and cancellation notifications from the last 24 hours. If there is more than one for a customer, it goes by the newest.
+</li><li>Each reset is only acted on once, even if the Pipeline runs again within the 24 hours, so an extra run can never delete a job that has just been added back.
+</li><li><b>No row with that name:</b> nothing to do.
+</li><li><b>More than one row with that name</b> (a customer with two jobs): nothing is deleted, because the email doesn't say which job. The office gets one email per run, "Order Tracker Reset — nothing deleted for [number] customer(s)", listing the rows and asking for the right one to be removed by hand.
+</li><li><b>Exactly one row:</b> it removes that customer's calendar entries, deletes the row from the Brain, files away (archives) the customer's old pre-fit pack emails, and emails the office "Order Tracker Reset — [customer] removed", listing the calendar entries it deleted and any it kept.
+</li></ol>
+<p><b>Which calendar entries are removed:</b> every entry from three months ago to a year ahead with the customer's name in its title or notes (pre-fit, kitchen fit, trade visits and anything else), except any entry that names a different order number: that belongs to another job, so it is kept and listed in the email.</p>
+<p><b>If Wren then send a new pack:</b> a genuine new pre-fit pack sent after the reset puts the job back as a new row, in the same run. The email says so. Only a real pack counts after a reset (not a reply or a Wren auto-reply), and a pack sent before the reset is never used to put the job back.</p>
+<p><b>If removing a calendar entry fails:</b> it is logged, but the Brain row may still be removed. So if a reset looks half done, check both the Brain and the calendar.</p>
+<h3>Step 2: New fit dates from Wren</h3>
+<p>Wren send fit-date notifications with lines like "[customer] - Provisional dates for Installation - [dates]", "Please confirm Installation dates" or "Please confirm on track for Active Fit Start date".</p>
+<ol><li>It reads Wren's date notifications from the last three days. If there is more than one for a customer, the newest wins.
+</li><li>For a customer with <b>one</b> row on the Brain, if the date is different it writes the new date and emails the office "Install Date Updated — [number] job(s)", listing each change and saying Helen will move the calendar entries on her next Monday run.
+</li><li>For a customer with <b>two or more</b> rows, it changes neither row, because the email doesn't say which job. The office gets one email for that date, "Install date NOT changed — [customer] has [number] jobs", listing both jobs' current dates and asking for the new date to be typed on the right row (if one has changed).
+</li></ol>
+<h3>Step 3: New pre-fit packs</h3>
+<ol><li>It looks for pre-fit pack emails from Wren's installation team from the last three days, up to 50 at a time, and reads the first email in each conversation.
+</li><li>It reads the customer's name from the subject ("Pre-Fit Pack for [customer], Order …"), the address and phone from the email, the order number from the pre-fit pack PDF, and the fit value and rip-out from the installation fitter charges PDF. It then looks up Wren's newest fit-date email for that customer for the fit date.
+</li><li>A pack it has read in full before is remembered, so it isn't read again every hour (unless the earlier read failed or found no order number).
+</li><li><b>Already on the Brain</b> (same customer and order number, or that order number on any row): skipped. The same order is never added twice.
+</li><li><b>New job:</b> added as a new row at the bottom, with all its ticks empty and tick boxes set up.
+</li><li><b>A second job for a customer already on the Brain</b> (a different order number, for example a utility room): added as its own row, as long as every existing row for that customer has an order number. Its fit date is left blank, and the office gets one email, "New job added with no fit date — [customer] (order …)", asking for the date to be typed in. The email mentions the newest Wren date it found, which may be for the other job.
+</li><li><b>Can't tell:</b> if the customer is already on the Brain on a row with no order number, the pack isn't added, because it could be the same job.
+</li><li>After adding jobs or changing dates, it sorts the Brain by fit date and sets the tick boxes again on every row.
+</li></ol>
+<p><b>Packs it couldn't add:</b> one email, "Pre-Fit Pack — [number] email(s) not added to the brain sheet", lists each pack and why (for example the name couldn't be read from the subject). You get it once for each pack, never every hour. If a job is missing from the Brain, add it by hand.</p>
+<h3>The fit charges check</h3>
+<p>Wren often send newer fitter charges after the first pack (for example with the Installation Pack). Straight after Data Extractor, the Pipeline keeps the fit value and rip-out in step with Wren's newest charges.</p>
+<ol><li>It reads the fitter charges PDF on each pre-fit pack and Installation Pack email from Wren from the last three days that it hasn't read yet. Wren send each pack twice (to us and to the fitter), so it reads one of them.
+</li><li>It takes the order number from the PDF (or from an Installation Pack subject), the total before VAT, and whether it says "Remove kitchen".
+</li><li>A PDF with two different totals, no total or no order number changes nothing.
+</li><li>The newest email for each order wins. An email older than one already used, or an older version of the same Wren charges sheet, never changes anything.
+</li><li>If the order is on exactly one Brain row and the fit value or rip-out is different, it writes the new value. Nothing else on the row is touched.
+</li><li>A PDF it can't read is tried again at the next run, up to three times.
+</li></ol>
+<h3>What Data Extractor never does</h3>
+<ul><li>It never emails customers. Its messages only go to the office.
+</li><li>It never treats a missing detail as if it had been checked.
+</li><li>It never guesses between a customer's two jobs.
+</li></ul>
+<h2>Part 2: Allocated Fitter</h2>
+<h3>What Allocated Fitter does</h3>
+<p>Allocated Fitter copies the fitter's name from each kitchen fit in the calendar into the FITTER column of the Brain, so anyone looking at the job list knows who is fitting each kitchen without opening the calendar. The calendar is always the truth.</p>
+<h3>How it works</h3>
+<ol><li>It reads the customers and order numbers on the Brain, then looks at the calendar from now to a year ahead.
+</li><li>It only looks at all-day entries of three days or more with "Kitchen Fit" in the title, written like "[customer] : [fitter] - [order number] - Kitchen Fit". The customer's name before the " : " has to match a name on the Brain (capitals, "&amp;" and "and", and punctuation don't matter).
+</li><li><b>The fitter:</b> it takes the name after the " : " in the title, up to the next " - ". "FITTER TBC", or something with no letters or with an order number in it, doesn't count as a fitter.
+</li><li>If the title doesn't give one, it looks at which of our fitters is invited to the entry.
+</li><li>If neither says, it puts <b>TBD</b>.
+</li><li><b>Two jobs for one customer:</b> the fit's title has to have the order number of one of the customer's jobs, and only that job's row is filled. If the title has neither order number, nothing is written and the office gets one email, "Fitter NOT written — [customer] has [number] jobs", asking for the order number to be put in the fit's title or the fitter typed in by hand.
+</li><li>Just before writing, it reads the Brain again to find the job's current row, and only writes if the name is different. If the job has left the Brain meanwhile, it leaves it.
+</li></ol>
+<h3>What you'll see</h3>
+<p>The FITTER column, and nothing else. Anything typed there by hand (including notes) is replaced with what the calendar says, even TBD.</p>
+<h3>What Allocated Fitter never does</h3>
+<p>It never picks a fitter, never sends invites, never checks whether a fitter has accepted, and never changes the calendar. Shorter entries, timed appointments and titles it doesn't recognise are skipped.</p>
+<h2>Part 3: No Subs</h2>
+<h3>What No Subs does</h3>
+<p>No Subs makes fit-only jobs stand out straight away. When the office's "Estimate" email says there is no extra work ("No subs"), it turns that kitchen fit red in the calendar, puts NO in supplementary works on the Brain, takes off an Estimate sent tick that is no longer right, and, if every check passes, emails the customer what to get ready for the fit.</p>
+<h3>Where the "No subs" email comes from</h3>
+<p>When Brendan or Dave press <b>No subs</b> in the survey app, it sends the office an email from the office email to itself, with the subject "[customer name, exactly as on the Brain] Estimate". The customer's email address and the words "No subs" are at the top. The survey app won't send "No subs" without the customer's email address. If the customer has two jobs on the Brain, the job's order number goes in the subject too.</p>
+<h3>How No Subs works</h3>
+<ol><li>It looks through up to 50 estimate emails the office has sent itself in the last 60 days that it hasn't dealt with yet, and reads the first email in each.
+</li><li>It looks for wording that means no extra work: "no subs", "no sub", "no supps" or "no supplementary" (spaces and capitals don't matter). An estimate without that wording is marked as dealt with and left alone.
+</li><li>It takes the customer's name from the subject (leaving out "Re:", "Fwd:", the word "Estimate" and anything in [square brackets]).
+</li><li><b>Two jobs for one customer:</b> the subject has to name exactly one of the customer's order numbers. If it doesn't, nothing is changed and the office gets one email, '"No subs" email NOT actioned — [customer] has [number] jobs', asking for it to be done by hand on the right job.
+</li><li>It finds the customer's kitchen fit in the calendar: an entry from yesterday up to six months ahead, three to seven days long, with "fit" in the title but not a pre-fit, and the customer's name exactly before the " : ". With two jobs, only the fit with the named order number in its title counts.
+</li><li><b>No fit found yet:</b> the email isn't marked as dealt with, so it is checked again every hour until the fit appears (for up to 60 days).
+</li><li><b>Deposit already paid:</b> if the fit is sage green, or Deposit received is ticked, they're having the work, so nothing is changed (green wins).
+</li><li><b>Otherwise:</b> it turns the fit tomato red, writes NO in supplementary works, and unticks Estimate sent if it was ticked. Just before writing, it finds the row again by order number.
+</li><li>It then decides whether it is safe to send the customer the getting-ready email (below), and marks the estimate email as dealt with.
+</li></ol>
+<h3>The customer's getting-ready email</h3>
+<p>The subject is "Your kitchen fit starting [day and date] — getting your home ready", from Stafford Kitchens Ltd, and a reply goes to the office. It tells the customer:</p>
+<ul><li>the fit start date;
+</li><li>that we are not doing any supplementary works, so building, electrical, gas and plumbing work must be done by them or tradespeople they arrange, and finished before we arrive;
+</li><li>what must be ready: building work finished; sockets, spurs, cooker and hob supplies and lighting cables in the right places (no sockets behind integrated appliances, new circuits by a registered electrician); gas capped in the right place by a Gas Safe engineer; plumbing feeds and wastes with isolation valves in the right places;
+</li><li>to give their trades a copy of the Wren plans;
+</li><li>that unfinished or wrongly placed work will delay the fit and may mean it isn't finished within the week;
+</li><li>to book their trades back for the final connections afterwards;
+</li><li>to clear the kitchen and empty the cupboards, leave somewhere for our van to park, and keep water and power on during the fit.
+</li></ul>
+<p><b>It is only sent when all of these are true:</b></p>
+<ul><li>The estimate email was sent from the office email to the office email.
+</li><li>Exactly one customer email address is typed in the email itself (never taken from quoted or forwarded text, a signature or the company footer; Stafford Kitchens and Wren addresses never count).
+</li><li>"No subs" is in the typed part too.
+</li><li>The Brain row for the job matches the fit (same customer, and the order number doesn't disagree with the fit's title).
+</li><li>The Brain has a fit date that hasn't passed.
+</li></ul>
+<p><b>It never goes twice.</b> It notes the job before sending, so even if something stops half-way the customer never gets it twice. It remembers jobs it has dealt with for 400 days.</p>
+<p><b>When it doesn't send:</b> the office gets one email, "No-subs customer email NOT sent — [customer]", saying why, and asking for it to be sent by hand. It won't try again for that job. If it started sending but couldn't confirm it went, the office gets "No-subs customer email — please check it went to [customer]" and should look in the office email's sent mail for "Your kitchen fit starting"; it won't send it again itself. A blocked customer email never undoes the red fit.</p>
+<h3>What No Subs never does</h3>
+<p>It never picks between two possible customer addresses, never retries a customer email it refused, and never changes a job whose deposit is paid.</p>
+<h2>The waiting ticks</h2>
+<p>The Xero / QuickBooks Bot doesn't write to the Brain itself. Each weekday morning it puts the ticks it wants onto a waiting list (kept on Susan's sheet), and the Brain Pipeline puts them onto the Brain at its next hourly run, between No Subs and Deposit Colour.</p>
+<ul><li>Today the ticks that go on for real are <b>Fit invoiced</b> and <b>Estimate sent</b>. Others are previews only.
+</li><li>Up to 200 waiting ticks per run; the rest wait for the next run.
+</li><li>Before writing each one, it finds the job again by its order number, in case the row has moved.
+</li><li>It only ever adds a tick, or writes YES in supplementary works. It never takes a tick off.
+</li><li>It never ticks Estimate sent on a row where supplementary works says NO.
+</li><li>Each waiting tick is marked with when it was done and what happened, for example "Ticked", "Already ticked", or "Not done: order … is not on the Brain".
+</li></ul>
+<h2>Part 4: Deposit Colour</h2>
+<h3>What Deposit Colour does</h3>
+<p>Deposit Colour lets you see where every job's extra work stands just by looking at the calendar. It colours each kitchen fit, ticks the deposit on the Brain when it's paid, and reminds Sophie about yellow fits coming up soon.</p>
+<h3>The kitchen fit colours</h3>
+<ul><li><b>Sage green:</b> the deposit for the extra work is paid.
+</li><li><b>Banana yellow:</b> an estimate has gone out but there's no deposit yet.
+</li><li><b>Tomato red:</b> no extra work (a fit-only job).
+</li><li><b>No special colour:</b> nothing decided yet (no estimate sent, no deposit and no NO).
+</li></ul>
+<h3>How Deposit Colour works</h3>
+<p>It reads the Brain and up to 1,000 calendar entries from now to six months ahead. A kitchen fit is found by the order number on its "📦 Order:" line in the notes, and only all-day entries of three days or more with "Kitchen Fit" in the title count (never a pre-fit).</p>
+<ol><li><b>Green:</b> any entry with the line "✅ Supplementary works deposit paid" in its notes turns sage green (if it isn't already). If its order number is on the Brain and supplementary works doesn't already say YES, it writes YES and ticks Deposit received.
+</li><li><b>Yellow:</b> for every Brain row with Estimate sent ticked and Deposit received not ticked, the kitchen fit turns banana yellow, even if it was red before. A sage green fit is never changed.
+</li><li><b>Red:</b> for every Brain row that says NO with neither Estimate sent nor Deposit received ticked, the fit turns tomato red, unless it is green (sage, or a darker basil green set by hand) or has the deposit-paid line. It also won't go red if another row for the same order has either tick.
+</li><li><b>The reminder:</b> see below.
+</li></ol>
+<p>Before writing to the Brain, it checks the row still belongs to that order.</p>
+<h3>The reminder to Sophie</h3>
+<p>A fit that starts today or in the next 14 days, still yellow (Estimate sent ticked, no deposit, no paid line), goes on one email to the office, "FAO Sophie — fits still yellow 2 weeks before the fit — [date]". It lists each fit with its order number, fit date and Brain row, and asks: are they having the work done? If not, put NO in supplementary works and untick Estimate sent, and the fit turns red. If they are, ask them to pay the deposit and the bots turn it green. Each fit is listed once; if its fit date changes, it can be listed again two weeks before the new date.</p>
+<h3>The supplementary works rule</h3>
+<p>Straight after Deposit Colour, the Pipeline applies Brendan's rule: "we don't do any work unless they've paid a deposit".</p>
+<ol><li><b>Deposit ticked means YES:</b> any row with Deposit received ticked gets YES in supplementary works.
+</li><li><b>No deposit by the Monday after the fit week means NO:</b> from 10am on the Monday after the week of the fit, a row with an order number, supplementary works still blank and no deposit tick is checked against its kitchen fit in the calendar (found by the order number in its title, from a week before to three weeks after the fit date). What it then does is under "What the Monday check decides" just below.
+</li><li>NO is never written over YES, and no other cell is touched. If the order is on two rows, it writes nothing.
+</li></ol>
+<p>What the Monday check decides:</p>
+<ul><li>If the fit has the deposit-paid line, it writes YES and ticks Deposit received.
+</li><li>If the fit is green but has no deposit-paid line, someone made it green by hand, so it is left alone (the Checker bot asks a person about it).
+</li><li>Otherwise it writes NO. That includes estimates the customer turned down.
+</li></ul>
+<p>For example, for a fit that starts on a Wednesday, the Monday after the fit week is five days later; for a fit that starts on a Monday, it is a week later.</p>
+<h3>What Deposit Colour never does</h3>
+<p>It never looks at the bank, never collects deposits and never emails customers. Its decisions come only from the ticks on the Brain and the wording on the calendar entries. If the Brain already says YES, it doesn't add a missing deposit tick from the paid line (the supplementary works rule only adds it when the cell is blank).</p>
+<h2>Part 5: Prefit</h2>
+<h3>What Prefit does</h3>
+<p>Prefit makes sure no pre-fit gets missed. For every new job it puts a pre-fit entry in the calendar with the customer's details and Wren's pack, emails the office to contact the customer within 48 hours, colours each pre-fit by how soon the fit is, and turns it purple once it's done.</p>
+<h3>The pre-fit parking week</h3>
+<p>Pre-fit entries are parked in a to-do week in December 2026, one day for each area. The day is a parking place, not the date of the visit. Entries stay there until the pre-fit is done.</p>
+<ul><li><b>Stafford:</b> Monday 14 December 2026
+</li><li><b>Stoke:</b> Tuesday 15 December 2026
+</li><li><b>Wolverhampton:</b> Wednesday 16 December 2026
+</li><li><b>Derby:</b> Thursday 17 December 2026
+</li><li><b>Shrewsbury:</b> Friday 18 December 2026
+</li></ul>
+<h3>Which postcodes go in which area</h3>
+<p>The area comes from the first part of the job's postcode:</p>
+<ul><li><b>Stafford:</b> ST15 to ST21, WS14 and WS15.
+</li><li><b>Stoke:</b> ST1 to ST14, and CW1 to CW12.
+</li><li><b>Wolverhampton:</b> WV1 to WV14, WS1 to WS13, DY1 to DY14, and most Birmingham (B) postcodes.
+</li><li><b>Derby:</b> the main Derby (DE) postcodes, and NG1 to NG20.
+</li><li><b>Shrewsbury:</b> SY1 to SY13, and TF1 to TF20.
+</li></ul>
+<p>A postcode outside these lists gets no pre-fit entry.</p>
+<h3>What a pre-fit entry looks like</h3>
+<p>An all-day entry called "PREFIT - [customer name]" on that area's day, with notes giving the order number, customer, phone, address and postcode, fit date, fit value, a link to the Wren pre-fit pack (or the customer's folder) and the area.</p>
+<h3>The pre-fit colours</h3>
+<ul><li><b>Red (tomato):</b> not done yet, and the fit is less than three weeks away. Urgent.
+</li><li><b>Yellow (banana):</b> not done yet, and the fit is three to six weeks away.
+</li><li><b>Green (basil):</b> not done yet, and the fit is six weeks or more away.
+</li><li><b>Purple (mauve):</b> the pre-fit is done. The title also gets "✅ COMPLETED" on the end.
+</li></ul>
+<p>These colours show how urgent the pre-fit is. They are not the kitchen fit colours from Deposit Colour. The colour goes by the fit date written on the pre-fit entry when it was made.</p>
+<h3>How Prefit works, step by step</h3>
+<p>Each hour it does four things, in this order. Each one catches its own errors, so the next one still gets its turn.</p>
+<ol><li><b>New pre-fit entries and the 48-hour email.</b> For each Brain row with a customer name, a fit date (on or after 8 June 2026), a postcode in one of our areas, and PREFIT VISIT not yet Completed, it checks there isn't already a pre-fit entry for that job, then makes one on the area's day, coloured by urgency. As soon as it makes an entry, it emails the office "48-Hour Contact Deadline -- [customer]": a new pre-fit has been added and the customer needs contacting within 48 hours, with the phone number, order number and fit date. That email goes straight away, not after 48 hours.
+</li><li><b>Colours.</b> It recolours every pre-fit entry in December that isn't done, by urgency.
+</li><li><b>Marking pre-fits done</b> (see "How Prefit knows a pre-fit is done" below).
+</li><li><b>Pack links.</b> It goes back to entries still waiting for their pack (see "The pack link on a pre-fit entry" below).
+</li></ol>
+<h3>How Prefit knows a pre-fit is done</h3>
+<p>For each job not already Completed, it searches for up to five estimate emails the office has sent itself with the customer's name and "estimate" in the subject. The survey app sends exactly that when a survey is sent (including "No subs").</p>
+<ol><li>When it finds one, it writes <b>Completed</b> in PREFIT VISIT on the Brain.
+</li><li>It then finds the matching "PREFIT - [customer]" entry in December, adds "✅ COMPLETED" to its title and turns it purple. So the Brain can say Completed even if the calendar entry wasn't found.
+</li><li><b>Typed by hand:</b> if PREFIT VISIT already says Completed (for example typed in by hand), it makes sure the December entry is marked COMPLETED and purple too.
+</li><li><b>Two jobs for one customer:</b> each job has its own pre-fit entry, told apart by the "Order:" line in its notes. The estimate email has to have the job's order number in its subject. If it doesn't (and the jobs aren't at one house, see the next point), neither job is marked and the office gets one email, "Pre-fit NOT marked completed — [customer] has [number] jobs", asking for Completed to be typed on each job whose pre-fit is done.
+</li><li><b>Two jobs at one house</b> (every row for that customer has the same postcode, for example a kitchen and a utility): one survey covers them both, so one estimate email marks them all done.
+</li></ol>
+<h3>The pack link on a pre-fit entry</h3>
+<p>Each entry links to the job's Wren pre-fit pack in the customer's folder in Drive, or to the folder itself if the folder is there but the pack isn't. If there's no folder yet, the entry says "Not in Drive yet -- the bot adds it when it arrives", and every hour Prefit looks again and adds the link when the pack arrives.</p>
+<p>If the pack still isn't there 48 hours after the entry was made, the office gets one email, "Pre-Fit Pack Missing from Drive -- [customer]", and the entry then says "NOT FOUND -- office emailed [date]". If Drive can't be reached, that check is skipped for the hour rather than reported as a missing pack.</p>
+<h3>When no pre-fit entry is made</h3>
+<ul><li>No fit date, or a fit date before 8 June 2026.
+</li><li>A postcode it doesn't recognise as one of our areas.
+</li><li>A pre-fit entry for the job already exists.
+</li><li>For a customer with two jobs: an existing pre-fit entry for that name that doesn't say which order it is for. Nothing new is made and the office gets one email, "Pre-fit event NOT made — [customer] has [number] jobs", asking for "Order: " and the order number to be put at the top of that entry's notes.
+</li></ul>
+<h3>What Prefit never does</h3>
+<ul><li>It never emails the customer.
+</li><li>It never books a time with them. The office does that.
+</li><li>It never checks anyone actually turned up. Its only proof a pre-fit is done is the office's estimate email (or Completed typed on the Brain).
+</li></ul>
+<h2>Part 6: Job Complete</h2>
+<h3>What Job Complete does</h3>
+<p>Job Complete keeps the Brain clean. When a job is finished and paid, it moves the row off the Brain into Old Jobs. It decides only from the ticks on the Brain; it doesn't look at the kitchen, the photos or the fit date.</p>
+<h3>Which jobs it moves</h3>
+<p><b>FIT INVOICED</b> must always be ticked. Then either:</p>
+<ul><li><b>FINAL BALANCE PAID</b> is ticked too (a job with extra work, paid up), or
+</li><li><b>SUPPLEMENTARY WORKS</b> says <b>NO</b> (a fit-only job).
+</li></ul>
+<p>Since 20 December 2026, a NO job moves once Fit invoiced is ticked, whether or not Estimate sent is ticked. There is no waiting period.</p>
+<p>Note: the "Finished" message on the app's Brain page still uses the older rule, so for a NO job that still has Estimate sent ticked, the app may not say "Finished" even though Job Complete will move it.</p>
+<h3>How Job Complete works</h3>
+<ol><li>It reads the Brain and Old Jobs. If Old Jobs is empty, it adds the column headings first.
+</li><li>It picks out the jobs that qualify and works from the bottom of the Brain up. Empty rows are skipped. A job with no usable order number stays on the Brain.
+</li><li>It finds each job again by its order number and checks it still qualifies.
+</li><li>If Old Jobs already has that order, it updates every copy there with the latest details (extra Old Jobs columns are kept). If not, it adds a new row.
+</li><li>It reads the job on the Brain one more time, and only deletes the Brain row if it still qualifies and still matches exactly what was copied.
+</li></ol>
+<h3>If something goes wrong</h3>
+<ul><li>If a job changes while it's being copied, it stays on the Brain (even if a copy has already reached Old Jobs), and is tried again next hour.
+</li><li>If copying to Old Jobs fails, the job isn't removed from the Brain.
+</li></ul>
+<h3>What Job Complete never does</h3>
+<p>It never raises invoices, takes payments, emails customers or deletes calendar entries. It only moves and updates rows in the sheets.</p>
+<h2>Calendar colours at a glance</h2>
+<p><b>Kitchen fits</b> (Deposit Colour, No Subs and the Xero / QuickBooks Bot):</p>
+<ul><li>Sage green: deposit for the extra work paid.
+</li><li>Banana yellow: estimate sent, no deposit yet.
+</li><li>Tomato red: no extra work (fit-only).
+</li><li>No special colour: not decided yet.
+</li></ul>
+<p><b>Pre-fit entries in the December parking week</b> (Prefit):</p>
+<ul><li>Tomato red: not done, fit under three weeks away.
+</li><li>Banana yellow: not done, fit three to six weeks away.
+</li><li>Basil green: not done, fit six weeks or more away.
+</li><li>Purple (mauve) with "✅ COMPLETED": done.
+</li></ul>
+<p>The same colour means different things on a kitchen fit and on a pre-fit entry.</p>
+<h2>The emails the Brain Pipeline sends</h2>
+<p>All of these go to the office email, except the getting-ready email, which goes to the customer.</p>
+<ul><li><b>"Order Tracker Reset — [customer] removed"</b> (Data Extractor): a reset or cancelled job was taken off the Brain and the calendar.
+</li><li><b>"Order Tracker Reset — nothing deleted for [number] customer(s)"</b> (Data Extractor): a reset for a customer with two jobs; remove the right one by hand.
+</li><li><b>"Install Date Updated — [number] job(s)"</b> (Data Extractor): new Wren dates written on the Brain.
+</li><li><b>"Install date NOT changed — [customer] has [number] jobs"</b> (Data Extractor): type the new date on the right row.
+</li><li><b>"New job added with no fit date — [customer] (order …)"</b> (Data Extractor): a second job; type its fit date.
+</li><li><b>"Pre-Fit Pack — [number] email(s) not added to the brain sheet"</b> (Data Extractor): add the job by hand if it's missing.
+</li><li><b>"Fitter NOT written — [customer] has [number] jobs"</b> (Allocated Fitter): put the order number in the fit's title.
+</li><li><b>'"No subs" email NOT actioned — [customer] has [number] jobs'</b> (No Subs): do it by hand on the right job.
+</li><li><b>"No-subs customer email NOT sent — [customer]"</b> (No Subs): send the getting-ready email by hand.
+</li><li><b>"No-subs customer email — please check it went to [customer]"</b> (No Subs): check the sent mail.
+</li><li><b>"Your kitchen fit starting [date] — getting your home ready"</b> (No Subs, to the customer).
+</li><li><b>"FAO Sophie — fits still yellow 2 weeks before the fit — [date]"</b> (Deposit Colour).
+</li><li><b>"48-Hour Contact Deadline -- [customer]"</b> (Prefit): contact the customer within 48 hours.
+</li><li><b>"Pre-Fit Pack Missing from Drive -- [customer]"</b> (Prefit).
+</li><li><b>"Pre-fit NOT marked completed — [customer] has [number] jobs"</b> and <b>"Pre-fit event NOT made — [customer] has [number] jobs"</b> (Prefit).
+</li><li><b>"Brain Pipeline — a step went wrong ([date])"</b> (the Pipeline itself, for Brendan, at most once a day).
+</li></ul>
+<h2>What the Brain Pipeline never does</h2>
+<ul><li>It doesn't decide whether a kitchen is actually finished. Job Complete goes only by the ticks.
+</li><li>It never looks at the bank or takes payments.
+</li><li>It never emails customers, except No Subs's getting-ready email.
+</li><li>It never guesses between a customer's two jobs: it asks the office instead.
+</li></ul>
+<h2>Common problems and how to sort them</h2>
+<ul><li><b>A job is missing from the Brain:</b> check the office email for a "not added" email from Data Extractor. If Wren's pack came in more than an hour ago and there's nothing, add the job by hand or send it to the War Room.
+</li><li><b>A fit isn't the colour you expect:</b> check the ticks on the Brain (Estimate sent, Deposit received, supplementary works). The colour follows them at the next hourly run.
+</li><li><b>The fitter on the Brain is wrong:</b> change the kitchen fit in the calendar, not the Brain.
+</li><li><b>A pre-fit hasn't turned purple:</b> make sure the survey has been sent from the survey app, and for a customer with two jobs, that the order number was on the survey.
+</li><li><b>A finished job is still on the Brain:</b> check Fit invoiced, and either Final balance paid or NO in supplementary works.
+</li><li><b>Two jobs for one customer:</b> most "NOT" emails are about this. Put the job's order number where the email asks (the fit's title, the estimate subject or the pre-fit entry's notes), or do the change by hand.
+</li><li><b>Anything else, or a bot seems wrong:</b> send it to the War Room (office) or tell the office.
+</li></ul>
+<h2>Questions and answers</h2>
+<p><b>How often does the Brain update?</b></p>
+<p>Every hour, day and night. A change waits for the next hourly run.</p>
+<p><b>I ticked a box in the app. When will the bots act on it?</b></p>
+<p>At the next hourly run of the Brain Pipeline. Nothing happens the moment you tick it.</p>
+<p><b>Is the Brain in the app the real sheet?</b></p>
+<p>Yes. It's the same sheet as in Google Sheets. A change in the app is a change on the real sheet.</p>
+<p><b>Who can open the Brain in the app?</b></p>
+<p>Brendan, Dave, Hannah, Jenna and Sophie. Never the lads, because it holds customers' addresses and phone numbers.</p>
+<p><b>Can I add or delete a row in the app?</b></p>
+<p>No. The app changes one cell at a time. New jobs come from Data Extractor, and finished jobs are moved out by Job Complete.</p>
+<p><b>Why did a job disappear off the Brain?</b></p>
+<p>Usually one of two reasons. It was finished and paid, so Job Complete moved it to Old Jobs. Or Wren reset or cancelled it, so Data Extractor removed it (with its calendar entries) and the office got an "Order Tracker Reset" email. If neither fits, send it to the War Room.</p>
+<p><b>A finished job is still on the Brain. Why?</b></p>
+<p>It needs Fit invoiced ticked, and either Final balance paid ticked or NO in supplementary works. It moves at the next hourly run after the ticks are right. A job with no order number never moves.</p>
+<p><b>The app said "Finished". When does the job move?</b></p>
+<p>At the next hourly run. Job Complete makes the final decision with its own rules.</p>
+<p><b>Wren changed the fit date. Will the Brain and the calendar update?</b></p>
+<p>If the customer has one job on the Brain, Data Extractor writes the new date at the next hourly run and emails the office. Helen then moves the fit in the calendar on her next Monday run. If the customer has two jobs, neither is changed and the office is asked to type the date on the right row.</p>
+<p><b>Where should I change a fit date, the Brain or the calendar?</b></p>
+<p>On the Brain. Helen moves the calendar fit on her next Monday run.</p>
+<p><b>A new job isn't on the Brain yet.</b></p>
+<p>It's added at the next hourly run after Wren's pre-fit pack arrives. If it's been longer, check the office email for a "Pre-Fit Pack — … not added" email. If there's nothing, send it to the War Room.</p>
+<p><b>The customer has a kitchen and a utility room. What's different?</b></p>
+<p>Each is its own job with its own row and order number. The second one is added with no fit date, and the office is asked to type it. Wren's emails that only name the customer (date changes, resets) can't be applied to either job automatically, so the office is told instead. Order numbers in fit titles and estimate subjects let the bots tell the two apart.</p>
+<p><b>I typed a fitter's name on the Brain and it changed back.</b></p>
+<p>Allocated Fitter copies the fitter from the calendar every hour. Change the fitter on the kitchen fit in the calendar.</p>
+<p><b>The FITTER column says TBD.</b></p>
+<p>The kitchen fit in the calendar doesn't show a fitter yet, in its title or its invites.</p>
+<p><b>What do the fit colours mean?</b></p>
+<p>Sage green: deposit paid. Banana yellow: estimate sent, no deposit yet. Tomato red: no extra work. No special colour: not decided yet.</p>
+<p><b>The customer has paid. Why isn't the fit green yet?</b></p>
+<p>The payment has to be matched in Xero, and the Xero / QuickBooks Bot only checks on weekday mornings. When it finds the payment, it turns the fit green and adds the deposit-paid line, and Deposit Colour ticks the deposit on the Brain at the next hourly run. If it's still not green the next weekday, send it to the War Room.</p>
+<p><b>Why did Estimate sent get unticked?</b></p>
+<p>No Subs takes it off when an office "No subs" estimate email comes in for the job, because there's no live estimate any more.</p>
+<p><b>Why did supplementary works change to NO when nobody typed it?</b></p>
+<p>Either the survey app sent "No subs" for the job, or no deposit had been paid by the Monday after the fit week, so the supplementary works rule wrote NO. NO is never written over YES.</p>
+<p><b>The customer turned the quote down. What happens?</b></p>
+<p>If no deposit is paid by the Monday after the fit week, supplementary works becomes NO by itself. If you know sooner, put NO and untick Estimate sent, and the fit turns red at the next run.</p>
+<p><b>The customer said "no subs" but now wants work after all.</b></p>
+<p>The bots don't handle that on their own. Tell Brendan or Dave. Once a deposit is paid, the fit turns green and supplementary works says YES.</p>
+<p><b>The customer didn't get the getting-ready email.</b></p>
+<p>No Subs only sends it when the email address and job details are clear and the fit date hasn't passed. If anything blocked it, the office got a "No-subs customer email NOT sent" email saying why. Send it by hand, or send it to the War Room.</p>
+<p><b>Why did the fit value or rip-out change on its own?</b></p>
+<p>Wren sent newer fitter charges (often with the Installation Pack). The fit charges check keeps the fit value and rip-out in step with Wren's newest charges.</p>
+<p><b>What does the purple pre-fit mean?</b></p>
+<p>The pre-fit is done: the office's estimate email for the job has arrived (the survey app sends it), and the Brain says Completed.</p>
+<p><b>Why are all the pre-fits in the week of 14 December?</b></p>
+<p>That week is a parking place, one day for each area. Entries stay there until the pre-fit is done. It isn't the date of the visit.</p>
+<p><b>Why is my pre-fit red?</b></p>
+<p>It hasn't been done yet and the fit is less than three weeks away. It's urgent.</p>
+<p><b>We did the pre-fit but it hasn't turned purple.</b></p>
+<p>It turns purple when the survey app's estimate (or No subs) email reaches the office, at the next hourly run. If the survey hasn't been sent, send it. If the customer has two jobs, the survey needs the job's order number. Typing Completed in PREFIT VISIT on the Brain also works. Otherwise, send it to the War Room.</p>
+<p><b>Who books the pre-fit visit with the customer?</b></p>
+<p>The office. Prefit emails the office the "48-Hour Contact Deadline" email; it never contacts the customer or books a time itself.</p>
+<p><b>The pre-fit entry says the pack isn't in Drive yet.</b></p>
+<p>Wren's pack is often saved later the same day or the next morning. Prefit adds the link when it arrives. If it's still missing after 48 hours, the office gets a "Pre-Fit Pack Missing from Drive" email.</p>
+<p><b>Wren reset the job. What happens to the calendar?</b></p>
+<p>For a customer with one job, every calendar entry with their name (from three months ago to a year ahead) is removed, except any that name a different order number. The office gets an email listing what was removed and kept. If Wren send a new pack afterwards, the job comes back as a new row.</p>
+<p><b>What do the green and red rows on the Brain mean?</b></p>
+<p>They go by the fit date. Light green: the fit is less than 28 days ago or still to come. Light red: the fit was 28 days ago or more, so the job has been on the Brain four weeks after its fit and probably needs a tick, an invoice or a payment sorting.</p>
+<p><b>Where is Old Jobs? Can a job come back?</b></p>
+<p>Old Jobs is a separate Google Sheet; it isn't in the app. A job doesn't come back by itself. If one needs to, a person moves it.</p>
+<p><b>Why does a date on Old Jobs show the day before at 11pm?</b></p>
+<p>A time-zone setting on Old Jobs shows some older (mostly summer) dates that way. The real fit date is the next day.</p>
+<p><b>Who gets the Brain Pipeline's emails?</b></p>
+<p>The office email, for Jenna, Hannah or Sophie. The error email is for Brendan. The only email to a customer is No Subs's getting-ready email.</p>
+<p><b>What does "SKIPPED" mean in the Pipeline's run log?</b></p>
+<p>The run had already gone past four minutes, so that part wasn't started. It runs at the next hourly run.</p>
+<p><b>Why does each of the six small bots show the same efficiency rating?</b></p>
+<p>They run inside the Brain Pipeline, so their work is marked together in its rating.</p>
+
+</body></html>

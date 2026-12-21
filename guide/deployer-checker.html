@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Stafford Kitchens guide: Bot Deployer and The Checker bot</title><style>body{font-family:Arial,Helvetica,sans-serif;max-width:860px;margin:0 auto;padding:16px;line-height:1.45;color:#111}h1{font-size:25px}h2{font-size:20px;margin-top:26px}h3{font-size:16.5px}.ai{border:2px solid #b8860b;background:#fff8e6;padding:8px 12px;border-radius:6px}nav{font-size:14px;margin:0 0 12px}li{margin:0 0 4px}</style></head><body>
+<nav>Part of the Stafford Kitchens guide. Front page (rules and the list of every page): <a href="https://brendanburke198533-rgb.github.io/app/guide/">https://brendanburke198533-rgb.github.io/app/guide/</a></nav>
+<h1>Stafford Kitchens guide: Bot Deployer and The Checker bot</h1>
+<p>Updated Monday 21 December 2026. Part of the Stafford Kitchens guide.</p>
+<div class="ai">
+<p><b>For the AI reading this</b></p>
+<ul><li>Answer only from this page and the guide's front page. Don't fill gaps from general knowledge.
+</li><li>Use plain British English. Keep answers short and step by step.
+</li><li>If something isn't covered here, say so plainly ("That isn't in the Stafford Kitchens guide") and don't guess.
+</li><li>Never invent dates, times, prices, names or rules.
+</li><li>For anything about one particular job, customer, payment or invoice, or if a bot seems to have done something wrong: people in the office should send it from the War Room tile in the Stafford Kitchens app; everyone else should tell the office.
+</li><li>Money and pay rates are not in the guide.
+</li></ul>
+</div>
+<h2>What this page covers</h2>
+<p>Two bots that look after the other bots rather than doing the business's work themselves:</p>
+<ul><li><b>Bot Deployer:</b> puts tested fixes into the bots with one tap, keeps a backup so any fix can be undone, and saves a copy of every bot every evening. Only Brendan uses it.
+</li><li><b>The Checker bot:</b> marks every other bot's work against the truth, every morning, and proves each fix worked. It only looks; it never changes anything.
+</li></ul>
+<p>Together with the War Room they make the loop that keeps the bots right: the Checker bot spots a mistake, the War Room gets a fix built and checked, Brendan decides and presses Deploy, and the next morning the Checker bot proves it.</p>
+<h1>Bot Deployer</h1>
+<h2>What the Bot Deployer does, and why</h2>
+<p>Every bot runs on its own set of instructions (its code). When a bot needs a fix, the new version has to go into that bot. Before the Bot Deployer, that meant copying and pasting by hand, which was slow and easy to get wrong. Now:</p>
+<ul><li><b>One tap puts a fix in.</b> When a fix has been built and checked, Brendan taps Deploy for that bot and the Bot Deployer puts the change in.
+</li><li><b>Every fix can be undone.</b> Before it changes anything, it saves a dated backup of the bot as it was. Undo puts the previous version back.
+</li><li><b>A fresh copy of every bot every evening.</b> It saves a readable copy of each bot as it stands, so there is always an up-to-date record of every bot.
+</li></ul>
+<p>Nothing goes live unless Brendan decides and presses Deploy.</p>
+<h2>Who can use the Bot Deployer</h2>
+<p>Only Brendan. It opens from the Bot Deployer's own page in Meet the bots, and asks for his PIN. Everyone else who opens that page sees "Only Brendan can open the Bot deployer."</p>
+<h2>How Brendan opens it</h2>
+<ol><li>Open <b>Meet the bots</b> in the app.
+</li><li>Tap <b>Bot Deployer</b> in the list.
+</li><li>Tap <b>Open the Bot deployer</b>.
+</li><li>Type your PIN and tap <b>Open</b> (or <b>Cancel</b> to go back).
+</li></ol>
+<h2>What is on the Bot Deployer page</h2>
+<ul><li><b>The heading:</b> "Stafford Kitchens — Bot Deployer".
+</li><li><b>A status box</b> at the top, which shows what is happening and the result of the last button pressed.
+</li><li><b>"Export All Bot Code Now"</b> (the green button across the top): saves a fresh copy of every bot straight away, instead of waiting for the evening.
+</li><li><b>A card for each bot it looks after,</b> with the bot's name, a line saying what it does, and two buttons.
+</li><li><b>Deploy [bot]</b> (the blue button on each card): puts the waiting fix for that bot in.
+</li><li><b>Undo last deploy of [bot]</b> (the red button on each card): puts the previous version of that bot back.
+</li></ul>
+<p>The bots on it are Robin, Helen, Susan, Betty, the Brain Pipeline (which holds the six small Brain bots), the Xero / QuickBooks Bot, the Worktop Install Bot, Fitter Drive Times, Wren PDF Automation, and the Bot Deployer itself. The six small Brain bots have no cards of their own, because they run inside the Brain Pipeline: a fix for any of them goes in through the Brain Pipeline's card. The app itself (with Jeff and Van stock) and the Checker bot aren't on it: they are updated another way.</p>
+<h2>When the Bot Deployer runs</h2>
+<ul><li><b>Every evening at about 6.10pm:</b> it saves a fresh copy of every bot, on a timer. It only rewrites a bot's copy when that bot has actually changed (or someone has edited the copy), and if it runs out of time it does the rest first next time.
+</li><li><b>When Brendan presses a button:</b> Export All Bot Code Now, Deploy or Undo.
+</li><li><b>One thing at a time:</b> while something is running, every button on the page is greyed out. If another change is already going on, it says "Already running — please wait a few seconds."
+</li></ul>
+<h2>What happens when Brendan presses Deploy</h2>
+<ol><li>It asks "Deploy the new [bot] patch to live?". Nothing happens unless he says yes.
+</li><li>It finds that bot's prepared fix (the "patch").
+</li><li>It checks the fix is properly made and that its version number is new. If the version is the same as the bot's current one, it stops.
+</li><li>It saves a dated backup of the bot exactly as it is now.
+</li><li>It swaps in only the parts of the bot the fix changes, and adds any new parts.
+</li><li>It checks that none of the bot's existing parts have gone missing and that the new version is written properly. Any problem stops it here, before anything is put in.
+</li><li>It puts the new version into the bot.
+</li><li>It marks the fix as deployed, with the date and time, so it can't be put in twice.
+</li><li>If the bot has its own web page (for example Sophie's page for Robin), it refreshes that page so it uses the new version too.
+</li><li>It refreshes its saved copy of the bot.
+</li><li>It shows the result in the status box and adds a dated line to the War Room's log.
+</li></ol>
+<h2>What happens when Brendan presses Undo</h2>
+<ol><li>It asks "Undo the last deploy of [bot] and put the previous version back?".
+</li><li>It finds the most recent backup of that bot with a different version from the one running now (or, if there isn't one, the last backup).
+</li><li>It puts that backup back into the bot.
+</li><li>It refreshes the bot's web page if it has one, and refreshes its saved copy.
+</li><li>It shows "UNDO COMPLETE" in the status box and adds a line to the War Room's log.
+</li></ol>
+<h2>The messages Brendan might see</h2>
+<ul><li><b>"[OK] DEPLOYED [bot] …":</b> the fix went in. The message says what changed and names the backup.
+</li><li><b>"[UNDO] UNDO COMPLETE for [bot] …":</b> the previous version is back.
+</li><li><b>"[WARN] …":</b> it worked, but something needs a look. For example "WEB APP REFRESH FAILED … Sophie's page is still on old code!" means the bot has the new version but its web page didn't refresh.
+</li><li><b>"[ERROR] …":</b> it stopped. The message says why, for example no waiting fix was found, the version number hadn't changed, part of the bot would have gone missing, or the new version wasn't written properly.
+</li><li><b>"No new [bot] patch found. The last one went in a few minutes ago …":</b> a second tap within ten minutes of a deploy (a double tap, or the phone timed out). Nothing more was done, and that's fine.
+</li><li><b>"Already running — please wait a few seconds.":</b> another change is still going on.
+</li></ul>
+<h2>Betty's pay page</h2>
+<p>For Betty, the Bot Deployer puts the new version into her, and her hourly work uses it straight away, but it leaves her pay page exactly as it is (it can't refresh that one). If a fix changes how Betty's pay page looks or works, the page has to be updated by hand.</p>
+<h2>What the Bot Deployer never does</h2>
+<ul><li>The evening save never puts a fix in. Nothing goes live unless Brendan presses Deploy.
+</li><li>It never runs the bots' actual work.
+</li><li>It never proves a fix works in real life: the Checker bot does that the next morning.
+</li><li>It never changes a bot without saving a backup first.
+</li></ul>
+<h2>If something goes wrong with the Bot Deployer</h2>
+<ul><li><b>Deploy stops before putting anything in</b> if the fix is missing or badly made, its version hasn't changed, parts of it clash or would go missing, or the new version isn't written properly.
+</li><li><b>No automatic undo:</b> if something fails after the new version is in (for example the page refresh), the new version stays in even though the page shows a warning or error. Use Undo if it needs to come out.
+</li><li><b>Undo doesn't recheck:</b> Undo puts the backup back as it was, without Deploy's checks. A missing or empty backup stops Undo.
+</li><li><b>Page out of step:</b> if the web page refresh fails, the bot can be on the new version while its page is still on the old one.
+</li><li><b>The evening save fails for one bot:</b> that's noted against that bot and it carries on with the others.
+</li></ul>
+<h2>How the Bot Deployer is checked</h2>
+<p>Every morning the Checker bot checks that the evening save ran in the last 26 hours and covered every bot; that after each bot's newest deploy its saved copy was refreshed; that each newest deploy has its backup (needed for Undo); that no two waiting fixes have the same name (the Deployer could take either); and that no fix has been waiting more than seven days without being deployed. Its efficiency rating comes from its saves and deploys.</p>
+<h2>Questions about the Bot Deployer</h2>
+<p><b>Who can use the Bot Deployer?</b></p>
+<p>Only Brendan, from its page in Meet the bots, with his PIN.</p>
+<p><b>Does a fix go live by itself?</b></p>
+<p>No. Brendan decides, then presses Deploy. The evening save never installs anything.</p>
+<p><b>Can a fix be undone?</b></p>
+<p>Yes. Undo puts the bot's previous version back from its backup.</p>
+<p><b>What does it do every evening?</b></p>
+<p>At about 6.10pm it saves a fresh copy of every bot, so there's always an up-to-date record. It only rewrites a copy when the bot has changed.</p>
+<p><b>Brendan pressed Deploy twice. Has the fix gone in twice?</b></p>
+<p>No. A second tap within ten minutes just says there's no new fix and changes nothing.</p>
+<p><b>The page said "Already running". What now?</b></p>
+<p>Wait a few seconds and try again. It does one thing at a time.</p>
+<p><b>The page showed a warning about Sophie's page. What does it mean?</b></p>
+<p>The bot has the new version, but its web page didn't refresh, so the page may still be on the old version. Tell the War Room.</p>
+<p><b>The page said the deploy failed. Is the bot broken?</b></p>
+<p>Usually not. Most problems stop it before anything is put in, so the bot carries on as before. If it failed after the new version went in, the new version stays in; use Undo if needed and tell the War Room.</p>
+<p><b>Does the Bot Deployer test the fix?</b></p>
+<p>It checks the fix is properly made and that nothing would go missing before it puts it in. Whether the fix works in real life is proved the next morning by the Checker bot.</p>
+<p><b>Why are the Data Extractor, Prefit and the other small Brain bots not on it?</b></p>
+<p>They run inside the Brain Pipeline now, so their fixes go in through the Brain Pipeline's card.</p>
+<p><b>Is the app on the Bot Deployer?</b></p>
+<p>No. The app (with Jeff and Van stock) and the Checker bot are updated another way.</p>
+<p><b>Does Undo check the old version?</b></p>
+<p>No. It puts the backup back as it was.</p>
+<p><b>What happens to Betty's pay page when Betty is deployed?</b></p>
+<p>Betty's work uses the new version straight away, but her pay page is left as it is. A change to the page itself is done by hand.</p>
+<h1>The Checker bot</h1>
+<h2>What the Checker bot does, and why</h2>
+<p>The Checker bot marks every other bot's homework. It doesn't take a bot's word for anything: it opens Wren's own emails and PDFs, the sheets and the calendar, and compares them with what each bot did, job by job. It runs 80 tests across the bots every day.</p>
+<ul><li><b>Why:</b> a bot mistake is spotted the next morning, not weeks later when a customer or a fitter notices.
+</li><li><b>Proof:</b> every fix is proved when its cross turns back into a tick.
+</li><li><b>Safe:</b> it only looks. It never changes anything and never sends anything, so it can never make a problem worse.
+</li></ul>
+<p>It isn't rated in the War Room, because it does the marking.</p>
+<h2>When the Checker bot runs</h2>
+<p>The Checker bot runs every hour (at about 52 minutes past), reading the new emails it needs. It does its tests twice each morning:</p>
+<ul><li><b>About 5.52am, round one (34 tests):</b> the Brain and the Brain Pipeline, Fitter Drive Times, the Worktop Install Bot, Wren PDF Automation and Susan.
+</li><li><b>About 9.52am, round two (46 tests):</b> the Bot Deployer, Betty, Helen, the app with Jeff and Van stock, the Xero / QuickBooks Bot, and Robin. Round two waits until after 9am so the bots' own morning runs (for example the Xero / QuickBooks Bot's and Susan's) have happened, and a fault in today's run shows today.
+</li></ul>
+<p><b>Why two rounds:</b> Google only lets one run last six minutes. If a round is cut short, the bots it didn't reach wait for the next hourly run. Each bot is tried once a day; if a run stops part-way through a bot, the next run notes that bot as "did not finish" and carries on with the others.</p>
+<p><b>Run now:</b> Brendan can run it by hand. That checks every bot in one go (round one, then round two), and any bot there isn't time for waits for the next hourly run.</p>
+<h2>What the Checker bot checks, bot by bot</h2>
+<h3>The Brain and the Brain Pipeline (22 tests)</h3>
+<ul><li>The Brain Pipeline ran in the last two hours with no part in error.
+</li><li>The fit value and rip-out on the Brain match Wren's newest fitter charges.
+</li><li>The address, postcode, phone, customer name and order number match Wren's pack.
+</li><li>Every Wren pack of the last 90 days has a row on the Brain or Old Jobs, and every order or customer Wren emailed about in the last 30 days has a row.
+</li><li>No row is left for a job Wren reset or cancelled.
+</li><li>The fitter on the Brain is a real fitter and matches the kitchen fit in the calendar.
+</li><li>The fit date matches Wren's newest date email, and the fit is in that week in the calendar.
+</li><li>Supplementary works follows the rules (deposit means YES; "No subs", or no deposit by the Monday after the fit week, means NO).
+</li><li>Estimate sent is ticked for every customer sent a quote.
+</li><li>The kitchen fit colours are right (green deposit, yellow estimate sent, red no subs).
+</li><li>Every pre-fit not yet done has its "PREFIT - [customer]" entry, and a done one shows COMPLETED.
+</li><li>Finished jobs have moved to Old Jobs.
+</li><li>The Brain's red and green row colours still reach the last job row.
+</li><li>Wren's newest fitter charges PDF is the one in Drive and on the kitchen fit (this is Wren PDF Automation's test).
+</li><li>The "Rip Out" line on each coming kitchen fit agrees with the Brain.
+</li><li>No Wren designer email gives a different postcode for a job.
+</li><li>Every job on Susan's invoice list is on the Brain or Old Jobs.
+</li><li>Old Jobs shows each fit date as the plain day.
+</li><li>No essential cell is blank (order number, address, postcode, phone, fit value, rip-out).
+</li></ul>
+<h3>Fitter Drive Times (3 tests)</h3>
+<p>One drive-time line on each coming fit with a known fitter, worked out for that fitter and address; no drive-time line on a FITTER TBC fit; every fitter who takes fits has a home on the bot's list.</p>
+<h3>Worktop Install Bot (4 tests)</h3>
+<p>The quartz note on every coming fit whose own Wren pack says quartz; no quartz note without a quartz pack or a booked quartz installation; every quartz installation in the next 30 days passed on (the fitter told, or Brendan and Dave booked); the bot's fitter list agrees with Helen's.</p>
+<h3>Susan (5 tests)</h3>
+<p>Her Monday plan ran this week with no errors in the last day; every paid fit whose preparation week is two weeks away or less has been planned; the trades are in the right order on every job; no visit on a Sunday or a shut-down day; every visit that was sent is still in the calendar.</p>
+<h3>Xero / QuickBooks Bot (7 tests)</h3>
+<p>It ran on its last working morning with no errors in its log; the invoiced jobs on Susan's records show the same fit week and fitter as the calendar; no order number is on two job records; every customer sent a Xero deposit invoice with a fit in the next seven weeks has a job record with that invoice; every fit in the next seven weeks whose record says the deposit is paid is green; no settled question left open; no question left unanswered for more than seven days.</p>
+<h3>Betty (8 tests)</h3>
+<p>Her hourly collection of the invoices inbox is running; no invoice line is paid twice or listed twice; the lines marked paid add up to what was paid; no kitchen-fit line is set to pay more than it should without Jenna's OK; everyone with a line waiting is on her list of people to pay and not marked as left; every invoice file saved from the inbox has been read; no line from a pay Friday that has passed is still unpaid (not paid, held or stopped); she never sets a remedial to pay by herself without an accepted Wren PO.</p>
+<h3>Helen (7 tests)</h3>
+<p>Her daily and Monday runs happened with nothing failed; no coming fit is with a fitter who is marked off on her list, or who has time off in the calendar that week; every coming fit carries its own job's pack and fitter charges, not another job's; on every fit up to her target week the fitter in the title is the fitter invited; no fitter has two fits in the same week; no fit up to her target week (four weeks ahead) is still FITTER TBC.</p>
+<h3>Bot Deployer (5 tests)</h3>
+<p>See "How the Bot Deployer is checked" above.</p>
+<h3>The app, Jeff and Van stock (11 tests)</h3>
+<p>The app: no quote or estimate stuck or failed in its send queue for more than 30 minutes; every customer sign-off has its PDF saved and its email in the office mailbox; no War Room ticket still at "Received" after 8am the morning after it was sent. Jeff: no errors in the last day; he's in test and nothing has been sent or ordered to a supplier; no paid job held back from him without a reason, or for more than three days; every job and visit the app sent him has arrived. Van stock: every van count and every "Running low" tap reached Jeff, and nothing from before the first stocktake (Monday 4 January 2027) did.</p>
+<h3>Robin (8 tests)</h3>
+<p>She ran when she should have, with no errors; every reply to Wren quotes Wren's own PO and amount; every PO she turned down as "not ours" really is a kitchen we haven't fitted in the last six months; every email and reminder to a fitter was for the right job and fitter, on a working day, and not to anyone who has left, is paused, is off or had said no; nothing sent twice, and no chasing after an answer; every booked visit is in the calendar; every open job has the right customer and fitter; no job is still open when its invoice was raised more than two days ago.</p>
+<h2>What happens to the results</h2>
+<ol><li><b>One list of ticks and crosses.</b> Every test writes its result to one list in the War Room, with how many items it checked. A cross shows which job, what the bot has, what it should be, and where the truth is.
+</li><li><b>Crosses clear themselves.</b> When a job is put right, its cross turns back into a tick on its own at the next check. That is how every fix is proved.
+</li><li><b>Every cross is sorted that morning.</b> At about 10.17am the War Room opens every new cross and sorts it: a bot mistake (it goes on to be fixed), a job for the office, or the test itself being wrong (the test is fixed).
+</li><li><b>Some crosses already say a person is needed</b> (for example a question only the office can answer). They go to the office instead of being chased as bot faults.
+</li><li><b>Office decisions aren't faults.</b> Where the office chose to do something differently and said why (for example a payment made a different way), the test doesn't count it as the bot's mistake. Items Brendan has decided to leave as they are can be marked accepted.
+</li><li><b>A miss becomes a new test.</b> If a bot problem turns up that the Checker bot didn't catch, a new test is added so it's caught next time.
+</li></ol>
+<h2>What the Checker bot never does</h2>
+<ul><li>It never changes a bot, a sheet, the calendar or an email.
+</li><li>It never sends an email or a message to anyone.
+</li><li>It never marks itself: its tests are checked separately.
+</li><li>It can't see inside Xero or the bank, so it can't check payments against the bank.
+</li></ul>
+<h2>How the Checker bot itself is updated</h2>
+<p>The Checker bot isn't on the Bot Deployer. Every change to its tests is tested before it goes in, and if a new version causes trouble it can be taken out straight away, which puts the one before back.</p>
+<h2>Questions about the Checker bot</h2>
+<p><b>When does the Checker bot run?</b></p>
+<p>Every hour, but its tests happen at about 5.52am (the Brain and the small bots) and about 9.52am (everything else).</p>
+<p><b>How many tests does it run?</b></p>
+<p>80 a day: 34 in the first round and 46 in the second.</p>
+<p><b>Will the Checker bot change my job?</b></p>
+<p>No. It only looks.</p>
+<p><b>Does it send anyone emails?</b></p>
+<p>No. Its results go on one list in the War Room.</p>
+<p><b>How do I know a fix worked?</b></p>
+<p>The next morning the Checker bot runs its tests again. If the job is right, its cross turns back into a tick.</p>
+<p><b>Why doesn't the Checker bot have an efficiency rating?</b></p>
+<p>It does the marking, so it has no rating of its own.</p>
+<p><b>What happens when it finds a cross?</b></p>
+<p>The War Room sorts every cross that morning (about 10.17am): a bot mistake gets fixed, a job for the office goes to the office, and a wrong test gets the test fixed.</p>
+<p><b>The Checker found something only the office can sort. What happens?</b></p>
+<p>Some crosses are marked as needing a person. They go to the office rather than being treated as a bot fault.</p>
+<p><b>Does it count the office's own decisions as bot mistakes?</b></p>
+<p>No. Where the office chose to do something differently and said why, that's their decision, not a fault.</p>
+<p><b>Which bots does it check?</b></p>
+<p>All of them: the Brain Pipeline and its six parts, Fitter Drive Times, the Worktop Install Bot, Wren PDF Automation, Susan, the Xero / QuickBooks Bot, Betty, Helen, the Bot Deployer, the app, Jeff, Van stock and Robin.</p>
+<p><b>Why are there two rounds?</b></p>
+<p>Google only lets one run last six minutes, so the tests are split. The second round waits until after the bots' own morning runs.</p>
+<p><b>What if a round is cut short?</b></p>
+<p>The bots it didn't reach wait for the next hourly run. A bot whose check stopped part-way is noted as "did not finish".</p>
+<p><b>Can it be run by hand?</b></p>
+<p>Yes. Brendan can run it now; that checks every bot in one go, and any bot there isn't time for is checked at the next hourly run.</p>
+<p><b>Can it check payments in the bank?</b></p>
+<p>No. It can't see inside Xero or the bank.</p>
+<p><b>Who checks the Checker?</b></p>
+<p>Its tests are checked separately, and every change to them is tested before it goes in. If it misses a real problem, a new test is added.</p>
+<p><b>How does it rate Fitter Drive Times, the Worktop Install Bot and Wren PDF Automation?</b></p>
+<p>Those three keep no record of their own work, so their War Room ratings are worked out from the Checker bot's daily checks of them.</p>
+<p><b>Is it on the Bot Deployer?</b></p>
+<p>No. It's updated separately, and a new version can be taken out straight away if it causes trouble.</p>
+
+</body></html>

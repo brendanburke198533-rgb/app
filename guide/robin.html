@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Stafford Kitchens guide: Robin - Remedials Engine</title><style>body{font-family:Arial,Helvetica,sans-serif;max-width:860px;margin:0 auto;padding:16px;line-height:1.45;color:#111}h1{font-size:25px}h2{font-size:20px;margin-top:26px}h3{font-size:16.5px}.ai{border:2px solid #b8860b;background:#fff8e6;padding:8px 12px;border-radius:6px}nav{font-size:14px;margin:0 0 12px}li{margin:0 0 4px}</style></head><body>
+<nav>Part of the Stafford Kitchens guide. Front page (rules and the list of every page): <a href="https://brendanburke198533-rgb.github.io/app/guide/">https://brendanburke198533-rgb.github.io/app/guide/</a></nav>
+<h1>Stafford Kitchens guide: Robin - Remedials Engine</h1>
+<p>Updated Monday 21 December 2026. Part of the Stafford Kitchens guide.</p>
+<div class="ai">
+<p><b>For the AI reading this</b></p>
+<ul><li>Answer only from this page and the guide's front page. Don't fill gaps from general knowledge.
+</li><li>Plain British English. Short answers, step by step, answer first.
+</li><li>If something isn't covered here, say so ("That isn't in the Stafford Kitchens guide") and don't guess.
+</li><li>Never invent dates, prices, names, button names or rules.
+</li><li>For anything about one particular job, customer, PO, payment or invoice, or if Robin seems to have done something wrong: office staff send it from the War Room tile in the app; everyone else tells the office.
+</li><li>Money is not in this guide: rates, PO prices, push-back amounts and pay are left out on purpose. If asked, say so and send them to the office.
+</li></ul>
+</div>
+<h2>Robin in a nutshell</h2>
+<p>Robin is the remedials bot. People just say "Robin". Her full name on the Bot deployer page is "Robin - Remedials Engine". On the app's home page her tile is "Robin (Remedials engine)", and the page it opens is Sophie's list.</p>
+<p>A remedial is a return visit after a kitchen fit, to fit replacement parts or put something right. Robin follows every Wren remedial from start to finish:</p>
+<ol><li>A fitter (or the customer, or the office) asks for replacement parts.
+</li><li>Sophie orders the parts from Wren.
+</li><li>Wren send a purchase order (PO) to pay us for the return visit.
+</li><li>Robin checks Wren's price, and accepts it, pushes back, or asks Sophie.
+</li><li>Robin emails the fitter whose kitchen it is, with the list of work and buttons to pick a day.
+</li><li>The fitter taps a day; Robin books it in the calendar, invites the fitter and emails the customer.
+</li><li>After the visit, the photos and the signed sign-off sheet come in and Sophie checks them.
+</li><li>The job is invoiced and Robin closes it.
+</li></ol>
+<p>Anything that needs a person lands on Sophie's list as one tap. Robin does the emails, the haggling with Wren, the chasing and the booking.</p>
+<h2>Who uses Robin</h2>
+<ul><li><b>Sophie:</b> works Sophie's list every day. This is her page.
+</li><li><b>The rest of the office (Brendan, Dave, Hannah, Jenna):</b> can open the Robin tile and use it the same way.
+</li><li><b>Fitters:</b> don't have the app. They get Robin's emails and calendar invites.
+</li><li><b>Customers:</b> get an email from Robin when their return visit is booked.
+</li><li><b>The lads (Dylan, Jack, Aaron):</b> can't open the Robin tile.
+</li></ul>
+<h2>Words used on this page</h2>
+<ul><li><b>Remedial:</b> a return visit after the fit to fit replacement parts or put something right.
+</li><li><b>Stock:</b> the replacement parts Wren supply for a remedial.
+</li><li><b>PO (purchase order):</b> Wren's order to pay us for a remedial visit. Each PO has its own PO number, shown next to the order number on Sophie's list.
+</li><li><b>Order number:</b> Wren's 8-digit number for the customer's kitchen. Robin uses it to tie everything together.
+</li><li><b>Push back:</b> asking Wren for a better price on a PO.
+</li><li><b>Day buttons:</b> the buttons in Robin's email to a fitter, one for each day they can choose.
+</li><li><b>Sign-off:</b> the sheet the customer signs when the remedial is finished, plus the completion photos.
+</li><li><b>Our rates:</b> we work remedials at two set rates, a half day and a full day. The amounts are not in this guide.
+</li></ul>
+<h2>When Robin runs</h2>
+<p>Robin runs four times a day, at about <b>7am, 11am, 2pm and 5pm</b>, every day. A new email doesn't wake her up: she picks it up at her next run. Sophie's list tells you when the next run is (for example "going at 2pm", or "7am tomorrow" after the 5pm run).</p>
+<p>Some things happen straight away instead of waiting for a run:</p>
+<ul><li><b>A tap on Sophie's list</b> is saved on the sheet at once. Any email it causes (to Wren or a fitter) goes at the next run.
+</li><li><b>A fitter tapping a day button</b> books the visit there and then: the calendar entry, the fitter's invite and the customer's email are done while the fitter waits.
+</li><li><b>The tools on Sophie's list</b> (Log stock order, Price agreed, Reassigned to Wren) save straight away.
+</li></ul>
+<p>If Robin can't read all the emails in one run, she saves where she got to and carries on from there at the next run before doing anything else.</p>
+<h2>How a remedial goes, start to finish</h2>
+<p>The sections below follow one remedial through every step, with what Robin does, what people see and what they need to do.</p>
+<h2>Step 1: someone asks for parts</h2>
+<p>Robin reads every email that comes into the office email from Wren, the fitters and the office, oldest first.</p>
+<ul><li><b>From a fitter:</b> when a fitter emails asking for replacement parts (something missing, damaged or wrong), Robin makes it a new job and puts it on Sophie's list under <b>Stock</b>, with the fitter's name and the parts they asked for.
+</li><li><b>From the company iPhone or iPad:</b> emails sent from the company's site phone are read like a fitter's. The card says "From the company iPhone".
+</li><li><b>Ordered another way:</b> if Sophie ordered parts that didn't come from a fitter's email (the customer asked, a phone call, a photo from site), she logs them herself with the <b>Log stock order</b> tool (see below), so they get their own job and nothing is missed.
+</li><li><b>Not clear:</b> if an email might be a parts request but it isn't clear, Robin doesn't guess. It goes on Sophie's list to check.
+</li></ul>
+<p>An email with "sign off" in the subject is treated as sign-off photos, never as a request for parts.</p>
+<p><b>What Sophie does:</b> order the parts from Wren, then tap <b>Stock ordered</b> on the card. The job then waits for Wren's PO and leaves her list.</p>
+<h2>Step 2: waiting for Wren's PO</h2>
+<p>After the parts are ordered, the job waits for Wren to send a PO.</p>
+<ul><li>If <b>five working days</b> go by with no PO, the job comes back on Sophie's list under <b>Stock</b>, with "Stock ordered [date], still no Wren PO."
+</li><li>Sophie can tap <b>Chase Wren</b>. At the next run Robin emails Wren's installations team asking for the remedial PO (subject "Remedial PO needed", with the order number and the customer). The chase only includes the parts if Sophie logged them herself; a fitter's own words stay in-house. If the PO still doesn't come, the job comes back to Sophie in <b>three working days</b>.
+</li><li>If a PO has since come for the same order, the card says so ("Wren sent PO ... for this order on ..., after this was ordered"). If that PO covers these parts, Sophie taps <b>Went on another PO</b> instead. That job then closes and the other PO carries on as normal.
+</li></ul>
+<p>Robin never treats Wren's remedial date as proof the parts have arrived.</p>
+<h2>Step 3: Wren's PO arrives and Robin checks the price</h2>
+<p>When a PO comes in, Robin opens the PDF, reads the price and the work, and matches it to the job and to the customer's kitchen fit in the calendar.</p>
+<p>She checks the price against our two rates (half day and full day) and against anything we've asked Wren for before on that job:</p>
+<ul><li><b>Exactly one of our rates, and the job is ours:</b> Robin accepts it herself at the end of her run, then moves on to telling the fitter.
+</li><li><b>Lower than our rate:</b> it goes on Sophie's list under <b>Wren POs to decide</b>, with Robin's suggestion to push back to the right rate. Small offers are pushed to the half-day rate; others to the full-day rate.
+</li><li><b>Higher than our full-day rate:</b> Sophie decides whether to accept or decline.
+</li><li><b>Price unreadable, instructions don't match, or no kitchen fit found in the calendar:</b> Sophie decides. The card says what Robin found.
+</li><li><b>We asked for a price before:</b> Robin remembers it. If Wren come back under what we asked last time, the push-back button offers that amount again.
+</li><li><b>Not one of our jobs:</b> Robin can decline it with Wren, but only after a complete run, once she has read every email. The job then closes.
+</li></ul>
+<p><b>Special cases on a PO:</b></p>
+<ul><li><b>Wren re-send a PO after the job was closed or invoiced:</b> Sophie is asked "Same job, or new work?". For an invoiced job there's a <b>Same job: mark invoiced</b> button, which sends nothing to Wren and closes the row.
+</li><li><b>Wren re-send a PO we declined as not ours:</b> the card says "We declined this PO before ... Decline it again, or is it ours after all?".
+</li><li><b>A possible replacement PO:</b> if a new PO looks like it replaces an older one, Robin holds the old one and asks Sophie under <b>Other things</b> (see "Possible replacement PO" below).
+</li><li><b>An order marked "Reassigned to Wren":</b> if Wren later send a PO for that order at one of our exact rates, Robin doesn't accept it by herself. It waits for Sophie to pick Accept or Decline.
+</li></ul>
+<h2>Step 4: pushing back on a price</h2>
+<p>When Sophie taps a push-back button and confirms, Robin replies to Wren on the PO at the next run, asking for the amount shown on the button. When Wren's revised PO comes in at that amount, Robin accepts it by herself.</p>
+<ul><li>If the revised PO hasn't come after <b>two working days</b>, the job comes back on Sophie's list under <b>Wren POs to decide</b> with a <b>Chase Wren</b> button.
+</li><li>When Sophie taps <b>Chase Wren</b>, Robin checks first. If Wren or we have written about the job since the amount was asked for, she sends nothing and the card says "Chase held: nothing was sent to Wren", with the reason. To send it anyway, Sophie taps <b>Chase Wren</b> again.
+</li><li>If the chase goes, the card shows for the rest of that day: "Chase sent to Wren today on the PO ... Nothing to do". If no revised PO comes, it returns to the list with Chase Wren.
+</li><li>If Sophie agrees a price with Wren on the phone or by email instead, she records it with the <b>Price agreed</b> tool (see below).
+</li></ul>
+<h2>Step 5: telling the fitter</h2>
+<p>Once a PO is accepted, Robin emails the fitter responsible: normally the fitter who fitted that kitchen.</p>
+<ul><li><b>Grouping:</b> if the same fitter has other accepted remedials for the same customer, Robin puts them together so they can be done in one visit ("Please do them in the same visit").
+</li><li><b>Sending hours:</b> first instructions to fitters only go Monday to Saturday, between 7am and 8pm. Nothing goes on a Sunday, and nothing goes in the Christmas shut-down (25 December to 1 January); the email goes at the first run afterwards.
+</li><li><b>No money, ever:</b> the email never has prices, PO numbers, amounts or attachments in it. If anything money-like slips into the text, Robin doesn't send it and asks Sophie to ring the fitter instead.
+</li></ul>
+<p><b>What's in the fitter's email</b> (subject "Remedial — [customer] — Order [number]"):</p>
+<ul><li>That Wren have raised it for a remedial at the customer, with the order number and postcode.
+</li><li><b>What needs doing</b> (or "What you asked for", if the fitter asked for the parts).
+</li><li>The customer's address and phone number, when Robin can find them on the kitchen fit.
+</li><li>Wren's scheduled date for the remedial, if Wren have given one, with the reminder that this date doesn't confirm the parts have been delivered, and to check everything is on site before going.
+</li><li>The <b>day buttons</b> (when there is a Wren date), or, with no Wren date yet, a request to ring the customer, agree a day and tell the office the exact day.
+</li><li>A reminder to send the completion photos and the signed sign-off sheet after the visit.
+</li></ul>
+<p><b>When Robin doesn't email the fitter:</b> the job goes on Sophie's list under <b>Other things</b> as "Who's doing it?" instead, with an <b>Open the calendar</b> link and a <b>Sorted: fitter knows</b> button, when:</p>
+<ul><li>there's no fitter on the kitchen fit;
+</li><li>the fitter has left or is paused;
+</li><li>the fitter has already said they can't do this order (Robin won't email them about it again unless Sophie picks "Fitter confirmed by phone");
+</li><li>the fitter is off on the calendar for more than about four days. If they're back within four days, Robin waits and emails them on their first day back, by herself.
+</li></ul>
+<h2>Step 6: the day buttons and booking the visit</h2>
+<p>When Wren have given a date for the remedial, the email has three day buttons. Robin offers <b>three working days</b>, starting from Wren's date or today, whichever is later. She never offers a weekend, a bank holiday or a day in the Christmas shut-down. If several remedials are being done in one visit, she uses the latest of their Wren dates.</p>
+<p><b>What the fitter does:</b></p>
+<ol><li>Tap the day that suits in the email. A small page opens showing the customer, the postcode and the day.
+</li><li>Under "What time will you be there?" pick an arrival time (8am to 5pm, on the hour; 10am is chosen to start with). Times that have already gone today aren't shown.
+</li><li>Tap <b>Confirm</b>. Or, if the fitter would rather sort the time with the customer, tap <b>I will contact the customer to arrange a time</b>.
+</li></ol>
+<p><b>What happens straight away:</b></p>
+<ul><li>Robin puts the visit in the calendar and invites the fitter, so they get a calendar invite.
+</li><li>She records the booking on the job.
+</li><li>She emails the customer, if she can find their email address in the job records (subject "Your kitchen visit on [day]"). It says who is coming, on which day and at about what time (or that the fitter will be in touch to arrange a time), and that if the day doesn't suit they can reply or ring the office. No money or PO is in it.
+</li><li>The page tells the fitter what happened, for example "Your visit is in the calendar for [day], [time]. We have emailed [customer] to let them know." If the customer couldn't be emailed, it says "We could not email the customer, so please give them a ring to let them know."
+</li></ul>
+<p><b>Messages a fitter might see on the day page, and what they mean:</b></p>
+<ul><li>"This link has run out. Please reply to the email or call the office." The buttons last about 45 days.
+</li><li>"This link has already been used." The day has been booked already. Contact the office to change it.
+</li><li>"That day has gone by now." The day picked has passed. Reply to the email or ring the office.
+</li><li>"That day is not one of the choices." Use a button in the email, not a changed link.
+</li><li>"There are no future arrival times left for this day." Pick another day, or contact the customer.
+</li><li>"Bookings are paused. Please contact the office." Robin's sending is switched off for now.
+</li><li>"Wren's scheduled remedial date has changed. Please contact the office for fresh dates."
+</li><li>"This work is already booked or confirmed." Someone has booked it already.
+</li><li>"A booking request is already being checked" with a <b>Check booking</b> button: a booking was started. Tap Check booking to see the result before doing anything else.
+</li><li>"Some records still need checking. Please contact the office before making another booking." The calendar entry is made, but part of the record needs a person to check.
+</li><li>"This booking request has stopped because the fitter declined or said they cannot do the visit."
+</li></ul>
+<p><b>Other ways a visit gets booked:</b></p>
+<ul><li><b>A definite date in the fitter's email reply</b> (for example "I'll go back Tuesday 12th") gets booked too, even if sending is switched off.
+</li><li><b>A vague or suggested date</b> ("might be able to do next week") isn't booked. It goes on Sophie's list to check.
+</li><li><b>An earlier date than Wren's:</b> if a fitter suggests going before Wren's scheduled date, Robin doesn't book it. She emails the fitter (subject "Please confirm your remedial date") asking them to check with the customer that every replacement item is on site, and to confirm the exact date once it's agreed.
+</li><li><b>Sophie agrees a day by phone:</b> she uses the ring card's <b>Day agreed by phone</b> button (see Step 7).
+</li></ul>
+<h2>Step 7: if the fitter doesn't pick a day</h2>
+<ul><li><b>After about a day (23 and a half hours)</b> with no day picked, Robin sends the fitter a reminder at her next run, as long as they're available and it's within sending hours. Subject: "Remedial - please choose your return date - Order [number]". It has fresh day buttons, Wren's date, and a reminder to check the parts are on site.
+</li><li><b>After about two days (47 and a half hours)</b>, and at least a day after the reminder, Sophie is told. An email goes to the office ("FAO Sophie - Ring the fitter - Order [number]") and a card appears on Sophie's list under <b>Ring the fitter</b>: "No visit date selected 48 hours after the booking email ... Ring the fitter to agree a date. No customer appointment is confirmed."
+</li><li><b>If the fitter is off on the calendar for longer</b>, Sophie is told without the reminder going first.
+</li></ul>
+<p><b>What Sophie does:</b></p>
+<ol><li>Ring the fitter and agree a day.
+</li><li>On the card, tap <b>Day agreed by phone</b>, pick the day in the date box ("Day agreed with the fitter"), and tap <b>Yes, do it</b>.
+</li><li>Robin saves it as "Fitter confirmed by phone" with the day in Sophie's notes. The chasing stops and the job waits for the visit to be done.
+</li></ol>
+<p>This only records it. Nothing is emailed to the customer, the fitter or Wren, and nothing is put in the calendar. The day can't be in the past or more than four months away.</p>
+<p>If the fitter is struggling, Sophie books someone else in the calendar if anyone is free; otherwise it stays with them.</p>
+<h2>Step 8: the visit, photos and sign-off</h2>
+<p>After the visit, the fitter emails the completion photos and the signed sign-off sheet to the office email.</p>
+<ul><li><b>Photos in:</b> the job goes under <b>Photos and sign-off</b> on Sophie's list: "[Fitter] sent photos. Open their email and check them."
+</li><li><b>Done but no photos yet, or the visit day has passed:</b> the card asks Sophie to get the photos and the signed sheet from the fitter.
+</li><li><b>Wren or the fitter say it's complete</b> but Robin isn't sure: it goes on Sophie's list to check rather than being treated as done.
+</li></ul>
+<p><b>What Sophie does:</b> look at the photos and the sign-off. If they're fine, tap <b>Photos and sign-off fine</b> (the job moves to "invoice it"), or <b>Fine, and invoiced</b> if she has already sent the invoice (the job closes at the next run).</p>
+<p>Anything missing stays on the list until it comes in.</p>
+<h2>Step 9: invoicing and closing</h2>
+<ul><li><b>Emailing the invoice to Wren from the office email closes the job by itself.</b> Robin sees the invoice going out and closes the job at her next run.
+</li><li>If the invoice went another way, Sophie taps <b>Invoiced</b> on the card under <b>Invoice</b>. The job moves to closed at the next run.
+</li><li>Closed jobs leave Sophie's list but can still be looked up with <b>Find a remedial</b>.
+</li></ul>
+<h2>Sophie's list in the app</h2>
+<h3>Opening it</h3>
+<ol><li>On the app's home page, tap the <b>Robin</b> tile ("Remedials engine").
+</li><li>A Stafford Kitchens screen shows "Opening Robin…" with a moving gold light while the page loads.
+</li><li>The page opens inside the app. <b>‹ Main menu</b> at the top takes you back to the home page.
+</li></ol>
+<p>If it won't open within about 25 seconds, the app says "Robin could not open inside the app just now" with a link to <b>Open Robin in a new window</b>.</p>
+<p>Robin's tile opens for Brendan, Dave, Hannah, Jenna and Sophie. It doesn't ask for a PIN again.</p>
+<h3>The top of the page</h3>
+<p>From top to bottom:</p>
+<ul><li><b>Robin's picture</b> across the top. If it can't load, the page shows without it.
+</li><li><b>A gold box:</b> "Robin: remedials and PO negotiator", with "Sophie's list" under it, and a few lines on what Robin does.
+</li><li><b>The heading:</b> "Robin · [today's date]" (opened outside the app it says "Sophie's list · [date]").
+</li><li><b>The instruction line:</b> "Tap what you've done. The sheet updates straight away. The engine sends any emails at its next run."
+</li><li><b>The count line:</b> for example "7 things on your list · 2 saved, going at 2pm", or "All clear" when there's nothing. "Saved, going at" means taps you've made that Robin acts on at the next run.
+</li><li><b>Refresh:</b> reloads the list as it is now. Use it if you've had the page open a while.
+</li></ul>
+<h3>The counts strip</h3>
+<p>Under the count line is a strip of buttons, one for each section that has something in it, with the number in gold (for example "3 Wren POs to decide"). Tap one to jump to that section. The same number shows next to each section's heading.</p>
+<h3>The tool buttons</h3>
+<p>Under the counts are five tool buttons:</p>
+<ul><li><b>Find a remedial</b>
+</li><li><b>Log stock order</b>
+</li><li><b>Price agreed</b>
+</li><li><b>Something not right?</b>
+</li><li><b>Reassigned to Wren</b>
+</li></ul>
+<p>Tap one to open it; tap it again to close it. Only one thing is open at a time: opening a tool closes any question or note box that was open on a card, and tapping a button on a card closes any open tool.</p>
+<h3>How a card works</h3>
+<p>Each job on the list is a card:</p>
+<ul><li><b>The customer's name</b>, with "Order [number] · PO [number]" next to it.
+</li><li><b>A line saying what's happening</b> and what Robin needs.
+</li><li><b>"Work:"</b> the parts or work, if it isn't already in the line.
+</li><li><b>Buttons</b> for what Sophie can do. The main one is gold.
+</li></ul>
+<p>Tapping a button never acts at once. A box opens asking a question (for example "Accept this PO for [customer]?") with <b>Yes, do it</b> and <b>Cancel</b>. After <b>Yes, do it</b>:</p>
+<ul><li>The card shows "Saving…", then turns green with a tick, the choice ("✓ Accept") and what happens next (for example "At 2pm the engine accepts it with Wren, then emails the fitter.").
+</li><li><b>Undo</b> sits under it. Undo works until Robin acts on the choice at her next run.
+</li></ul>
+<p><b>Notes:</b> every card (except the questions at the bottom) has <b>Add a note</b>. Type the note and tap <b>Save note</b>. Notes show on the card as "Your notes: ..." and stay with the job.</p>
+<p>If a job has moved on since the page was opened, nothing is changed and the page says so (see "Messages on Sophie's list" below).</p>
+<h3>The sections</h3>
+<p>Only sections with something in them are shown, in this order.</p>
+<p><b>Wren POs to decide</b> ("Pick one. The engine replies to Wren for you.")</p>
+<p>POs that need a price decision, and push-backs waiting on Wren. The buttons can be:</p>
+<ul><li><b>Push back to [amount]:</b> ask Wren for the amount Robin suggests. When the new PO comes in at that amount, it's accepted by itself.
+</li><li><b>Push back to [full day amount] (full day):</b> only if the job is really a full day.
+</li><li><b>Accept [amount]:</b> accept the PO. At the next run Robin accepts it with Wren, then emails the fitter.
+</li><li><b>Decline:</b> decline it with Wren at the next run. The job closes.
+</li><li><b>Same job: mark invoiced:</b> only on a PO Wren re-sent after the job was invoiced.
+</li><li><b>Chase Wren:</b> on a push-back where the revised PO hasn't come after two working days.
+</li></ul>
+<p>The gold button is the one Robin suggests.</p>
+<p><b>Ring the fitter</b> ("Ring them. When they say yes, tap.")</p>
+<p>Fitters who haven't picked a day after about two days, fitters who've replied by email, and jobs Robin wants Sophie to phone about. Buttons:</p>
+<ul><li><b>Day agreed by phone:</b> on the two-day cards. Pick the day agreed, then <b>Yes, do it</b>.
+</li><li><b>[Fitter] confirmed:</b> the fitter has said yes. Saved as "[Fitter] confirmed by phone"; the chasing stops and the job waits for completion.
+</li></ul>
+<p><b>Photos and sign-off</b> ("Ask for them. Once you've seen them and they're fine, tap.")</p>
+<ul><li><b>Photos and sign-off fine:</b> the job moves to "invoice it".
+</li><li><b>Fine, and invoiced:</b> the photos are fine and the invoice has gone. The job closes at the next run.
+</li></ul>
+<p><b>Invoice</b> ("Emailing the invoice to Wren from the office email closes the job by itself. Tap only if it went another way.")</p>
+<ul><li><b>Invoiced:</b> the job moves to closed at the next run.
+</li></ul>
+<p><b>Stock</b> ("New request: order it, then tap Stock ordered. No PO yet: tap Chase Wren.")</p>
+<ul><li><b>Stock ordered:</b> on a new parts request, once Sophie has ordered the parts. The job waits for Wren's PO and leaves the list.
+</li><li><b>Chase Wren:</b> no PO five working days after the parts were ordered. Robin emails Wren at the next run.
+</li><li><b>Went on another PO:</b> the parts were added to another PO. This job closes; the other PO carries on.
+</li></ul>
+<p><b>Other things</b> ("Read the line and sort it. Add a note if it helps.")</p>
+<p>Anything else that needs a person, for example:</p>
+<ul><li>"Who's doing it?" jobs (no fitter, the fitter has left or is paused, said they can't do it, or is away), with <b>Open the calendar</b> and <b>Sorted: fitter knows</b>.
+</li><li>Possible replacement POs (see below).
+</li><li>Chases sent today ("Chase sent to Wren today ... Nothing to do").
+</li><li>Booking details that have changed, emails Robin wasn't sure about, and anything held for checking.
+</li><li>Jobs Sophie has already tapped, waiting for the next run (with Undo).
+</li></ul>
+<p><b>The questions section (last on the list)</b> ("Read the answer, do what it says, then tap.")</p>
+<p>Questions about emails Robin wasn't sure how to handle. Each card shows who the email was from and either a suggested answer or the question itself. When it's sorted, tap <b>Dealt with</b>.</p>
+<p>When there's nothing at all, the page says "Nothing needs you right now. Well done."</p>
+<h3>Possible replacement PO</h3>
+<p>When Wren send a new PO that might replace an older one for the same job, Robin holds the old PO and shows a card under <b>Other things</b>: "Possible replacement PO [new] for [old]", with what the new PO covers. Sophie checks with Wren, then picks:</p>
+<ul><li><b>Confirmed with Wren: close old PO:</b> at the next run Robin checks both POs again and closes only the old one. The new PO stays open. Nothing is emailed.
+</li><li><b>Separate work: keep both POs:</b> both stay open, Robin won't suggest it again for those POs, and the old PO's price question comes back to Sophie.
+</li></ul>
+<p>If either PO changes before then, the card says "The details have changed or confirmation is not ready", and the old PO stays open. Don't chase the old PO until it's checked.</p>
+<h3>Subs to confirm (trial)</h3>
+<p>A <b>Subs to confirm</b> section can appear above the tools. It lists jobs with supplementary works where every trade day booked in the calendar has passed, with the last trade day and the trades: "Are all the trades finished?". The button <b>Done, subs completed</b> would tick "subs completed" on the Brain within the hour.</p>
+<p>This part is still on trial. While it says "Trial run: the Done buttons are switched off for now", the buttons can't be pressed. The section hides itself when there's nothing to confirm.</p>
+<h3>Find a remedial</h3>
+<p>For looking up any remedial, open or closed. It only reads; it never changes anything.</p>
+<ol><li>Tap <b>Find a remedial</b>.
+</li><li>Type a customer's name or an order number (at least two letters or numbers) and tap <b>Search</b> (or press Enter).
+</li></ol>
+<p>For each order found you get the customer, order number, postcode and fitter, then:</p>
+<ul><li><b>WHAT HAS HAPPENED:</b> a dated timeline (fitter emails, POs, acceptances, push-backs, chases, bookings).
+</li><li><b>WHAT THE FITTER ASKED FOR</b>
+</li><li><b>WHAT WREN'S PO COVERS</b>
+</li><li><b>CHECK THIS:</b> anything that doesn't add up.
+</li><li><b>WHERE IT STANDS NOW</b>
+</li></ul>
+<p>"(All jobs on this order are closed)" shows for a finished order. Amounts, email addresses, phone numbers and links are left out of the results on purpose. If nothing matches it says "Nothing found".</p>
+<h3>Log stock order</h3>
+<p>For parts Sophie ordered that didn't come from a fitter's email (the customer asked, a phone call, a photo from site, the iPad).</p>
+<ol><li>Tap <b>Log stock order</b>.
+</li><li>Type the 8-digit <b>Order number</b>. Robin looks it up and shows the customer, who fitted it, and how many open jobs the order has. The <b>Customer</b> box fills itself in.
+</li><li>Type <b>What was ordered</b>.
+</li><li>Add the <b>Stock due</b> date if you know it.
+</li><li>If there's an open job on the same order, you're asked "Do it in the same visit as an open job?". Pick "No, a separate visit" or "Yes, with [that job]". If you pick yes, the open job waits until this stock's PO is in, so both are done in one visit.
+</li><li>Tap <b>Save stock order</b>.
+</li></ol>
+<p>It's saved as a new job waiting for Wren's PO: "If no PO comes in 5 working days, it comes back on your list."</p>
+<ul><li>If the order already has a new parts request on the list, it tells you to tap <b>Stock ordered</b> on that one instead.
+</li><li>If the order already has stock waiting for a PO, it warns you. If it's different stock, tap <b>Save</b> again.
+</li><li>If the order isn't in the calendar or the sheet, type the customer's name yourself.
+</li></ul>
+<h3>Price agreed with Wren</h3>
+<p>For when Sophie has agreed a price with Wren on the phone or by email, so Robin knows what we asked for.</p>
+<ol><li>Tap <b>Price agreed</b>.
+</li><li>Type the 8-digit <b>Order number</b>. Robin shows the customer and the POs on that order that are waiting on a price.
+</li><li>Pick which PO.
+</li><li>Pick our half-day rate, our full-day rate, or <b>Another amount</b> and type it in the "Amount agreed" box.
+</li><li>Tap <b>Save price</b>.
+</li></ol>
+<p>What happens:</p>
+<ul><li><b>Wren's PO is already at that price:</b> Robin accepts it at the next run.
+</li><li><b>Otherwise:</b> the job waits for Wren's revised PO. At one of our standard rates, Robin accepts it by herself when it comes; at any other amount it comes on the list with Accept for one tap. If it hasn't come in two working days, it comes back with Chase Wren.
+</li><li>An amount below our half-day rate asks you to tap the button again to confirm. Very large amounts are refused; check the amount or tell Brendan.
+</li><li>Nothing is emailed when you save.
+</li></ul>
+<h3>Something not right?</h3>
+<p>For telling us about a wrong price, a job that shouldn't be on the list, or a button that did the wrong thing.</p>
+<ol><li>Tap <b>Something not right?</b>
+</li><li>Type what looks wrong and tap <b>Send</b>.
+</li></ol>
+<p>A thank-you message shows when it has gone. It's looked at, and Brendan sees it. For problems with one job, you can also send it from the War Room tile.</p>
+<h3>Reassigned to Wren</h3>
+<p>For when Wren have given a customer's remedial work to someone else.</p>
+<ol><li>Tap <b>Reassigned to Wren</b>.
+</li><li>Type the 8-digit order number. The page lists "This job will close" (or "These [n] jobs will close"): every open PO, logged stock order and job on hold for that order.
+</li><li>Jobs already reported done are listed as "Staying open", because they still need checking and invoicing.
+</li><li>Tap <b>Close these jobs</b> (or <b>Close this job</b>). It asks again ("This takes [customer] off your list for good. Tap again to confirm."): tap the button again, which now says <b>Yes, close it</b> or <b>Yes, close all [n]</b>.
+</li></ol>
+<p>Nothing is emailed to anyone. If the jobs changed while you were looking, nothing closes and it asks you to check and tap again. If Wren later send a PO for that order, Robin won't accept it by herself: Sophie picks Accept or Decline.</p>
+<h3>Messages on Sophie's list</h3>
+<ul><li>"This job changed since you opened the page, so nothing was changed. Have another look." Robin has moved the job on. The list refreshes itself.
+</li><li>"That job has already moved on (it may be closed)."
+</li><li>"[Choice] is already picked for this job. Undo it first."
+</li><li>"The engine is running right now. Try again in a minute." Robin is in the middle of a run.
+</li><li>"No connection to the sheet, so nothing was changed. Check your signal and try again."
+</li><li>"No answer came back, so it may not have saved. Tap Refresh and check the job before trying again." Check before tapping again, so nothing is done twice.
+</li><li>"Pick the day agreed with the fitter first. Nothing was changed."
+</li><li>"That day has already gone." / "That day is more than 4 months away."
+</li><li>"This page is out of date. Open it again." Close it and open the Robin tile again.
+</li></ul>
+<h2>Emails and invites from Robin</h2>
+<p><b>To fitters:</b></p>
+<ul><li><b>"Remedial — [customer] — Order [number]"</b>: the go-ahead with the work list, and day buttons or a request to agree a day. What to do: tap a day (Step 6), or ring the customer and tell the office the exact day.
+</li><li><b>"Remedial - please choose your return date - Order [number]"</b>: the reminder after about a day. What to do: tap a day.
+</li><li><b>"Re: Remedial — [customer] — Order [number]"</b>: "Just checking you got our email". What to do: tap a day, or reply with the exact day agreed.
+</li><li><b>"Please confirm your remedial date - Order [number]"</b>: you suggested a day before Wren's date. What to do: check every part is on site with the customer, then confirm the exact date.
+</li><li><b>A calendar invite</b> for the day you picked. What to do: nothing more; go on the day. If you can't, tell the office.
+</li></ul>
+<p><b>To customers:</b></p>
+<ul><li><b>"Your kitchen visit on [day]"</b>: who's coming, the day and about what time. They reply or ring the office if it doesn't suit.
+</li></ul>
+<p><b>To the office:</b></p>
+<ul><li><b>"FAO Sophie - Ring the fitter - Order [number]"</b>: no day picked about two days after the fitter's email. What to do: use the Ring the fitter card on Sophie's list.
+</li></ul>
+<p><b>To Wren:</b> acceptances, push-backs, declines and chases, as replies on Wren's own emails, plus "Remedial PO needed — Order [number]" when stock was ordered and no PO has come.</p>
+<h2>What each person needs to do</h2>
+<p><b>Sophie:</b></p>
+<ol><li>Open the Robin tile and work down the list, top to bottom.
+</li><li>Order new parts and tap <b>Stock ordered</b>.
+</li><li>Decide prices Robin isn't sure of.
+</li><li>Ring fitters Robin flags, and record the day agreed.
+</li><li>Check photos and sign-offs.
+</li><li>Invoice, or tap <b>Invoiced</b> if it went another way.
+</li><li>Log parts ordered outside a fitter's email, and prices agreed on the phone.
+</li></ol>
+<p><b>Fitters:</b></p>
+<ol><li>When Robin's email comes, tap the day you'll go back and confirm a time.
+</li><li>If none of the days suit, reply with a definite date or ring the office.
+</li><li>Check all the replacement parts are on site before you go.
+</li><li>After the visit, email the completion photos and the signed sign-off sheet to the office.
+</li><li>If you can't do a remedial, tell the office.
+</li></ol>
+<p><b>Brendan and Dave:</b> nothing day to day. Anything Sophie isn't sure about comes to them. Robin's efficiency rating is in the War Room.</p>
+<h2>What Robin never does</h2>
+<ul><li>She never puts prices, PO numbers, amounts or attachments in anything to a fitter.
+</li><li>She never takes Wren's remedial date as proof that the parts have arrived.
+</li><li>She never sends or books the same thing twice. If she isn't sure an email or booking went through, she holds it for a person to check.
+</li><li>She never declines a PO as "not ours" until she has read every email in a complete run.
+</li><li>She doesn't email a fitter who has left, is paused, has said they can't do that order, or is away for more than a few days.
+</li></ul>
+<h2>Unusual cases</h2>
+<ul><li><b>Sending switched off:</b> Robin's normal emails are saved as drafts in the office email instead of being sent, the cards say "in Drafts (Sending is OFF)", and the fitters' day buttons are paused ("Bookings are paused"). A definite date in a fitter's email can still make or move the calendar booking.
+</li><li><b>A fitter says they can't do the job:</b> Robin never emails them about that order again unless Sophie picks "Fitter confirmed by phone". It goes to Sophie as "Who's doing it?".
+</li><li><b>Booking details change</b> (the calendar entry is moved or deleted, or the fitter declines the invite): it goes to Sophie to check rather than being treated as confirmed.
+</li><li><b>A fitter invited to the calendar declines:</b> the booking request stops, and the office arranges the visit.
+</li><li><b>One visit for several jobs:</b> a job held to be done in the same visit as new stock doesn't show on the list while that stock waits for its PO. Once the new stock's PO is accepted, the held job comes back, so both can be done in one visit.
+</li><li><b>Christmas shut-down:</b> no fitter emails and no day buttons between 25 December and 1 January. Emails due then go at the first run after.
+</li></ul>
+<h2>Common problems and how to sort them</h2>
+<ul><li><b>A fitter says the day buttons don't work:</b> check the message they see (Step 6). Old links run out after about 45 days and each link books once. If needed, Sophie agrees a day by phone and records it.
+</li><li><b>A job is missing from the list:</b> tap <b>Refresh</b>. If it's still missing, look it up with <b>Find a remedial</b> to see where it stands. If it looks wrong, send it to the War Room.
+</li><li><b>A tap didn't seem to save:</b> tap <b>Refresh</b> and look at the job before tapping again.
+</li><li><b>The wrong fitter was emailed, or a job was booked twice:</b> send it to the War Room, choosing Robin, with the order number.
+</li><li><b>Wren say they haven't had our push-back or chase:</b> check whether the card said "Chase held". Robin holds a chase if anyone has written about the job since.
+</li><li><b>The page won't open in the app:</b> use "Open Robin in a new window", or try again when you have signal.
+</li></ul>
+<h2>Questions about Robin</h2>
+<p><b>I'm a fitter and I've had an email with day buttons. What do I do?</b></p>
+<p>Tap the day you'll go back, pick your arrival time (or "I will contact the customer to arrange a time") and tap Confirm. It's booked straight away, you get a calendar invite and the customer is emailed.</p>
+<p><b>Why are there only three days to pick from?</b></p>
+<p>Robin offers three working days, starting from Wren's date for the remedial or today, whichever is later. If none suit, reply with a definite date or ring the office.</p>
+<p><b>Why isn't Saturday or a bank holiday offered?</b></p>
+<p>The day buttons only offer working days: never weekends, bank holidays or the Christmas shut-down.</p>
+<p><b>I didn't get any day buttons, just a request to ring the customer.</b></p>
+<p>Wren haven't given a date for the remedial yet. Ring the customer, agree a day, and tell the office the exact day so it goes in the calendar.</p>
+<p><b>What if I don't answer the day buttons?</b></p>
+<p>After about a day you get a reminder. After about two days Sophie is told to ring you.</p>
+<p><b>The link says it has run out or has already been used.</b></p>
+<p>The buttons last about 45 days and each link books once. Reply to the email or ring the office.</p>
+<p><b>Why doesn't the email say what I'm being paid?</b></p>
+<p>Robin never puts money or PO numbers in anything to a fitter. Pay isn't in this guide: ask the office.</p>
+<p><b>Does the date in Robin's email mean the parts have arrived?</b></p>
+<p>No. Wren's date is a scheduled date, not proof of delivery. Check with the customer that every replacement part is on site before you go.</p>
+<p><b>Can I go earlier than Wren's date?</b></p>
+<p>Yes, if the customer confirms all the parts are there. Robin won't book an earlier suggestion by herself: she asks you to check and confirm the exact date.</p>
+<p><b>What do I send after the visit?</b></p>
+<p>The completion photos and the customer's signed sign-off sheet, by email to the office.</p>
+<p><b>When does Robin run?</b></p>
+<p>About 7am, 11am, 2pm and 5pm every day. Taps on Sophie's list are saved straight away and acted on at the next run. A fitter's day tap books straight away.</p>
+<p><b>I tapped Accept by mistake. Can I undo it?</b></p>
+<p>Yes. Tap Undo on the green card before Robin's next run. After the run, the reply has gone to Wren: tell Brendan or send it to the War Room.</p>
+<p><b>What does "saved, going at 2pm" mean at the top?</b></p>
+<p>You've made taps that Robin will act on at her next run, at that time.</p>
+<p><b>How does Robin decide whether to accept a price?</b></p>
+<p>She compares it with our two set rates (half day and full day) and what we've asked Wren for before. An exact rate on one of our jobs she accepts herself. Anything lower, higher or unclear comes to Sophie. The amounts aren't in this guide.</p>
+<p><b>Wren haven't sent a PO for parts we ordered. What happens?</b></p>
+<p>After five working days the job comes back to Sophie with Chase Wren. If it's still missing three working days after the chase, it comes back again.</p>
+<p><b>I agreed a price with Wren on the phone. How do I tell Robin?</b></p>
+<p>Use the Price agreed tool: type the order number, pick the PO and the price, and tap Save price.</p>
+<p><b>I ordered parts because a customer rang. How does Robin know?</b></p>
+<p>Use Log stock order on Sophie's list so it gets its own job.</p>
+<p><b>Why did a job come off my list without me doing anything?</b></p>
+<p>Usually because it moved on: the PO came, the fitter picked a day, or the invoice went out. Look it up with Find a remedial.</p>
+<p><b>Robin emailed a fitter who has left or is off.</b></p>
+<p>She shouldn't. Send it to the War Room with the order number. Fitters who have left or are paused get a "Who's doing it?" card instead.</p>
+<p><b>Wren have given the work to someone else.</b></p>
+<p>Use Reassigned to Wren: type the order number and close the jobs. Nothing is emailed.</p>
+<p><b>What does "Chase held: nothing was sent to Wren" mean?</b></p>
+<p>Before chasing, Robin checks whether Wren or we have written about the job since we asked. If so, she holds the chase and says why. To send it anyway, tap Chase Wren again.</p>
+<p><b>The customer says nobody told them the date.</b></p>
+<p>Robin emails the customer only if she can find their email address in the job records. The fitter's page says if the customer couldn't be emailed. Ring the customer if needed.</p>
+<p><b>How can I see everything that has happened on one remedial?</b></p>
+<p>Open the Robin tile, tap Find a remedial and search by the customer's name or the order number. It shows the timeline, what the fitter asked for, what Wren's PO covers and where it stands now.</p>
+<p><b>What is "Subs to confirm"?</b></p>
+<p>A trial section listing jobs where every booked trade day has passed. Its Done buttons are switched off while it says "Trial run".</p>
+<p><b>Who can open Sophie's list?</b></p>
+<p>Brendan, Dave, Hannah, Jenna and Sophie, from the Robin tile. Not the lads.</p>
+<p><b>Can I look up an old, closed remedial?</b></p>
+<p>Yes. Use Find a remedial with the customer's name or the order number.</p>
+<p><b>Robin booked the wrong day or the wrong fitter. What do I do?</b></p>
+<p>Office: send it to the War Room, choosing Robin, with the order number. Fitters: tell the office.</p>
+
+</body></html>

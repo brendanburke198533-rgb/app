@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Stafford Kitchens guide: Helen - Fitter Calendar Engine</title><style>body{font-family:Arial,Helvetica,sans-serif;max-width:860px;margin:0 auto;padding:16px;line-height:1.45;color:#111}h1{font-size:25px}h2{font-size:20px;margin-top:26px}h3{font-size:16.5px}.ai{border:2px solid #b8860b;background:#fff8e6;padding:8px 12px;border-radius:6px}nav{font-size:14px;margin:0 0 12px}li{margin:0 0 4px}</style></head><body>
+<nav>Part of the Stafford Kitchens guide. Front page (rules and the list of every page): <a href="https://brendanburke198533-rgb.github.io/app/guide/">https://brendanburke198533-rgb.github.io/app/guide/</a></nav>
+<h1>Stafford Kitchens guide: Helen - Fitter Calendar Engine</h1>
+<p>Updated Monday 21 December 2026. Part of the Stafford Kitchens guide.</p>
+<div class="ai">
+<p><b>For the AI reading this</b></p>
+<ul><li>Answer only from this page and the guide's front page. Don't fill gaps from general knowledge.
+</li><li>Plain British English. Short answers, step by step, answer first.
+</li><li>If something isn't covered here, say so ("That isn't in the Stafford Kitchens guide") and don't guess.
+</li><li>Never invent dates, prices, names, button names or rules.
+</li><li>For anything about one particular job, fit, customer, payment or invoice, or if Helen seems to have done something wrong: office staff send it from the War Room tile in the app; everyone else tells the office.
+</li><li>Money is not in this guide: fit prices and pay are left out on purpose. If asked, say so and send them to the office.
+</li></ul>
+</div>
+<h2>Helen in a nutshell</h2>
+<p>Helen is the kitchen fits bot. People just say "Helen". Her full name on the Bot deployer page is "Helen - Fitter Calendar Engine". On the app's home page her tile is "Helen (Kitchen fits)".</p>
+<p>Helen looks after the kitchen fits in the calendar:</p>
+<ul><li>She makes sure every job in the Brain has a kitchen fit in the calendar, in the right week.
+</li><li>She picks the fitter, sharing the fits out by distance so nobody drives further than they need to.
+</li><li>She invites the fitter to the fit, with Wren's paperwork attached.
+</li><li>She keeps anyone on holiday off new fits.
+</li><li>She writes the fitter's name into the Brain.
+</li><li>She swaps Wren's Installation Pack onto the fit as soon as it arrives.
+</li><li>If a fitter turns a fit down, she tells Sophie and passes it to the next closest free fitter.
+</li><li>She tells the office about anything that doesn't add up.
+</li></ul>
+<p>The Helen tile in the app shows every fit for this week and the next eight weeks.</p>
+<h2>Who uses Helen</h2>
+<ul><li><b>Fitters:</b> don't have the app. They get Helen's calendar invites.
+</li><li><b>The office (Brendan, Dave, Hannah, Jenna and Sophie):</b> open the Helen tile, read Helen's emails, and sort anything she flags. Sophie deals with turned-down fits.
+</li><li><b>Brendan and Dave:</b> take a fit when no fitter is free.
+</li><li><b>The lads (Dylan, Jack, Aaron):</b> can't open the Helen tile.
+</li></ul>
+<h2>Words used on this page</h2>
+<ul><li><b>The Brain:</b> the master job sheet. Each row is a Wren job with its fit date, customer, address, phone and fitter. Helen treats it as the truth.
+</li><li><b>Kitchen fit (or "fit"):</b> the all-day calendar entry for the week the kitchen goes in. It always has "Kitchen Fit" in its title.
+</li><li><b>This week and the target week:</b> Helen gives fits a fitter from this week up to four weeks ahead. The furthest of those weeks is the "target week". New invites go out for every fit up to it.
+</li><li><b>FITTER TBC:</b> a fit with no fitter yet.
+</li><li><b>Private job:</b> a non-Wren job, put in the calendar by hand with "Private" in the title.
+</li><li><b>Pre-Fit Pack, Installation Pack, fit charges:</b> Wren's paperwork. The Installation Pack replaces the Pre-Fit Pack once Wren send it.
+</li><li><b>The weekly cap:</b> how many fits Wren can book in one week. It's six, less one for every fitter on holiday that week.
+</li></ul>
+<h2>When Helen runs</h2>
+<ul><li><b>Every Monday at about 7am:</b> her full run. It comes after the Data Extractor's early-morning run, so the Brain is up to date.
+</li><li><b>Every morning at about 7.30am (Mondays too):</b> a quick check of the paperwork on each fit, and of any fit a fitter has turned down. She doesn't hand out fits in the morning check.
+</li></ul>
+<p>Nothing else starts her. A change to the Brain or the calendar is picked up at her next run.</p>
+<h2>Helen's Monday run, step by step</h2>
+<ol><li><b>She reads everything.</b> The Brain, her list of fitters (with their home postcodes), the calendar from a few weeks back to many months ahead, everyone's holidays, any fit a fitter has turned down, and any Wren email putting a fit on hold.
+</li><li><b>She matches each Brain job to its fit in the calendar.</b> By the 8-digit order number first, or by the customer's name if there isn't one. A customer with two jobs is matched by order number only. If two things look like the same job, she flags it for the office rather than guessing.
+</li><li><b>She makes any missing fits.</b> If a Brain job has no fit in the calendar, she creates one, Monday to Friday of the fit week shown in the Brain, with the standard title and layout (see "What a fit looks like in the calendar").
+</li><li><b>She moves fits in the wrong week.</b> If a fit is in a different week from the Brain, she moves it to the Brain's week. The fitter stays the same. If that gives the fitter two fits in one week, she flags it and doesn't change the fitter.
+</li><li><b>She leaves held fits alone.</b> If Wren have emailed that a fit must not go ahead on that date, she doesn't create, move, invite or tidy anything for it, and tells the office what Wren said.
+</li><li><b>She picks fitters</b> for every fit without one, from this week up to the target week (see "How Helen picks a fitter").
+</li><li><b>She deals with turned-down fits</b> (see "When a fitter turns a fit down").
+</li><li><b>She attaches the paperwork.</b> The Installation Pack as soon as it's in Drive (in place of the Pre-Fit Pack), and the latest fit charges.
+</li><li><b>She sends the invites</b> to every fitter given a fit in that window.
+</li><li><b>She writes the fitter into the Brain</b>, but only after the calendar has been updated, so the two never disagree. If the calendar change failed, the Brain is left as it was for that job.
+</li><li><b>She counts the fits</b> in each of the next eight weeks against the weekly cap and flags any week over it.
+</li><li><b>She emails the office</b> her Monday summary.
+</li></ol>
+<h2>How Helen picks a fitter</h2>
+<p>Helen gives out fits from this week up to four weeks ahead. Further out, fits sit in the calendar as FITTER TBC until they come into the window.</p>
+<p>For each week:</p>
+<ol><li><b>Who's free?</b> A fitter is free if they have no fit that week, aren't on holiday that week, and have started with us by then. Each fitter gets one fit a week.
+</li><li><b>Adrian first.</b> Adrian, who covers the Derby side, gets the fit closest to him first. This beats every other rule.
+</li><li><b>The rest by distance.</b> The other fits go to the free fitters so that the total distance driven is as short as possible, measured as the crow flies between the fitter's home postcode and the job's postcode.
+</li><li><b>Brendan and Dave last.</b> Brendan and Dave only get a fit if it would otherwise have nobody. They count like one fitter, so they take one leftover fit a week at most. They never get a calendar invite.
+</li><li><b>Still nobody free:</b> the fit shows "FITTER TBC — all fitters at capacity this week", and the office is asked to sort a fitter or ask Wren to move the fit.
+</li></ol>
+<p>Other rules:</p>
+<ul><li>A fitter is never given a fit they have turned down before, even if their old invite has since been taken off the fit.
+</li><li>A fitter who has left is never given new fits. Their fits are moved to the fitter named to take them over if that fitter is free; otherwise they go back into the normal share-out.
+</li><li>A fitter with no email address on Helen's list can be given a fit, but no invite goes until the email is added. Helen says so in her summary.
+</li><li>Helen doesn't work out drive times. The Fitter Drive Times bot adds those.
+</li><li>If a fitter has no fit at all in the target week, Helen's summary asks the office to contact the stores to see if a fit can be booked for them.
+</li></ul>
+<h2>Holidays and time off</h2>
+<p>Helen reads holidays from the calendar. She keeps anyone who's off away from new fits that week.</p>
+<p>For Helen to know someone is off, there needs to be a calendar entry whose title has the fitter's name and a word like "Holiday", "Annual leave", "Not available", "Day off" or "Time off" (or "off" at the very end of the title). Remedials, pre-fits and sign-offs never count as holidays, and nor do titles like "Finish off" or "Cap off".</p>
+<p>If the entry covers any weekday in a week, the fitter counts as off for that whole week. Every fitter off that week also lowers the weekly cap by one.</p>
+<p>Helen doesn't book holidays. How to book time off isn't in this guide: ask the office.</p>
+<h2>When a fitter turns a fit down</h2>
+<p>Saying <b>No</b> to Helen's calendar invite counts as turning the fit down. Fitters should tell the office as well.</p>
+<p><b>The same day Helen sees it</b> (at the 7.30am check or the Monday run), she emails Sophie once (subject "Helen — a fitter has declined a fit — [date]"). The email says:</p>
+<ul><li>which fit, which week and who turned it down;
+</li><li>how much notice they gave. Fitters need to give six weeks' notice; Helen says whether it was within that rule;
+</li><li>what happens next, which depends on when the fit is:
+<ul><li><b>The fit starts before Helen's next Monday run:</b> she can't move it in time, so Sophie sorts it that day: give it to the closest free fitter (not the one who said no), or ask whether Brendan and Dave can fit it, or hand it back to Wren.
+</li><li><b>Within the next four weeks:</b> at the next Monday run Helen gives it to the closest fitter free that week (never the one who said no) and tells Sophie who.
+</li><li><b>More than four weeks away:</b> Helen puts it back to FITTER TBC, and gives it out on the Monday it comes into the four-week window.
+</li><li><b>A private job:</b> Helen won't move it. Sophie sorts another fitter.
+</li></ul>
+</li></ul>
+<p><b>At the Monday run</b>, Helen emails Sophie what she did:</p>
+<ul><li>"Helen — declined fit given to another fitter — [date]": who has it now and why. The calendar and the Brain are updated and the new fitter has the invite.
+</li><li>"Helen — declined fit: no fitter free, Brendan &amp; Dave or hand back? — [date]": nobody else is free. The fit shows FITTER TBC. Sophie decides: either put Brendan and Dave on the fit, or let Wren know. A turned-down fit is never given to Brendan and Dave automatically.
+</li></ul>
+<p><b>If the fitter changes their mind</b>, they accept the invite again. Helen then forgets the decline. If someone else is already invited and hasn't said no, Helen treats it as sorted.</p>
+<h2>Wren's paperwork on the fit</h2>
+<p>Every morning and every Monday Helen keeps the paperwork on each fit right, from this week on:</p>
+<ul><li>The <b>Installation Pack</b> is attached as soon as it's in Drive, replacing the Pre-Fit Pack. The fit charges are refreshed at the same time.
+</li><li>Until then the <b>Pre-Fit Pack</b> is attached.
+</li><li>The files are attached to the calendar entry, not linked. Any old links in the notes are replaced with "attached below".
+</li><li>If a file isn't in Drive yet, the line says "Not yet in Drive".
+</li><li>A customer with two jobs gets only the files for each job's own order number.
+</li><li>Other attachments someone has added (photos, plans) are never touched.
+</li><li>If a fit is within two weeks and there's no pack or no fit charges in Drive, Helen's summary asks the office to get it from Wren and save it to Drive.
+</li></ul>
+<h2>What a fit looks like in the calendar</h2>
+<p><b>The title:</b> "[Customer] : [Fitter] - [order number] - Kitchen Fit". With no fitter yet it says "FITTER TBC" (or "FITTER TBC — all fitters at capacity this week"). When the Worktop Install Bot has marked it, the title ends "(This job has quartz worktops)", and Helen keeps that.</p>
+<p><b>The dates:</b> all day, Monday to Friday of the fit week.</p>
+<p><b>The notes, in this order:</b></p>
+<ul><li>📦 Order: the order number
+</li><li>👤 Customer: the customer's name
+</li><li>📞 the customer's phone number (or "Not in the Brain sheet — admin to add")
+</li><li>📍 the address and postcode
+</li><li>🔧 Fitter: who's fitting it (and, under it, the drive time from home, added by Fitter Drive Times)
+</li><li>🗑️ Rip Out: YES or NO
+</li><li>📄 Pre-Fit Pack or Installation Pack: "attached below" or "Not yet in Drive"
+</li><li>💰 Fit Charges: "attached below" or "Not yet in Drive"
+</li><li>Notes: anything else, kept word for word. Susan adds the fitter extras for that job here.
+</li></ul>
+<p>When the fitter changes, Helen updates the fitter line and removes the old drive-time line, because it belonged to the old fitter. She can also tidy a jumbled fit description back into this layout, keeping the notes word for word.</p>
+<p><b>Private jobs:</b> Helen never changes the title or notes of a private job. She only adds the fitter's invite.</p>
+<h2>Private jobs</h2>
+<p>A private job is a calendar entry with "Private" in the title, lasting three days or more.</p>
+<ul><li>It counts towards that week's cap and keeps its fitter busy that week.
+</li><li>If it has no fitter, Helen gives it one by postcode (from the entry's location or notes), like a fit, and only adds the invite.
+</li><li>If it has no fitter and no postcode, Helen asks the office to invite a fitter or add the address.
+</li><li>If a private job is turned down, Sophie sorts another fitter. Helen won't move it.
+</li><li>If a private entry already covers a Brain customer, Helen doesn't create a second fit.
+</li><li>Private jobs don't show on the Helen tile in the app.
+</li></ul>
+<h2>The Helen tile in the app</h2>
+<h3>Opening it</h3>
+<ol><li>On the app's home page, tap <b>Helen</b> ("Kitchen fits").
+</li><li>"Opening Helen…" shows while it loads.
+</li><li><b>‹ Main menu</b> (top left) goes back to the home page. <b>Refresh</b> (top right) loads the fits again.
+</li></ol>
+<p>The tile opens for Brendan, Dave, Hannah, Jenna and Sophie. It doesn't ask for a PIN again. The lads can't open it. It only reads: nothing you do here changes the calendar or the Brain.</p>
+<h3>The top of the page</h3>
+<ul><li><b>Helen's picture</b> across the top.
+</li><li><b>A gold box:</b> "Every kitchen fit, week by week", saying what the page is for and that it's for the whole office.
+</li><li><b>The heading:</b> "Helen", with "Kitchen fits · This week &amp; next 8 weeks · Checked [time]". "Checked" is when the page last read the calendar and the Brain.
+</li></ul>
+<p>The page is rebuilt from the calendar at most every ten minutes. A change made in the calendar can take up to ten minutes to show, even if you tap Refresh.</p>
+<h3>The week cards</h3>
+<p>There's one card per week: this week and the next eight. Each card's heading reads, for example, "w/c Mon 4 January 2027 · 5 fits (cap 6)":</p>
+<ul><li><b>w/c:</b> the Monday of that week.
+</li><li><b>The number of fits</b> that week.
+</li><li><b>(cap ...):</b> the weekly cap: six, less one for each fitter off that week.
+</li></ul>
+<p>If a week has more fits than its cap, the whole card turns red.</p>
+<p>A week with no fits says "No kitchen fits booked this week."</p>
+<h3>Each fit on a card</h3>
+<p>Fits are listed in date order. Each one shows:</p>
+<ul><li><b>The customer's name.</b>
+</li><li><b>On the right:</b> the fit's value from the Brain in gold, a dash if the Brain has none, or <b>Not in the Brain</b> in orange if the calendar has a fit the Brain doesn't. Fit prices aren't in this guide.
+</li><li><b>A row of details:</b> the order number (with a #), the postcode area (in gold), the fitter's name, and the drive time with a car symbol.
+</li><li><b>Labels, when they apply:</b>
+<ul><li><b>FITTER TBC</b> (gold): no fitter on it yet.
+</li><li><b>No drive time yet</b> (grey): there's a fitter, but Fitter Drive Times hasn't added the drive yet.
+</li><li><b>Fitter clash</b> (red, with a red outline round the fit): this fitter has more than one fit that week.
+</li></ul>
+</li></ul>
+<p>A fitter who has said No to the invite isn't shown as the fitter on the tile.</p>
+<h3>The bottom of each week card</h3>
+<ul><li><b>Holiday / off:</b> the fitters off that week (from the calendar).
+</li><li><b>No fit this week:</b> fitters who are working that week but have no fit, or "None".
+</li></ul>
+<h3>If it won't load</h3>
+<p>The page shows the reason (for example "Could not load Helen." or "Could not reach the server.") and a <b>Try again</b> button. If your sign-in has expired, the app asks for your PIN again.</p>
+<h2>Emails from Helen</h2>
+<p>All Helen's emails go to the office email.</p>
+<ul><li><b>"Helen Calendar Agent for Fits — [date]"</b> (every Monday): starts "Hi Jenna, Hannah, or Sophie". It lists this week and the target week, every change she made, week by week (created, moved, given to a fitter, invited, files attached), notes where nothing was changed, holidays in the next eight weeks, the fits per week against the cap, fitters with no email address, turned-down invites and what happened to each, and "Things that need checking" (or "No issues to flag").
+</li><li><b>"Helen — a fitter has declined a fit — [date]"</b>: the same day a decline is seen.
+</li><li><b>"Helen — declined fit given to another fitter — [date]"</b> or <b>"Helen — declined fit: no fitter free, Brendan &amp; Dave or hand back? — [date]"</b>: on the Monday she acts on a decline.
+</li></ul>
+<p>Fitters get calendar invites, not emails, from Helen.</p>
+<h2>Things Helen flags for the office</h2>
+<p>These come in the Monday summary under "Things that need checking". Helen leaves the job as it is until it's sorted, then picks it up again the next Monday.</p>
+<ul><li><b>No date in the Brain:</b> she can't put the fit in the calendar. Add the fit date.
+</li><li><b>No phone number or no address in the Brain:</b> she makes the fit but doesn't invite a fitter yet. Add the missing detail.
+</li><li><b>The order number isn't 8 digits:</b> she suggests the number from the "Installation Pack" email if she finds one. Check it and add it.
+</li><li><b>Two Kitchen Fit entries for one customer:</b> she doesn't change either. Delete the wrong one.
+</li><li><b>A hand-made entry that looks like the fit</b> but hasn't got "Kitchen Fit" in its title: she doesn't make a second one. If it is the fit, rename it "[Customer] : [Fitter] - [order number] - Kitchen Fit".
+</li><li><b>A Kitchen Fit in the calendar with no customer in the Brain:</b> she never deletes it. Check whether the fit is still going ahead.
+</li><li><b>A fit Wren have put on hold:</b> left alone; she quotes what Wren said. If the fit is off, delete it, or change the date in the Brain when Wren give a new one.
+</li><li><b>A moved fit now clashes</b> with another fit for the same fitter: decide who does it.
+</li><li><b>A week over the cap:</b> check with Wren.
+</li><li><b>No fitter free:</b> sort a fitter, or ask Wren to move the fit.
+</li><li><b>A fitter with no fit in the target week:</b> contact the stores to see if one can be booked.
+</li><li><b>No pack or fit charges within two weeks of the fit:</b> get them from Wren and save them to Drive.
+</li></ul>
+<h2>What each person needs to do</h2>
+<p><b>Fitters:</b></p>
+<ol><li>Each fit you're given comes as a calendar invite with Wren's packs and the fit charges attached. Accept it.
+</li><li>If you can't do it, say No to the invite and tell the office. Give as much notice as you can; six weeks is the rule.
+</li><li>Check the fit's notes for the customer's details, the rip-out, the drive time and any extras you're doing.
+</li></ol>
+<p><b>Sophie:</b></p>
+<ol><li>Read Helen's emails, especially declines.
+</li><li>Sort a turned-down fit when Helen can't move it in time, or when nobody is free (Brendan and Dave, or hand back to Wren).
+</li><li>Sort anything Helen flags: missing details, duplicates, clashes, missing paperwork.
+</li></ol>
+<p><b>The office (Jenna, Hannah, Sophie):</b> read the Monday summary and fix what's in "Things that need checking". Keep fitters' holidays in the calendar so Helen knows.</p>
+<p><b>Brendan and Dave:</b> a fit nobody else is free for can come to you. You don't get an invite for it.</p>
+<h2>What Helen never does</h2>
+<ul><li>She never deletes anything from the calendar.
+</li><li>She doesn't work out drive times (Fitter Drive Times does).
+</li><li>She never changes the title or notes of a private job.
+</li><li>She never gives a fit back to a fitter who turned it down.
+</li><li>She never gives a turned-down fit to Brendan and Dave by herself.
+</li><li>She doesn't book holidays.
+</li><li>She doesn't touch a fit Wren have put on hold.
+</li><li>She doesn't hand out fits more than four weeks ahead.
+</li></ul>
+<h2>If something goes wrong with Helen</h2>
+<ul><li><b>Missing details, duplicates and clashes</b> show in her Monday email so someone can sort them.
+</li><li><b>If the calendar is busy</b>, she waits two minutes and tries once more. If it still fails, she logs it and leaves the Brain as it was for that job.
+</li><li><b>The tile looks out of date:</b> wait ten minutes and tap Refresh.
+</li></ul>
+<h2>Questions about Helen</h2>
+<p><b>How does Helen decide which fitter gets a fit?</b></p>
+<p>By distance. Adrian, on the Derby side, gets the fit closest to him first. The rest go to the free fitters so the total distance is as short as possible, as the crow flies between postcodes. Each fitter has one fit a week. Brendan and Dave only get one if nobody else is free.</p>
+<p><b>How far ahead are fitters given fits?</b></p>
+<p>From this week up to four weeks ahead. Further out, the fit can be in the calendar as FITTER TBC.</p>
+<p><b>When does Helen hand out fits?</b></p>
+<p>Only at her Monday run, at about 7am. The 7.30am morning check doesn't hand out fits.</p>
+<p><b>I can't do a fit I've been given. What happens?</b></p>
+<p>Say No to the invite and tell the office. Helen tells Sophie the same day. Within four weeks, Helen gives it to the next closest free fitter at the next Monday run, never back to you. If it starts before then, Sophie sorts it.</p>
+<p><b>I said No by mistake. Can I take it back?</b></p>
+<p>Yes. Accept the invite again and Helen forgets the decline. Tell the office too.</p>
+<p><b>How much notice do I need to give to turn down a fit?</b></p>
+<p>Six weeks. Helen tells Sophie how much notice was given.</p>
+<p><b>What does FITTER TBC mean?</b></p>
+<p>The fit has no fitter yet. It's either more than four weeks away, or nobody was free that week.</p>
+<p><b>The Installation Pack isn't on my fit yet.</b></p>
+<p>Helen checks every morning and attaches it as soon as it's in Drive. Until then the Pre-Fit Pack is attached. If the fit is close and it's still missing, tell the office.</p>
+<p><b>My fit is in the wrong week.</b></p>
+<p>Helen moves fits to the week shown in the Brain at her Monday run. If the Brain itself is wrong, the office needs to correct it.</p>
+<p><b>Why is a week flagged as too full?</b></p>
+<p>Wren can book up to six fits a week, one fewer for every fitter on holiday. Helen flags any week over that, and the week card on the tile turns red.</p>
+<p><b>How does Helen know I'm on holiday?</b></p>
+<p>From the calendar: an entry with your name and a word like "Holiday" or "Annual leave" in the title. Any weekday off counts as that whole week off for new fits.</p>
+<p><b>Does Helen book holidays?</b></p>
+<p>No. She only reads them. Ask the office how to book time off.</p>
+<p><b>Does Helen put the drive time on?</b></p>
+<p>No, Fitter Drive Times does. On the tile, "No drive time yet" means it hasn't been added.</p>
+<p><b>What does "Fitter clash" mean on the Helen tile?</b></p>
+<p>That fitter has more than one fit in that week. Someone in the office needs to check it.</p>
+<p><b>What does "Not in the Brain" mean on the tile?</b></p>
+<p>There's a Kitchen Fit in the calendar that doesn't match any job in the Brain. Check whether the fit is still going ahead.</p>
+<p><b>Why doesn't a private job show on the Helen tile?</b></p>
+<p>The tile leaves out private jobs and pre-fits. Private jobs are still counted in Helen's Monday run.</p>
+<p><b>I changed something in the calendar but the tile hasn't changed.</b></p>
+<p>The tile is rebuilt at most every ten minutes. Wait and tap Refresh.</p>
+<p><b>Can I change fits from the Helen tile?</b></p>
+<p>No. It only shows the fits. Changes are made in the Brain or the calendar.</p>
+<p><b>Why didn't my fit get a fitter?</b></p>
+<p>Possibly no fitter was free, the Brain is missing the phone number or address, the order number is wrong, or there are two fit entries for the customer. Helen's Monday email says which. If you can't see why, send it to the War Room.</p>
+<p><b>Why did Brendan and Dave not get an invite for their fit?</b></p>
+<p>Helen never sends Brendan and Dave invites. Their name goes on the fit and in the Brain.</p>
+<p><b>Does Helen delete fits that aren't in the Brain?</b></p>
+<p>No. She never deletes anything. She flags them for the office.</p>
+<p><b>Wren have put a fit on hold. What does Helen do?</b></p>
+<p>She leaves it completely alone, invites nobody, and tells the office what Wren said.</p>
+<p><b>Who can open the Helen tile?</b></p>
+<p>Brendan, Dave, Hannah, Jenna and Sophie. Not the lads.</p>
+<p><b>What are the extras in my fit's notes?</b></p>
+<p>Susan writes the fitter extras for that job (customer's own appliances, blinds, cabinet changes and the like) in the fit's notes. See Susan's page of the guide.</p>
+
+</body></html>

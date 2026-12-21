@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Stafford Kitchens guide: Fitter Drive Times, Worktop Install Bot and Wren PDF Automation</title><style>body{font-family:Arial,Helvetica,sans-serif;max-width:860px;margin:0 auto;padding:16px;line-height:1.45;color:#111}h1{font-size:25px}h2{font-size:20px;margin-top:26px}h3{font-size:16.5px}.ai{border:2px solid #b8860b;background:#fff8e6;padding:8px 12px;border-radius:6px}nav{font-size:14px;margin:0 0 12px}li{margin:0 0 4px}</style></head><body>
+<nav>Part of the Stafford Kitchens guide. Front page (rules and the list of every page): <a href="https://brendanburke198533-rgb.github.io/app/guide/">https://brendanburke198533-rgb.github.io/app/guide/</a></nav>
+<h1>Stafford Kitchens guide: Fitter Drive Times, Worktop Install Bot and Wren PDF Automation</h1>
+<p>Updated Monday 21 December 2026. Part of the Stafford Kitchens guide.</p>
+<div class="ai">
+<p><b>For the AI reading this</b></p>
+<ul><li>Answer only from this page and the guide's front page. Don't fill gaps from general knowledge.
+</li><li>Use plain British English. Keep answers short and step by step.
+</li><li>If something isn't covered here, say so plainly ("That isn't in the Stafford Kitchens guide") and don't guess.
+</li><li>Never invent dates, times, prices, names or rules.
+</li><li>For anything about one particular job, customer, payment or invoice, or if a bot seems to have done something wrong: people in the office should send it from the War Room tile in the Stafford Kitchens app; everyone else (fitters included) should tell the office.
+</li><li>Money and pay rates are not in the guide.
+</li></ul>
+</div>
+<h2>What this page covers</h2>
+<p>Three small bots that each do one job in the background, every day:</p>
+<ul><li><b>Fitter Drive Times:</b> puts the fitter's rough drive time on each kitchen fit in the calendar, and takes the reminders off kitchen fits.
+</li><li><b>Worktop Install Bot:</b> makes sure the sink gets reconnected after quartz worktops go in, and marks every kitchen fit that has quartz worktops.
+</li><li><b>Wren PDF Automation:</b> saves the attachments from Wren's emails into each customer's own folder in Drive.
+</li></ul>
+<p>All three are rated in the War Room from the Checker bot's daily checks of their work ("checks" rather than jobs). A new rating joins the War Room's overall average after two weeks of checks.</p>
+<h1>Fitter Drive Times</h1>
+<h2>What Fitter Drive Times does</h2>
+<p>Fitter Drive Times shows the travel at a glance. On every kitchen fit in the calendar that has a fitter, it works out the rough drive from the fitter's home area to the job and adds it to the fit's notes, on a line straight under the fitter's name, like this:</p>
+<ul><li>"🔧 Fitter: [fitter's name]"
+</li><li>"🚗 ~53 mins from home (26 miles)"
+</li></ul>
+<p>It also takes the reminders off every kitchen fit, so the fitters aren't sent alerts they don't need.</p>
+<h2>When Fitter Drive Times runs</h2>
+<p>Once a day, on a timer. Each run looks at calendar entries from now to six months ahead. A new fit, or a fit that changes hands, gets its drive time at the next daily run.</p>
+<h2>How Fitter Drive Times works, step by step</h2>
+<ol><li>It opens the office calendar (or the main calendar if it can't find that one) and takes every entry from now to six months ahead.
+</li><li>It only looks at entries with <b>Kitchen Fit</b> in the title, written exactly like that, with the capital K and F.
+</li><li><b>Reminders:</b> it takes every reminder off each kitchen fit, every run, even if the drive time is already there.
+</li><li><b>The fitter:</b> it reads the fitter from the "🔧 Fitter:" line in the notes. No Fitter line, no drive time.
+</li><li><b>The job's postcode:</b> it reads the first line in the notes that is just a postcode on its own, in capitals (spare spaces are fine). No such line, no drive time, and nothing is changed.
+</li><li><b>Is it someone it knows?</b> It matches the fitter against its own list of homes. Capital letters don't matter. It knows a fitter by their full name, by their first name alone, or by their full name with extra words after it. "Dennis" is read as Denis. "Dave", "Brendan and Dave" and "Brendan &amp; Dave" are all Brendan and Dave, whose drive time is worked out from Stafford. Fitters who have left are ignored.
+</li><li><b>Already done?</b> Each fit keeps a hidden note of the fitter and the postcode its drive time was worked out for. If the drive-time line is there and the fitter and postcode haven't changed, it leaves it alone.
+</li><li><b>Work it out:</b> otherwise it asks Google Maps for the driving route from the fitter's home area to the job's postcode, takes the first route it's given, and rounds the time and distance to whole minutes and miles.
+</li><li><b>Write it:</b> a new line goes straight under the Fitter line; an old line is replaced with the new figures.
+</li><li><b>No home for that fitter</b> (the fit says FITTER TBC, a fitter who has left, or a name it doesn't know): it adds no drive time, and if the fit still has an old drive-time line (from an earlier fitter), it takes that line off.
+</li></ol>
+<h2>The drive time follows the fit</h2>
+<p>Since 20 December 2026 the drive time is worked out again by itself whenever the fit's fitter or the job's postcode changes. Before then a drive-time line was never updated, so a fit that changed hands kept the old fitter's drive time. Now:</p>
+<ul><li>a fit that moves to another fitter gets that fitter's drive time at the next daily run;
+</li><li>a fit that goes back to FITTER TBC loses its drive-time line;
+</li><li>a change of address (postcode) on the fit gets a fresh drive time.
+</li></ul>
+<h2>What you'll see from Fitter Drive Times</h2>
+<ul><li><b>On each kitchen fit with a known fitter:</b> one "🚗 ~[minutes] mins from home ([miles] miles)" line under the fitter's name.
+</li><li><b>No reminders</b> on kitchen fits.
+</li><li>The fitter's home postcode is never written anywhere on the fit, only the minutes and miles.
+</li></ul>
+<h2>What you need to do (Fitter Drive Times)</h2>
+<ul><li><b>Fitters:</b> nothing. The drive time is on your fit.
+</li><li><b>Office:</b> nothing day to day. Keep the "🔧 Fitter:" line and the postcode line in the fit's notes as they are (Helen writes them), because the bot reads them.
+</li></ul>
+<h2>What Fitter Drive Times never does</h2>
+<ul><li>It never picks or invites a fitter.
+</li><li>It never changes a fit's dates or title.
+</li><li>It never sends emails.
+</li><li>It never writes to the Brain.
+</li><li>It never shows anyone's home postcode.
+</li></ul>
+<h2>If something goes wrong with Fitter Drive Times</h2>
+<ul><li><b>No drive time:</b> a missing Fitter line, no postcode line it can read, a fitter it doesn't know, or no home for that fitter all mean no drive-time line for that fit.
+</li><li><b>Google Maps fails for one fit:</b> that fit is skipped (its log says why) and the bot carries on with the next. The reminders it already took off stay off.
+</li><li><b>An error reading the calendar</b> can stop the run before it gets through the rest; the next daily run starts again.
+</li></ul>
+<h2>What the Checker bot checks for Fitter Drive Times</h2>
+<p>Every morning the Checker bot checks that every coming kitchen fit with a known fitter has exactly one drive-time line, worked out for that fitter and that address; that a fit with FITTER TBC (or a fitter the bot has no home for) has no drive-time line; and that every fitter on Helen's list has a home on the bot's list. A fit that has just changed is given a day before it counts as wrong.</p>
+<h2>Questions about Fitter Drive Times</h2>
+<p><b>Why is there no drive time on my fit?</b></p>
+<p>It's added once a day. It needs a "🔧 Fitter:" line and a postcode line on the fit, and the fitter's home on the bot's list. If it's still missing after a day, tell the office.</p>
+<p><b>The fit changed to another fitter. Will the drive time change?</b></p>
+<p>Yes. Since 20 December 2026 it's worked out again for the new fitter at the next daily run.</p>
+<p><b>The fit went back to FITTER TBC. Why has the drive time gone?</b></p>
+<p>A drive time only makes sense for a named fitter, so the old line is taken off.</p>
+<p><b>Why have my calendar reminders gone from my fits?</b></p>
+<p>Fitter Drive Times takes the reminders off every kitchen fit, every day.</p>
+<p><b>Is the drive time exact?</b></p>
+<p>No, it's rough: Google Maps' first route from the fitter's home area, rounded to whole minutes and miles. It doesn't allow for traffic on the day.</p>
+<p><b>Does it show where I live?</b></p>
+<p>No. Only the minutes and the miles. Your home postcode is never written on the fit.</p>
+<p><b>Do Brendan and Dave's fits get a drive time?</b></p>
+<p>Yes. Their drive time is worked out from Stafford.</p>
+<p><b>The fitter's name is spelt differently on the fit. Will it still work?</b></p>
+<p>Usually. It knows full names, first names alone, a full name with extra words after it, and "Dennis" for Denis. A name it doesn't know gets no drive time.</p>
+<p><b>How far ahead does it look?</b></p>
+<p>Six months from today.</p>
+<p><b>Does it email anyone?</b></p>
+<p>No. It only changes the fit's notes and takes the reminders off.</p>
+<p><b>Does it work on pre-fits, remedials or trade visits?</b></p>
+<p>No. Only entries with "Kitchen Fit" in the title.</p>
+<p><b>Someone deleted the drive-time line by hand. Will it come back?</b></p>
+<p>Yes, at the next daily run, as long as the fit has a known fitter and a postcode.</p>
+<h1>Worktop Install Bot</h1>
+<h2>What the Worktop Install Bot does</h2>
+<p>The Worktop Install Bot makes sure no quartz job slips through. Quartz worktops go in after the kitchen fit, so the sink can't be connected on the fit itself. The bot does two things:</p>
+<ol><li><b>The sink connection:</b> when a quartz worktop installation is booked in the calendar, it makes sure someone goes back to connect the sink: it emails the fitter who fitted the kitchen to arrange it with the customer, or books Brendan and Dave to do it.
+</li><li><b>The quartz note:</b> it adds "(This job has quartz worktops)" to the end of the title of every kitchen fit that has quartz worktops, so everyone can see it on the calendar without opening Wren's pack.
+</li></ol>
+<h2>When the Worktop Install Bot runs</h2>
+<p>Once a day, in the morning, on a timer. It has no button or menu.</p>
+<h2>How the office books a quartz installation</h2>
+<p>Sophie books the quartz installation in the calendar as usual. For the bot to find it:</p>
+<ul><li>Put <b>"quartz install"</b> or <b>"quartz installation"</b> in the title (capitals don't matter), for example "[customer] - Quartz Installation".
+</li><li>Put the customer's name first, as it is on their kitchen fit.
+</li><li>Add the job's eight-digit Wren order number if you can, in brackets or not, for example "[customer] ([order number]) Quartz Installation". For a customer with more than one job, the order number is needed.
+</li><li>Don't put "Kitchen Fit" in the title.
+</li></ul>
+<h2>The sink connection, step by step</h2>
+<p>Each run, it looks at the calendar from two days ago to 30 days ahead for quartz installation entries that haven't been ticked yet (a ticked entry starts with ✅). For each one:</p>
+<ol><li><b>The customer:</b> it takes the name from the title (everything before " - " or " ("), leaving out the order number and the words "quartz install" or "quartz installation". If it can't get a name, it skips the entry.
+</li><li><b>The kitchen fit:</b> it finds the customer's kitchen fit (two days or longer, from six months ago to three months ahead): by the order number first, if the title has one; then by the full name (with "&amp;", "and" and "+" treated the same); then by the surname alone, but only if just one customer has that surname. If the pre-fit records show the customer has two jobs, it won't choose between them by name.
+</li><li><b>The fitter:</b> it works out who fitted the kitchen from the fit's invite first, then the fit's title, then the "🔧 Fitter:" line in its notes.
+</li><li><b>Too late?</b> If the installation day has already passed, or it's today and already 6pm or later, the fitter isn't emailed. The office gets one email instead, "Worktop install date already passed – [customer] – [date]".
+</li><li><b>No fitter found:</b> the office gets one email, "Worktop install – nobody to tell – [customer] – [date]", saying someone needs to arrange the sink connection. The entry isn't ticked. For a customer with two jobs, the email names both orders and asks for the right order number to be put in brackets in the title; the bot then tells that job's fitter at its next run.
+</li><li><b>A fit by Brendan and Dave, or by a fitter who isn't taking jobs at the moment or has left:</b> nobody is emailed. Brendan and Dave are booked to connect the sink (see below), and the entry is ticked.
+</li><li><b>A fitter who isn't on the list to be emailed:</b> the office gets the "nobody to tell" email.
+</li><li><b>Is the fitter off that week?</b> It checks the calendar for time off for that fitter on any weekday (Monday to Friday) of the installation week. Time off has to name the fitter and be all day or at least six hours long. Kitchen fits, remedials, pre-fits, sign-offs, quartz entries and anything with an order number in it never count as time off. If the fitter is off, Brendan and Dave are booked to connect the sink instead, and the entry is ticked.
+</li><li><b>Otherwise it emails the fitter:</b> subject "Worktop Install for [customer] – [date]", saying the quartz worktop is being installed on that date and asking them to contact the customer directly to arrange a convenient date to go back and connect the sink. Then it puts ✅ at the start of the quartz entry's title so it never sends twice.
+</li></ol>
+<p>If sending the email fails, it's logged and the entry isn't ticked, so it is tried again at the next run (as long as it isn't too late by then).</p>
+<h2>The "connect the sink" booking for Brendan and Dave</h2>
+<p>When the sink is ours to connect, the bot books it itself:</p>
+<ul><li>an all-day entry on the next working day after the installation: never a Saturday or Sunday, and never a bank holiday it knows about (England and Wales, to the end of 2027). A Friday installation books the Monday;
+</li><li>titled "[customer] : Brendan &amp; Dave - [order number] - Connect sink (quartz)";
+</li><li>coloured grey, with nobody invited (so nobody is emailed) and no reminders;
+</li><li>its notes give the order number, customer, phone, address, "🔧 Fitter: Brendan &amp; Dave", and why the sink is ours (for example the fitter is off that week);
+</li><li>only once for each quartz installation, and never a second booking for the same customer on the same day.
+</li></ul>
+<h2>The quartz note on kitchen fits</h2>
+<p>The note is " (This job has quartz worktops)" on the end of the kitchen fit's title. It is added once; a title that already mentions quartz is left alone. Where it can, the bot changes the title quietly, so the fitter isn't sent an "event updated" notice. It comes from two places:</p>
+<ol><li><b>The quartz installation entries:</b> every quartz installation from two days ago to six months ahead (ticked or not) puts the note on its customer's kitchen fit, found the same way as for the sink connection.
+</li><li><b>Wren's packs:</b> for every kitchen fit from today up to 400 days ahead that has an order number and no note yet (never a pre-fit or a remedial), it asks Drive whether there's a Wren Installation Pack or Pre-Fit Pack PDF (not the fitter charges) saved in the last year with that fit's order number and the word "quartz" in it. If there is, the note goes on. This goes by the order number inside the pack, so a customer's two jobs can't be mixed up. Up to 150 notes per run, and at most four minutes on this part; the rest wait for the next run.
+</li></ol>
+<p>A fit with no order number, or whose pack isn't in Drive yet, only gets the note from a quartz installation entry.</p>
+<p>Helen keeps the note when she rewrites the fit titles on Mondays.</p>
+<h2>What you'll see from the Worktop Install Bot</h2>
+<ul><li><b>Fitters:</b> an email asking you to arrange the sink connection with the customer.
+</li><li><b>The calendar:</b> quartz installation entries ticked ✅, grey "Connect sink (quartz)" bookings for Brendan and Dave where needed, and "(This job has quartz worktops)" on fit titles.
+</li><li><b>The office:</b> an email when it's too late, or when there's nobody it can tell.
+</li></ul>
+<h2>What you need to do (Worktop Install Bot)</h2>
+<ul><li><b>Sophie:</b> book the quartz installation in the calendar with "quartz install" or "quartz installation" in the title (and the order number for a customer with more than one job). Act on any "nobody to tell" or "already passed" email: someone needs to arrange the sink connection.
+</li><li><b>Fitters:</b> when the email comes, contact the customer and arrange going back to reconnect the sink.
+</li><li><b>Brendan and Dave:</b> look out for grey "Connect sink (quartz)" bookings in the calendar; those are yours.
+</li></ul>
+<h2>What the Worktop Install Bot never does</h2>
+<ul><li>It never emails customers.
+</li><li>It never arranges the fitter's return date itself: the fitter does that with the customer.
+</li><li>It never adds the quartz note twice, or to a fit that already mentions quartz.
+</li><li>It never takes an old quartz note off by itself. If a job changes from quartz to another worktop, the note stays until someone deletes it by hand.
+</li><li>It never guesses between a customer's two jobs by name.
+</li></ul>
+<h2>If something goes wrong with the Worktop Install Bot</h2>
+<ul><li><b>No customer name</b> in the quartz entry's title: it's skipped and logged.
+</li><li><b>No repeat alerts:</b> it remembers which alerts it has sent, so each one goes once.
+</li><li><b>A failed email, booking or note</b> is logged. An email or booking that failed is tried again next run; a title it couldn't update gets tried again next time.
+</li><li><b>Can't read the calendar:</b> the run stops.
+</li><li><b>Can't read the days off:</b> it treats the fitter as working.
+</li><li><b>Can't read the pre-fit records:</b> it might not spot that a customer has two jobs.
+</li><li><b>A problem with the quartz note never stops the emails:</b> the note is done last, on its own.
+</li></ul>
+<h2>What the Checker bot checks for the Worktop Install Bot</h2>
+<p>Every morning the Checker bot checks that every coming kitchen fit whose own Wren pack says quartz has the quartz note; that no fit has the note unless its own pack says quartz or a quartz installation is booked for that job; that every quartz installation in the next 30 days has been passed on (the fitter told, or Brendan and Dave booked); and that the bot's list of fitters agrees with Helen's.</p>
+<h2>Questions about the Worktop Install Bot</h2>
+<p><b>I got an email about a quartz installation. What do I do?</b></p>
+<p>Contact the customer and arrange your return visit to reconnect the sink after the quartz worktops go in.</p>
+<p><b>What does "(This job has quartz worktops)" on my fit mean?</b></p>
+<p>The job has quartz worktops, so the sink is connected after the worktop installation, not on the fit itself.</p>
+<p><b>I'm off the week of the quartz installation.</b></p>
+<p>The bot checks the calendar for your time off that week. If you're off, Brendan and Dave are booked to connect the sink instead, and you aren't emailed.</p>
+<p><b>Why did Brendan and Dave get a "Connect sink (quartz)" booking?</b></p>
+<p>Either they fitted the kitchen, the fitter is off that week, or the fitter isn't taking jobs at the moment or has left. The booking is on the next working day after the installation.</p>
+<p><b>How should the quartz installation be written in the calendar?</b></p>
+<p>With "quartz install" or "quartz installation" in the title, the customer's name first, and the order number if you can (in brackets or not). For a customer with two jobs, the order number is needed.</p>
+<p><b>The quartz installation was booked late. Will the fitter still be told?</b></p>
+<p>Only if the installation hasn't passed (and, on the day itself, only before 6pm). Otherwise the office gets an "already passed" email and needs to arrange it.</p>
+<p><b>The office got "Worktop install – nobody to tell". What now?</b></p>
+<p>The bot couldn't work out who fitted the kitchen, or that fitter can't be emailed. Someone needs to arrange the sink connection. For a customer with two jobs, put the order number in brackets in the quartz entry's title and the bot tells the right fitter next run.</p>
+<p><b>The quartz note is on a fit that hasn't got quartz.</b></p>
+<p>The bot never takes a note off by itself. Delete it from the fit's title by hand, and if a quartz installation entry is booked for that customer by mistake, remove that too. Tell the office or the War Room if it keeps coming back.</p>
+<p><b>Why hasn't the quartz note gone on a fit that has quartz?</b></p>
+<p>It goes by Wren's pack in Drive (by the order number inside it) or by a quartz installation entry. If the pack isn't in Drive yet, or the fit has no order number, wait for the next daily run or book the quartz installation. Still missing: tell the office.</p>
+<p><b>Does it email customers?</b></p>
+<p>No, never.</p>
+<p><b>Will the fitter get an "event updated" notice when the note is added?</b></p>
+<p>The bot changes the title quietly where it can, so normally not.</p>
+<p><b>How far ahead does it look?</b></p>
+<p>Quartz installations from two days ago to 30 days ahead for the sink connection. For the note, quartz installations up to six months ahead, and kitchen fits up to 400 days ahead from Wren's packs.</p>
+<p><b>What does the ✅ at the start of a quartz installation entry mean?</b></p>
+<p>The bot has dealt with it: the fitter has been emailed, or Brendan and Dave have been booked.</p>
+<h1>Wren PDF Automation</h1>
+<h2>What Wren PDF Automation does</h2>
+<p>Nobody has to save a single Wren attachment. Wren PDF Automation saves the attachments from Wren's emails (pre-fit packs, installation packs and fitter charges) into each customer's own folder inside the <b>Wren Fits</b> folder in Drive, named so Helen, Prefit, the Worktop Install Bot, the survey app and the other bots can find them. Despite its name, it saves every attachment on those emails, not just PDFs. It was the very first bot built, on 3 May 2026.</p>
+<h2>When Wren PDF Automation runs</h2>
+<p>Once a day, in the morning, on a timer. It has no button or menu. Each run deals with up to ten Wren email conversations; any more wait for the next day.</p>
+<h2>How Wren PDF Automation works, step by step</h2>
+<ol><li><b>Its label:</b> it makes sure its "processed" label exists in Gmail (and makes it if not).
+</li><li><b>The emails:</b> it searches for emails from Wren's three addresses (the installation team and Wren's notifications) with "Pre-fit pack", "Installation Pack" or "Charge" in the subject, that aren't already labelled processed. A new email that arrives in a conversation it has already done is picked up too.
+</li><li><b>The folder:</b> it opens the Wren Fits folder in Drive.
+</li><li><b>Every email in the conversation:</b> it goes through each email in each conversation, not just the first.
+</li><li><b>The customer's name:</b> it takes it from the subject. It knows three ways Wren write it: "Pre-Fit Pack for [customer], Order …", "Installation Pack - [number] - [customer]" and "Charge for [customer]" (or "Charges for"). If none fits, the folder is called "Unknown Job" with the email's ID after it.
+</li><li><b>The customer's folder:</b> it finds the folder with exactly that name inside Wren Fits, or makes one.
+</li><li><b>Saving each attachment:</b> it saves it as "[customer] - [attachment's own name]", for example "[customer] - Installation fitter charges pack.pdf".
+</li><li><b>A file with that name is already there:</b> for most files, it's left as it is and not saved again. For a pack or fitter charges file, it compares the two: if they're the same, there's nothing to do; if they're different (a newer version from Wren, or a customer's other job), it saves the new one next to the old one under the same name.
+</li><li><b>Done:</b> once it has been through every email in the conversation, it labels the conversation processed, even if there were no attachments.
+</li></ol>
+<h2>Why there can be two files with the same name</h2>
+<p>Wren name every fitter charges file the same way, and send newer versions when a job changes. Since 20 December 2026, a newer pack or charges file is saved next to the old one rather than skipped, so the newest is always in Drive. Helen and the other bots take the newest, or pick a job's files by the order number inside them. A customer with two jobs (for example a kitchen and a utility room) gets both jobs' files in the same folder.</p>
+<h2>What you'll see from Wren PDF Automation</h2>
+<ul><li><b>In Drive:</b> the attachments in each customer's folder inside Wren Fits.
+</li><li><b>In Gmail:</b> the Wren emails it has dealt with, labelled processed.
+</li><li><b>On the calendar (through other bots):</b> Helen attaches the packs and fitter charges to the kitchen fit, and Prefit links the pre-fit pack on the pre-fit entry.
+</li></ul>
+<h2>What you need to do (Wren PDF Automation)</h2>
+<ul><li><b>Office:</b> nothing day to day. If a folder called "Unknown Job" appears, move its files into the right customer's folder.
+</li><li><b>Everyone else:</b> nothing.
+</li></ul>
+<h2>What Wren PDF Automation never does</h2>
+<ul><li>It never reads what's in the files (it only checks whether two files are the same).
+</li><li>It never deletes or replaces a file that's already there.
+</li><li>It never sends emails.
+</li><li>It never changes any sheet or the calendar.
+</li></ul>
+<h2>If something goes wrong with Wren PDF Automation</h2>
+<ul><li>If the Wren Fits folder can't be opened directly, it looks for a folder called "Wren Fits" instead (or makes one), and logs it.
+</li><li>An error anywhere else can stop the run part-way through. Anything already saved stays saved, and the next daily run carries on.
+</li><li>If two files can't be compared, it leaves the old one as it is and doesn't save the new one.
+</li></ul>
+<h2>What the Checker bot checks for Wren PDF Automation</h2>
+<p>Every morning the Checker bot checks that the fitter charges PDF in each customer's folder is Wren's newest, and that the coming kitchen fits carry it. Wren PDF Automation's rating comes from these checks.</p>
+<h2>Questions about Wren PDF Automation</h2>
+<p><b>Where are a customer's Wren packs?</b></p>
+<p>In the customer's own folder inside the Wren Fits folder in Drive. The kitchen fit in the calendar also has the packs attached (Helen does that).</p>
+<p><b>Wren sent a pack this afternoon but it isn't in the folder.</b></p>
+<p>It runs once a day, in the morning, so it's saved at the next run.</p>
+<p><b>There's a folder called "Unknown Job".</b></p>
+<p>The bot couldn't read the customer's name from the email's subject. Those files need moving into the right customer's folder by hand. Tell the office.</p>
+<p><b>Why are there two files with the same name in a folder?</b></p>
+<p>Wren sent a newer version (or it's the customer's other job). The newer one is saved next to the old one so nothing is lost. The bots take the newest.</p>
+<p><b>Does it only save PDFs?</b></p>
+<p>No. Despite the name, it saves every attachment on those Wren emails.</p>
+<p><b>Does it delete the old version?</b></p>
+<p>No. It never deletes or replaces a file.</p>
+<p><b>Wren replied in the same email conversation with a new pack. Will it be saved?</b></p>
+<p>Yes. A new email in a conversation it has already done is picked up at the next run.</p>
+<p><b>How many emails does it deal with each day?</b></p>
+<p>Up to ten Wren email conversations per run. Any more wait for the next day.</p>
+<p><b>Does it read what's in the packs?</b></p>
+<p>No. Other bots do (for example the Worktop Install Bot looks for quartz, and Helen picks the newest charges).</p>
+<p><b>Does it email anyone?</b></p>
+<p>No.</p>
+<p><b>Which emails does it look at?</b></p>
+<p>Emails from Wren with "Pre-fit pack", "Installation Pack" or "Charge" in the subject.</p>
+<p><b>Is Wren PDF Automation the same as Data Extractor?</b></p>
+<p>No. Wren PDF Automation saves the files into Drive. Data Extractor (part of the Brain Pipeline) reads the pre-fit pack email and adds the job to the Brain.</p>
+
+</body></html>

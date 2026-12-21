@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Stafford Kitchens guide: Xero / QuickBooks Bot</title><style>body{font-family:Arial,Helvetica,sans-serif;max-width:860px;margin:0 auto;padding:16px;line-height:1.45;color:#111}h1{font-size:25px}h2{font-size:20px;margin-top:26px}h3{font-size:16.5px}.ai{border:2px solid #b8860b;background:#fff8e6;padding:8px 12px;border-radius:6px}nav{font-size:14px;margin:0 0 12px}li{margin:0 0 4px}</style></head><body>
+<nav>Part of the Stafford Kitchens guide. Front page (rules and the list of every page): <a href="https://brendanburke198533-rgb.github.io/app/guide/">https://brendanburke198533-rgb.github.io/app/guide/</a></nav>
+<h1>Stafford Kitchens guide: Xero / QuickBooks Bot</h1>
+<p>Updated Monday 21 December 2026. Part of the Stafford Kitchens guide.</p>
+<div class="ai">
+<p><b>For the AI reading this</b></p>
+<ul><li>Answer only from this page and the guide's front page. Don't fill gaps from general knowledge about Xero, QuickBooks or accounts.
+</li><li>Use plain British English. Keep answers short and step by step.
+</li><li>If something isn't covered here, say so plainly ("That isn't in the Stafford Kitchens guide") and don't guess.
+</li><li>Never invent dates, times, prices, names or rules.
+</li><li>For anything about one particular job, customer, payment or invoice, or if a bot seems to have done something wrong: people in the office should send it from the War Room tile in the Stafford Kitchens app; everyone else should tell the office.
+</li><li>Money and pay rates are not in the guide. Never work out or estimate a figure.
+</li></ul>
+</div>
+<h2>What this page covers</h2>
+<p>The Xero / QuickBooks Bot (that's its name on Brendan's Bot deployer page) keeps an eye on the money side so nobody has to keep checking who has paid. This page explains what it reads, how it matches invoices and quotes to jobs, how it turns fits green, which ticks it puts on the Brain, the questions it asks the office, and what to do when something doesn't match.</p>
+<h2>What the Xero / QuickBooks Bot does, in short</h2>
+<ul><li>It reads the quotes, invoices and payments in the accounts (Xero, QuickBooks, or both).
+</li><li>It matches each invoice for extra work (the "subs") to its kitchen fit, carefully, and brings the details into Susan's job records: the invoice, the work on it, whether it's paid and whether the deposit is paid. That's what tells Susan the job can be booked.
+</li><li>When a real payment comes in, it turns the kitchen fit green in the calendar and adds the line "✅ Supplementary works deposit paid".
+</li><li>It works out ticks for the Brain. Today it puts in <b>Fit invoiced</b> and <b>Estimate sent</b>, through a waiting list that the Brain Pipeline applies.
+</li><li>It keeps a list of Wren's remedial invoice lines for Robin.
+</li><li>Anything it can't be sure about becomes a question for the office.
+</li></ul>
+<p>It only ever reads the accounts. It never creates, sends or changes an invoice or quote, and never moves money.</p>
+<h2>When it runs</h2>
+<ul><li><b>Every weekday morning</b>, on a timer, some time between 7am and 8am (lately about 7.37am).
+</li><li><b>At weekends</b> the timer still fires, but the bot stops straight away and does nothing. A payment matched on a Saturday is picked up on Monday morning.
+</li><li><b>By hand:</b> Brendan can run it by hand on any day, for example to prove a fix the same day.
+</li><li>Its changes to the Brain go onto a waiting list, and the Brain Pipeline puts them on the Brain at its next hourly run after that.
+</li></ul>
+<h2>Which accounts it reads</h2>
+<ul><li>A setting chooses what it reads: QuickBooks only, Xero only, or both. Unless the owners have chosen otherwise, it reads <b>both</b>. Only the owners can change it, on the bot's connection page.
+</li><li>Switching to Xero only needs someone to confirm that all QuickBooks balances are settled. There is no automatic switch in January: the bot reads whatever the setting says.
+</li><li><b>QuickBooks:</b> invoices and estimates from the last year.
+</li><li><b>Xero:</b> sales invoices and quotes dated from the start of December 2026 (unless the owners set a different start date).
+</li><li>Its access to Xero is read-only.
+</li></ul>
+<h2>What counts and what doesn't</h2>
+<h3>Xero invoices</h3>
+<ul><li>Only invoices at a proper stage count: <b>Awaiting payment</b> (approved) or <b>Paid</b>. Drafts, invoices waiting for approval, deleted and voided invoices don't count.
+</li><li>The total must be more than nothing, and in pounds. An invoice in another currency stops the read until a person checks it.
+</li><li>The bot tells real money received apart from credits and deductions. A credit on its own never counts as a paid deposit.
+</li><li>If an invoice's payments, credits and deductions don't add up to its total, the bot doesn't use that read at all.
+</li><li>Bank account details printed on an invoice (labelled as an account number, or straight after a sort code) aren't mistaken for an order number.
+</li></ul>
+<h3>Xero quotes</h3>
+<ul><li>Only quotes that have been <b>sent</b>, <b>accepted</b> or <b>invoiced</b> count. Drafts, deleted and declined quotes don't.
+</li></ul>
+<h3>QuickBooks</h3>
+<ul><li>An invoice only counts as extra work if it has a "Supplementary Works" line on it.
+</li><li>An estimate only counts if it has a "Supplementary Works" line, QuickBooks says it was emailed, and it is pending, accepted, or closed with an invoice made from it.
+</li></ul>
+<h3>Wren's invoices</h3>
+<p>Invoices to Wren (for fits, pre-fits and remedials) are handled separately. They give the Fit invoiced tick and the list of remedial invoice lines for Robin. They're never treated as a customer's extra work.</p>
+<h2>What it does each run, in order</h2>
+<ol><li><b>It reads the accounts</b> that are switched on, and checks it has a complete read from each. If one can't be read properly, it holds back anything that needs the full picture (see "If something goes wrong" below).
+</li><li><b>It looks at the kitchen fits in the calendar</b> from this week to six weeks ahead. It also looks further ahead (up to a year) only to recognise a customer who has paid early; nothing is written for those yet.
+</li><li><b>It matches each invoice for extra work to one kitchen fit</b> (see "How it matches an invoice to a job" below).
+</li><li><b>It updates Susan's job records</b> for every matched fit (see "What it writes to Susan's job records").
+</li><li><b>It turns paid fits green</b> and adds the deposit-paid line (see "Turning a fit green").
+</li><li><b>It refreshes older job records</b> whose fit has gone or is outside the six weeks: their paid and deposit details are updated by invoice number.
+</li><li><b>It adds questions for the office</b> about anything it couldn't settle.
+</li><li><b>It works out the Brain ticks</b> from Wren's invoices and the customers' invoices and quotes, and puts the allowed ones on the waiting list for the Brain Pipeline.
+</li><li><b>It updates the remedial invoice list</b> for Robin.
+</li><li><b>It closes its own questions</b> that have since been settled.
+</li><li><b>It writes a line in its log</b> saying what it read, matched, updated, coloured and asked.
+</li></ol>
+<h2>How it matches an invoice to a job</h2>
+<p>The bot is built to never put money against the wrong job. If it can't be sure, it asks instead.</p>
+<h3>Which kitchen fits it matches against</h3>
+<p>All-day calendar entries with "Kitchen Fit" in the title, written like "[customer] : [fitter] - [order number] - Kitchen Fit". Pre-fits, private jobs, sink connections, second fixes and remedials are never treated as fits. The job's postcode is taken from the address on the fit.</p>
+<h3>Xero invoices</h3>
+<ul><li><b>If the invoice has an order number on it</b> (in the reference, the lines or the notes): it must have exactly one, it must be that fit's order number, the customer's surname must match, and the postcodes must not disagree. An order number written on the invoice always wins: the bot never matches it to a different job, even if the name and postcode fit.
+</li><li><b>If there is no order number:</b> the surname and the postcode must both match, and if the invoice gives a fit date ("booked installation of [date]") that must agree too.
+</li><li>A Xero invoice is never matched on a name alone, or a postcode alone.
+</li></ul>
+<h3>QuickBooks invoices</h3>
+<ul><li>The postcode on the invoice matches the fit's postcode, or
+</li><li>if the invoice has no proper postcode, the customer's surname plus the start of the postcode, or
+</li><li>if it has no postcode at all, the surname alone, but only when just one fit in the six weeks has that surname.
+</li></ul>
+<h3>Exactly one, or a question</h3>
+<ul><li><b>Exactly one fit matches:</b> the invoice is matched to that job.
+</li><li><b>More than one fit matches:</b> nothing is matched and the office gets a question: the invoice "matches more than one fit … which job is it?".
+</li><li><b>No fit matches</b> (and it's a new invoice from the last 30 days): the office gets a question: the invoice "doesn't match a fit event in the next 6 weeks - which job is it?". A customer who has paid early for a fit further ahead isn't asked about: it's picked up by itself when the fit comes into the six weeks.
+</li></ul>
+<h3>Extra safety checks</h3>
+<p>It holds an invoice back (keeps the figures already there and asks a question) when:</p>
+<ul><li>two job records on Susan's sheet have the same order number;
+</li><li>the same invoice might be in both QuickBooks and Xero (same total and the same wording), so it's never counted twice;
+</li><li>an invoice that was linked to the job before is missing from this match;
+</li><li>a saved link for the invoice now disagrees with what the invoice says;
+</li><li>the invoice could belong to another current or finished job.
+</li></ul>
+<h2>What it writes to Susan's job records</h2>
+<p>Susan keeps a job record for each job with extra work. For each matched fit, the bot writes or updates:</p>
+<ul><li>the fit's week (week commencing);
+</li><li>the invoice number or numbers;
+</li><li>how much is paid: paid in full, mostly paid, on a payment plan, part paid, or not paid, with what's left (the guide doesn't give figures);
+</li><li>whether the deposit is paid: YES, PLAN (a payment plan that has been started) or NO;
+</li><li>the work on the invoice, line by line, with each line's price added from Xero so Susan can read it;
+</li><li>the fitter, from the fit's title.
+</li></ul>
+<p>It also fills in the customer's name, the order number, the job's postcode and the customer's email address, but only where those are empty. If the job has no record yet, it adds one. A paid deposit on the record is what lets Susan plan the trades.</p>
+<h2>Turning a fit green</h2>
+<p>When a matched job's deposit is paid (or a payment plan has started) and real money has come in:</p>
+<ol><li>It turns the kitchen fit <b>sage green</b> in the calendar.
+</li><li>It adds the line <b>"✅ Supplementary works deposit paid"</b> to the fit's notes (under "Notes:").
+</li><li>Just before writing, it looks at the fit again and only writes what is still missing, so a fit someone made green in the meantime isn't changed twice.
+</li><li>If a calendar change fails, it's noted in the log and tried again at the next run.
+</li></ol>
+<p>At the next hourly Brain Pipeline run, Deposit Colour sees the deposit-paid line, ticks <b>Deposit received</b> on the Brain and puts <b>YES</b> in supplementary works.</p>
+<p>A voided invoice, a credit on its own, or an invoice with nothing paid never turns a fit green. It only colours fits from this week to six weeks ahead.</p>
+<h2>The ticks it works out for the Brain</h2>
+<p>The bot never writes to the Brain itself. It puts each tick on a waiting list (kept on Susan's sheet), and the Brain Pipeline puts it on the Brain at its next hourly run, after finding the job again by its order number. It never queues the same tick twice.</p>
+<h3>Ticks that go on the Brain today</h3>
+<ul><li><b>Fit invoiced:</b> from a Wren invoice line worded as a full fit ("Full Completed Fit" or "FULL FIT", any capitals), with exactly one order number on that line, on an invoice with a total above nothing. A line that says "fit" any other way (for example "fit new hinge") never ticks: the office is asked to check it instead.
+</li><li><b>Estimate sent:</b> when a matched invoice for extra work has been emailed to the customer or has money paid on it, or when a matching quote or estimate has been sent. Never on a row where supplementary works says NO. It never queues the same tick twice, and a quote or estimate never puts back an Estimate sent tick that someone has taken off.
+</li></ul>
+<h3>How it matches a quote or estimate to a job for Estimate sent</h3>
+<p>It uses the same careful matching as for invoices, against the jobs on the Brain: an order number on it; otherwise the postcode and surname; otherwise the surname and the fit date. There's no match on a name alone, with one narrow exception for Xero quotes, which usually carry only the customer's name: a quote matches by the customer's full name when that name is exactly the same as on the Brain (at least two words), every Brain row with that name is at one address, and the name isn't on Old Jobs. Two jobs at one house (a kitchen and a utility room) both get the tick.</p>
+<h3>Ticks worked out but held back (previews only)</h3>
+<p>These are worked out every run and kept as a preview for checking, but <b>not</b> put on the Brain today:</p>
+<ul><li><b>Prefit invoiced</b> and <b>Prefit uploaded</b>, from a Wren pre-fit invoice line with one order number.
+</li><li><b>Final balance paid</b>, <b>Deposit received</b>, <b>Subs completed</b> and <b>YES</b> in supplementary works, when every invoice linked to the job is paid in full with real money.
+</li></ul>
+<p>If Final balance paid has been ticked on the Brain but one of the job's invoices now has money owing again, the office is asked to check.</p>
+<h2>Questions for the office</h2>
+<p>When it can't settle something, the bot adds a question to a list of questions on Susan's sheet, for the office (usually Sophie). It never adds the same question twice while it's still open. The questions look like these:</p>
+<ul><li>An invoice "matches more than one fit … which job is it?"
+</li><li>An invoice "doesn't match a fit event in the next 6 weeks - which job is it?"
+</li><li>An invoice "- which Brain job is it? Type the order number in" the bot's invoice links list. The answer is the job's order number, typed against that invoice in the bot's list of invoice links on Susan's sheet. The bot then links it at its next run, as long as the answer doesn't contradict what the invoice itself says.
+</li><li>"Fit is green but no supplementary invoice found" for a fit in the next three weeks.
+</li><li>A Wren invoice that "mentions a fit but is not worded as a full fit, so FIT INVOICED was not ticked". If it is the full fit, tick Fit invoiced on the Brain.
+</li><li>A Wren invoice with a fit or pre-fit line that has no order number, or more than one. Put the one order number on it.
+</li><li>An invoice that "is new, but its job … is already on Old Jobs - should the job come back to the Brain?"
+</li><li>An invoice "held because" its details conflict, for example a typed order number that doesn't agree with the invoice.
+</li></ul>
+<h3>Questions that close themselves</h3>
+<p>At the end of every run, the bot ticks off its own questions that have been settled:</p>
+<ul><li>a "which job is it?" question once the invoice is on a job record or has been linked to an order number;
+</li><li>a "which job is it?" question once the invoice is more than 30 days old and still has no job, because by then it isn't a job to plan;
+</li><li>a "no supplementary invoice found" question once the job has an invoice, or once that fit week is over;
+</li><li>a Wren invoice question about a missing order number once that invoice is more than 30 days old.
+</li></ul>
+<p>Other questions (and Susan's own) stay until someone ticks them done.</p>
+<h2>The remedial invoice list for Robin</h2>
+<p>Every run, the bot lists every Wren invoice line that is for a remedial (a line with a PO reference, the word "remedial", "PO Number" or "PO for work"), with its invoice, date, PO reference and order number. Robin uses the list to know which remedials have been invoiced. These lines never tick anything on the Brain. The list is only refreshed when every account was read completely.</p>
+<h2>The connection page</h2>
+<p>The bot has its own page, used only by the owners, to connect QuickBooks and Xero, see whether each connection is working, and choose which accounts are read ("Read both providers", or "Switch to Xero only" after confirming QuickBooks balances are settled). It says "Access is read-only". Nobody else needs it, and this guide doesn't explain how to reach it.</p>
+<h2>Practice mode</h2>
+<p>The bot has a practice setting. In practice mode it only writes down in its log what it would have changed, without changing Susan's records or the calendar; it still refreshes the remedial list and the previews. It runs for real today.</p>
+<h2>What you'll see</h2>
+<ul><li><b>The calendar:</b> a sage green fit with "✅ Supplementary works deposit paid" in its notes.
+</li><li><b>The Brain:</b> Fit invoiced and Estimate sent ticks (put on by the Brain Pipeline). Then Deposit received and YES, from Deposit Colour.
+</li><li><b>Susan's page:</b> the job's invoice details and whether the deposit is paid.
+</li><li><b>The office:</b> questions on the questions list on Susan's sheet.
+</li><li><b>Its log</b> on Susan's sheet: one line per run.
+</li></ul>
+<h2>What people need to do</h2>
+<p><b>Sophie (and whoever raises the quotes and invoices):</b></p>
+<ul><li>Keep the job's Wren order number in the Reference box of Xero quotes and deposit invoices, written like "[customer] - [order number]". The survey app already writes it that way on the draft quotes it makes. An order number on an invoice always wins, so it must be the right one: if it's wrong, the invoice will never link by itself.
+</li><li>Make sure the customer's name and address in Xero match the job, so a quote or invoice without an order number can still be matched.
+</li><li>Match customer payments in Xero. A payment matched in Xero is what counts as paid.
+</li><li>Word the Wren fit invoice line as "Full Completed Fit" or "FULL FIT" with the one order number, so Fit invoiced is ticked.
+</li><li>Answer the bot's questions, and tick Final balance paid on the Brain when the customer has paid in full (no bot ticks it today).
+</li></ul>
+<p><b>Brendan and Dave:</b> nothing day to day. Only the owners change its settings or reconnect it.</p>
+<p><b>Everyone else:</b> nothing.</p>
+<h2>What the Xero / QuickBooks Bot never does</h2>
+<ul><li>It never creates, sends or changes invoices or quotes. Its access to Xero is read-only.
+</li><li>It never moves money.
+</li><li>It never emails customers.
+</li><li>It never changes the Brain directly: its ticks go on the waiting list for the Brain Pipeline.
+</li><li>It never takes a tick off the Brain.
+</li><li>It never matches a Xero invoice on a name or a postcode alone.
+</li></ul>
+<h2>If something goes wrong</h2>
+<ul><li><b>One account can't be read:</b> it holds back the combined payment and work totals on Susan's records, the calendar changes and the remedial list, so it never acts on half the picture. Safe checks on single invoices and quotes from an account that read fine can still carry on.
+</li><li><b>No account can be read at all:</b> nothing is changed, the figures already there are kept, and the office email gets "QuickBooks Bot failed" (with the date), asking Brendan to check the connection.
+</li><li><b>Its access has run out:</b> someone (the owners) needs to reconnect it on its connection page.
+</li><li><b>Xero asks it to slow down:</b> it pauses and tries again at the next run.
+</li><li><b>It can't read the Brain or Old Jobs:</b> links and ticks for Xero invoices are held back, because a missing sheet isn't proof there are no jobs.
+</li><li><b>Unsure which job:</b> it keeps the figures already there and asks a question.
+</li><li><b>A calendar change fails:</b> noted and tried again next run.
+</li></ul>
+<h2>Common problems and how to sort them</h2>
+<ul><li><b>A paid customer's fit isn't green:</b> check the payment is matched in Xero (a credit doesn't count), wait for the next weekday morning run, and check the fit is within this week and the next six. Check whether there's a question on the list about that invoice. Still not green the next weekday: send it to the War Room.
+</li><li><b>An invoice won't link to its job:</b> check the order number on the invoice is right. If it was wrong, correct it in Xero; the bot links it at its next run.
+</li><li><b>Estimate sent isn't ticked:</b> the quote has to be sent (not a draft) and has to match one job. With no order number on the quote, the customer's name in Xero needs to be exactly as on the Brain.
+</li><li><b>Fit invoiced isn't ticked:</b> the Wren invoice line needs to say "Full Completed Fit" or "FULL FIT" with exactly one order number.
+</li></ul>
+<h2>Questions and answers</h2>
+<p><b>When does the Xero / QuickBooks Bot run?</b></p>
+<p>Every weekday morning, between 7am and 8am. Not at weekends.</p>
+<p><b>Does it work at weekends?</b></p>
+<p>No. A payment matched on Saturday or Sunday is picked up on Monday morning.</p>
+<p><b>The customer has paid. Why isn't the fit green yet?</b></p>
+<p>The payment has to be matched in Xero first, and it has to be real money, not a credit. The bot checks once each weekday morning, and only colours fits from this week to six weeks ahead. If it can't tell for certain which job the payment is for, it asks the office instead. Still not green the next weekday? Send it to the War Room.</p>
+<p><b>What counts as the deposit?</b></p>
+<p>Any real money paid on the job's invoice, including the first payment of a payment plan. A credit on its own doesn't count.</p>
+<p><b>Does the bot send invoices or quotes?</b></p>
+<p>No. It only reads the accounts.</p>
+<p><b>Who ticks Fit invoiced on the Brain?</b></p>
+<p>This bot, when Wren's invoice line clearly says it's a full fit ("Full Completed Fit" or "FULL FIT") with one order number. The tick goes on at the next hourly Brain Pipeline run.</p>
+<p><b>Wren were invoiced for the fit but Fit invoiced isn't ticked. Why?</b></p>
+<p>The line probably isn't worded as a full fit, or has no order number or more than one. The bot asks the office to check instead of guessing. If it is the full fit, tick Fit invoiced by hand.</p>
+<p><b>Who ticks Estimate sent?</b></p>
+<p>This bot, once a matching quote has been sent to the customer, or a matching invoice has been emailed or paid. It goes on at the next hourly Brain Pipeline run, and the fit turns yellow.</p>
+<p><b>Does a draft quote in Xero count?</b></p>
+<p>No. Only quotes that have been sent, accepted or invoiced.</p>
+<p><b>The customer turned the quote down. Will the bot untick Estimate sent?</b></p>
+<p>No, it never takes ticks off. If no deposit is paid by the Monday after the fit week, the Brain Pipeline puts NO in supplementary works by itself.</p>
+<p><b>Does it read Xero or QuickBooks?</b></p>
+<p>Both, unless the owners have changed the setting. There's no automatic switch in January.</p>
+<p><b>What is the line "✅ Supplementary works deposit paid" on a fit?</b></p>
+<p>The bot adds it when the deposit is paid and matched. The Brain Pipeline reads it to tick Deposit received and put YES on the Brain.</p>
+<p><b>The order number on the Xero invoice is wrong. What happens?</b></p>
+<p>An order number written on an invoice always wins, so the bot won't link it to the right job, even if the name matches. Correct the reference in Xero, and the bot links it at its next run.</p>
+<p><b>The bot asked "which job is it?". What do I do?</b></p>
+<p>Find the job's order number and type it against that invoice in the bot's list of invoice links on Susan's sheet. The bot links it at its next run, unless the answer contradicts the invoice. If the invoice isn't for a Wren job at all, the question closes by itself after 30 days.</p>
+<p><b>Where do its questions go?</b></p>
+<p>On a list of questions on Susan's sheet, for the office. Settled ones close themselves.</p>
+<p><b>Can it match an invoice on the customer's name alone?</b></p>
+<p>Not a Xero invoice, ever. A Xero quote can match by the customer's full name only when it's exactly the same as on the Brain, at one address, and not on Old Jobs.</p>
+<p><b>The customer paid early and the fit is months away. Is that a problem?</b></p>
+<p>No. The bot recognises it and doesn't ask about it. It's picked up by itself when the fit comes within six weeks.</p>
+<p><b>Does it change the Brain directly?</b></p>
+<p>No. Its ticks go on a waiting list, and the Brain Pipeline puts them on at its next hourly run.</p>
+<p><b>Does it tick Final balance paid?</b></p>
+<p>Not today. It works it out as a preview only, so Final balance paid is ticked by hand.</p>
+<p><b>What if the same invoice is in QuickBooks and Xero?</b></p>
+<p>It spots a likely copy (same total and wording) and doesn't count the money twice. It asks the office to check.</p>
+<p><b>What happens if Xero or QuickBooks is down?</b></p>
+<p>If one can't be read, it holds back the totals, calendar changes and remedial list. If none can be read, it changes nothing and emails the office for Brendan.</p>
+<p><b>Does it deal with remedial invoices?</b></p>
+<p>It lists Wren's remedial invoice lines for Robin, so she knows what's been invoiced. They never tick anything on the Brain.</p>
+<p><b>Who can change its settings or reconnect it?</b></p>
+<p>Only the owners, on its connection page.</p>
+<p><b>Does it email customers?</b></p>
+<p>No.</p>
+<p><b>Does it look at the bank?</b></p>
+<p>No. It goes by what's matched in Xero (or QuickBooks).</p>
+<p><b>Why does Susan's job record show prices next to each line of work?</b></p>
+<p>The survey app puts each job's price in Xero's amount column, so the bot copies each line's price into the wording for Susan to read.</p>
+
+</body></html>
