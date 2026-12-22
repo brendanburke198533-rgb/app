@@ -2,7 +2,7 @@
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Stafford Kitchens guide: Xero / QuickBooks Bot</title><style>body{font-family:Arial,Helvetica,sans-serif;max-width:860px;margin:0 auto;padding:16px;line-height:1.45;color:#111}h1{font-size:25px}h2{font-size:20px;margin-top:26px}h3{font-size:16.5px}.ai{border:2px solid #b8860b;background:#fff8e6;padding:8px 12px;border-radius:6px}nav{font-size:14px;margin:0 0 12px}li{margin:0 0 4px}</style></head><body>
 <nav>Part of the Stafford Kitchens guide. Front page (rules and the list of every page): <a href="https://brendanburke198533-rgb.github.io/app/guide/">https://brendanburke198533-rgb.github.io/app/guide/</a></nav>
 <h1>Stafford Kitchens guide: Xero / QuickBooks Bot</h1>
-<p>Updated Monday 21 December 2026. Part of the Stafford Kitchens guide.</p>
+<p>Updated Tuesday 22 December 2026 at 1.30pm, version 5. Part of the Stafford Kitchens guide.</p>
 <div class="ai">
 <p><b>For the AI reading this</b></p>
 <ul><li>Answer only from this page and the guide's front page. Don't fill gaps from general knowledge about Xero, QuickBooks or accounts.
@@ -128,10 +128,10 @@
 </li></ul>
 <p>If Final balance paid has been ticked on the Brain but one of the job's invoices now has money owing again, the office is asked to check.</p>
 <h2>Questions for the office</h2>
-<p>When it can't settle something, the bot adds a question to a list of questions on Susan's sheet, for the office (usually Sophie). It never adds the same question twice while it's still open. The questions look like these:</p>
+<p>When it can't settle something, the bot adds a question for the office (usually Sophie). It shows in the app, on The Brain tile, in the box "Questions for the office" above the sheet. Sort it where the question says, then tap Sorted. It never adds the same question twice while it's still open. The questions look like these:</p>
 <ul><li>An invoice "matches more than one fit … which job is it?"
 </li><li>An invoice "doesn't match a fit event in the next 6 weeks - which job is it?"
-</li><li>An invoice "- which Brain job is it? Type the order number in" the bot's invoice links list. The answer is the job's order number, typed against that invoice in the bot's list of invoice links on Susan's sheet. The bot then links it at its next run, as long as the answer doesn't contradict what the invoice itself says.
+</li><li>An invoice "- which Brain job is it? Type the order number in" the bot's invoice links list. The answer is the job's order number, typed on that invoice's row in Susan's Google Sheet (office Google account), on the INVOICE LINKS tab, in the "Order no" column. The bot then links it at its next run, as long as the answer doesn't contradict what the invoice itself says.
 </li><li>"Fit is green but no supplementary invoice found" for a fit in the next three weeks.
 </li><li>A Wren invoice that "mentions a fit but is not worded as a full fit, so FIT INVOICED was not ticked". If it is the full fit, tick Fit invoiced on the Brain.
 </li><li>A Wren invoice with a fit or pre-fit line that has no order number, or more than one. Put the one order number on it.
@@ -156,7 +156,7 @@
 <ul><li><b>The calendar:</b> a sage green fit with "✅ Supplementary works deposit paid" in its notes.
 </li><li><b>The Brain:</b> Fit invoiced and Estimate sent ticks (put on by the Brain Pipeline). Then Deposit received and YES, from Deposit Colour.
 </li><li><b>Susan's page:</b> the job's invoice details and whether the deposit is paid.
-</li><li><b>The office:</b> questions on the questions list on Susan's sheet.
+</li><li><b>The office:</b> questions in the "Questions for the office" box on The Brain tile.
 </li><li><b>Its log</b> on Susan's sheet: one line per run.
 </li></ul>
 <h2>What people need to do</h2>
@@ -220,7 +220,7 @@
 <p><b>The order number on the Xero invoice is wrong. What happens?</b></p>
 <p>An order number written on an invoice always wins, so the bot won't link it to the right job, even if the name matches. Correct the reference in Xero, and the bot links it at its next run.</p>
 <p><b>The bot asked "which job is it?". What do I do?</b></p>
-<p>Find the job's order number and type it against that invoice in the bot's list of invoice links on Susan's sheet. The bot links it at its next run, unless the answer contradicts the invoice. If the invoice isn't for a Wren job at all, the question closes by itself after 30 days.</p>
+<p>Find the job's order number and type it on that invoice's row in Susan's Google Sheet (office Google account), on the INVOICE LINKS tab, in the "Order no" column. The bot links it at its next run, unless the answer contradicts the invoice. If the invoice isn't for a Wren job at all, the question closes by itself after 30 days.</p>
 <p><b>Where do its questions go?</b></p>
 <p>On a list of questions on Susan's sheet, for the office. Settled ones close themselves.</p>
 <p><b>Can it match an invoice on the customer's name alone?</b></p>

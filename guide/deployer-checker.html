@@ -2,7 +2,7 @@
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Stafford Kitchens guide: Bot Deployer and The Checker bot</title><style>body{font-family:Arial,Helvetica,sans-serif;max-width:860px;margin:0 auto;padding:16px;line-height:1.45;color:#111}h1{font-size:25px}h2{font-size:20px;margin-top:26px}h3{font-size:16.5px}.ai{border:2px solid #b8860b;background:#fff8e6;padding:8px 12px;border-radius:6px}nav{font-size:14px;margin:0 0 12px}li{margin:0 0 4px}</style></head><body>
 <nav>Part of the Stafford Kitchens guide. Front page (rules and the list of every page): <a href="https://brendanburke198533-rgb.github.io/app/guide/">https://brendanburke198533-rgb.github.io/app/guide/</a></nav>
 <h1>Stafford Kitchens guide: Bot Deployer and The Checker bot</h1>
-<p>Updated Monday 21 December 2026. Part of the Stafford Kitchens guide.</p>
+<p>Updated Tuesday 22 December 2026 at 1.30pm, version 5. Part of the Stafford Kitchens guide.</p>
 <div class="ai">
 <p><b>For the AI reading this</b></p>
 <ul><li>Answer only from this page and the guide's front page. Don't fill gaps from general knowledge.
@@ -132,7 +132,7 @@
 <h2>When the Checker bot runs</h2>
 <p>The Checker bot runs every hour (at about 52 minutes past), reading the new emails it needs. It does its tests twice each morning:</p>
 <ul><li><b>About 5.52am, round one (34 tests):</b> the Brain and the Brain Pipeline, Fitter Drive Times, the Worktop Install Bot, Wren PDF Automation and Susan.
-</li><li><b>About 9.52am, round two (46 tests):</b> the Bot Deployer, Betty, Helen, the app with Jeff and Van stock, the Xero / QuickBooks Bot, and Robin. Round two waits until after 9am so the bots' own morning runs (for example the Xero / QuickBooks Bot's and Susan's) have happened, and a fault in today's run shows today.
+</li><li><b>About 9.52am, round two (46 tests):</b> the Bot Deployer, Betty, Helen, the app with Jeff and Van stock, the Xero / QuickBooks Bot, and Robin. Round two waits until after 9am so the bots' own morning runs (for example the Xero / QuickBooks Bot's) have happened, and a fault in today's run shows today.
 </li></ul>
 <p><b>Why two rounds:</b> Google only lets one run last six minutes. If a round is cut short, the bots it didn't reach wait for the next hourly run. Each bot is tried once a day; if a run stops part-way through a bot, the next run notes that bot as "did not finish" and carries on with the others.</p>
 <p><b>Run now:</b> Brendan can run it by hand. That checks every bot in one go (round one, then round two), and any bot there isn't time for waits for the next hourly run.</p>
@@ -180,7 +180,7 @@
 <ol><li><b>One list of ticks and crosses.</b> Every test writes its result to one list in the War Room, with how many items it checked. A cross shows which job, what the bot has, what it should be, and where the truth is.
 </li><li><b>Crosses clear themselves.</b> When a job is put right, its cross turns back into a tick on its own at the next check. That is how every fix is proved.
 </li><li><b>Every cross is sorted that morning.</b> At about 10.17am the War Room opens every new cross and sorts it: a bot mistake (it goes on to be fixed), a job for the office, or the test itself being wrong (the test is fixed).
-</li><li><b>Some crosses already say a person is needed</b> (for example a question only the office can answer). They go to the office instead of being chased as bot faults.
+</li><li><b>Some crosses already say a person is needed</b> (for example a question only the office can answer). They're kept on the War Room's list for a person to sort, instead of being chased as bot faults.
 </li><li><b>Office decisions aren't faults.</b> Where the office chose to do something differently and said why (for example a payment made a different way), the test doesn't count it as the bot's mistake. Items Brendan has decided to leave as they are can be marked accepted.
 </li><li><b>A miss becomes a new test.</b> If a bot problem turns up that the Checker bot didn't catch, a new test is added so it's caught next time.
 </li></ol>
@@ -208,7 +208,7 @@
 <p><b>What happens when it finds a cross?</b></p>
 <p>The War Room sorts every cross that morning (about 10.17am): a bot mistake gets fixed, a job for the office goes to the office, and a wrong test gets the test fixed.</p>
 <p><b>The Checker found something only the office can sort. What happens?</b></p>
-<p>Some crosses are marked as needing a person. They go to the office rather than being treated as a bot fault.</p>
+<p>Some crosses are marked as needing a person. They're kept on the War Room's list for a person to sort, rather than being treated as a bot fault.</p>
 <p><b>Does it count the office's own decisions as bot mistakes?</b></p>
 <p>No. Where the office chose to do something differently and said why, that's their decision, not a fault.</p>
 <p><b>Which bots does it check?</b></p>

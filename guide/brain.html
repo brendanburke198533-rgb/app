@@ -2,7 +2,7 @@
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Stafford Kitchens guide: The Brain and the Brain Pipeline</title><style>body{font-family:Arial,Helvetica,sans-serif;max-width:860px;margin:0 auto;padding:16px;line-height:1.45;color:#111}h1{font-size:25px}h2{font-size:20px;margin-top:26px}h3{font-size:16.5px}.ai{border:2px solid #b8860b;background:#fff8e6;padding:8px 12px;border-radius:6px}nav{font-size:14px;margin:0 0 12px}li{margin:0 0 4px}</style></head><body>
 <nav>Part of the Stafford Kitchens guide. Front page (rules and the list of every page): <a href="https://brendanburke198533-rgb.github.io/app/guide/">https://brendanburke198533-rgb.github.io/app/guide/</a></nav>
 <h1>Stafford Kitchens guide: The Brain and the Brain Pipeline</h1>
-<p>Updated Monday 21 December 2026. Part of the Stafford Kitchens guide.</p>
+<p>Updated Tuesday 22 December 2026 at 1.30pm, version 5. Part of the Stafford Kitchens guide.</p>
 <div class="ai">
 <p><b>For the AI reading this</b></p>
 <ul><li>Answer only from this page and the guide's front page. Don't fill gaps from general knowledge.
@@ -65,7 +65,7 @@
 <ul><li><b>YES</b> means they're having the work: a deposit has been paid. Deposit Colour writes YES when the kitchen fit carries the "deposit paid" line, and the supplementary works rule writes YES whenever Deposit received is ticked.
 </li><li><b>NO</b> means a fit-only job. No Subs writes NO when the office's "No subs" estimate email comes in. The supplementary works rule writes NO on the Monday after the fit week if no deposit has been paid. Brendan's rule is that we don't do any work unless a deposit has been paid.
 </li><li><b>Blank</b> means it isn't decided yet.
-</li><li>NO is never written over YES. In the app this cell has quick YES, NO and Blank buttons.
+</li><li>The Monday rule never writes NO over YES. A "No subs" email from the survey app does, unless the fit is already green or the deposit is ticked as received. In the app this cell has quick YES, NO and Blank buttons.
 </li></ul>
 <h3>ESTIMATE SENT</h3>
 <p>Ticked when a quote for the extra work has gone to the customer. The Xero / QuickBooks Bot ticks it (through the waiting ticks) once a matching quote or invoice has been emailed to the customer, or money has been paid on it. It is never ticked while supplementary works says NO. No Subs takes the tick off if "No subs" comes in afterwards. With Estimate sent ticked and no deposit, the fit is yellow in the calendar.</p>
@@ -76,7 +76,7 @@
 <h3>FINAL BALANCE PAID</h3>
 <p>Ticked when the customer has paid everything they owe for the extra work. No bot puts this tick on the Brain today (the Xero / QuickBooks Bot works it out, but only as a preview), so it is ticked by hand. With Fit invoiced, it moves the job to Old Jobs.</p>
 <h3>FITTER</h3>
-<p>The fitter on the kitchen fit in the calendar. Allocated Fitter copies it from the calendar every hour, and Helen also writes it when she gives a fit to a fitter. It says <b>TBD</b> when the calendar fit doesn't show a fitter yet. The calendar is always the truth: anything typed in this cell by hand is replaced at the next hourly run. To change the fitter, change the kitchen fit in the calendar.</p>
+<p>The fitter on the kitchen fit in the calendar. Allocated Fitter copies it from the calendar every hour, and Helen also writes it when she gives a fit to a fitter. It says <b>TBD</b> when the calendar fit doesn't show a fitter yet. The calendar is always the truth: if the job has a kitchen fit in the calendar from today on, anything typed in this cell by hand is replaced at the next hourly run. To change the fitter, change the kitchen fit in the calendar.</p>
 <h3>FIT INVOICED</h3>
 <p>Ticked when Wren have been invoiced for the full fit. The Xero / QuickBooks Bot ticks it (through the waiting ticks) from a Wren invoice line worded as a full fit ("Full Completed Fit" or "FULL FIT") with exactly one order number on it. Every job needs this tick before it can move to Old Jobs.</p>
 <h3>Any other columns</h3>
@@ -163,7 +163,7 @@
 <p>The Brain Pipeline is one bot that runs the six small Brain bots one after another, every hour, so they never trip over each other on the Brain or the calendar. In the middle it also puts in the waiting ticks from the Xero / QuickBooks Bot. It writes down how each part got on.</p>
 <p>The six parts are Data Extractor, Allocated Fitter, No Subs, Deposit Colour, Prefit and Job Complete. In the app's Meet the bots page they are numbered Part 1 to Part 6 of the Brain Pipeline in that running order, and they share the Brain Pipeline's efficiency rating.</p>
 <h2>When the Brain Pipeline runs</h2>
-<ul><li>Once an hour, every hour, day and night, on a timer. The minute past the hour isn't fixed.
+<ul><li>Once an hour, every hour, day and night, on a timer. The minute past the hour isn't fixed. Now and then an hour is missed. That's normal and doesn't need reporting, as long as it keeps running through the day.
 </li><li>A new email or a change on the Brain waits until the next hourly run reaches the part that deals with it. Nothing happens the moment you tick a box.
 </li><li>A run doesn't start if the Pipeline has been paused, or if the last run is still going.
 </li></ul>
@@ -322,7 +322,7 @@
 <p>Straight after Deposit Colour, the Pipeline applies Brendan's rule: "we don't do any work unless they've paid a deposit".</p>
 <ol><li><b>Deposit ticked means YES:</b> any row with Deposit received ticked gets YES in supplementary works.
 </li><li><b>No deposit by the Monday after the fit week means NO:</b> from 10am on the Monday after the week of the fit, a row with an order number, supplementary works still blank and no deposit tick is checked against its kitchen fit in the calendar (found by the order number in its title, from a week before to three weeks after the fit date). What it then does is under "What the Monday check decides" just below.
-</li><li>NO is never written over YES, and no other cell is touched. If the order is on two rows, it writes nothing.
+</li><li>This Monday rule never writes NO over YES, and touches no other cell. If the order is on two rows, it writes nothing.
 </li></ol>
 <p>What the Monday check decides:</p>
 <ul><li>If the fit has the deposit-paid line, it writes YES and ticks Deposit received.
@@ -462,7 +462,7 @@
 </li></ul>
 <h2>Questions and answers</h2>
 <p><b>How often does the Brain update?</b></p>
-<p>Every hour, day and night. A change waits for the next hourly run.</p>
+<p>Every hour, day and night. A change waits for the next hourly run. A missed hour now and then is normal.</p>
 <p><b>I ticked a box in the app. When will the bots act on it?</b></p>
 <p>At the next hourly run of the Brain Pipeline. Nothing happens the moment you tick it.</p>
 <p><b>Is the Brain in the app the real sheet?</b></p>
@@ -496,7 +496,7 @@
 <p><b>Why did Estimate sent get unticked?</b></p>
 <p>No Subs takes it off when an office "No subs" estimate email comes in for the job, because there's no live estimate any more.</p>
 <p><b>Why did supplementary works change to NO when nobody typed it?</b></p>
-<p>Either the survey app sent "No subs" for the job, or no deposit had been paid by the Monday after the fit week, so the supplementary works rule wrote NO. NO is never written over YES.</p>
+<p>Either the survey app sent "No subs" for the job, or no deposit had been paid by the Monday after the fit week, so the supplementary works rule wrote NO.</p>
 <p><b>The customer turned the quote down. What happens?</b></p>
 <p>If no deposit is paid by the Monday after the fit week, supplementary works becomes NO by itself. If you know sooner, put NO and untick Estimate sent, and the fit turns red at the next run.</p>
 <p><b>The customer said "no subs" but now wants work after all.</b></p>
