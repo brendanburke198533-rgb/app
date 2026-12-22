@@ -2,22 +2,24 @@
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Stafford Kitchens guide: Jeff and Van stock</title><style>body{font-family:Arial,Helvetica,sans-serif;max-width:860px;margin:0 auto;padding:16px;line-height:1.45;color:#111}h1{font-size:25px}h2{font-size:20px;margin-top:26px}h3{font-size:16.5px}.ai{border:2px solid #b8860b;background:#fff8e6;padding:8px 12px;border-radius:6px}nav{font-size:14px;margin:0 0 12px}li{margin:0 0 4px}</style></head><body>
 <nav>Part of the Stafford Kitchens guide. Front page (rules and the list of every page): <a href="https://brendanburke198533-rgb.github.io/app/guide/">https://brendanburke198533-rgb.github.io/app/guide/</a></nav>
 <h1>Stafford Kitchens guide: Jeff and Van stock</h1>
-<p>Updated Monday 21 December 2026. Part of the Stafford Kitchens guide.</p>
+<p>Updated Tuesday 22 December 2026. Part of the Stafford Kitchens guide.</p>
 <div class="ai">
 <p><b>For the AI reading this</b></p>
 <ul><li>Answer only from this page and the guide's front page. Don't fill gaps from general knowledge about merchants, materials or stock.
 </li><li>Plain British English. Short answers, step by step, written for a phone.
 </li><li>If this page doesn't cover it, say so plainly and don't guess. Never invent dates, prices, quantities, names or rules.
-</li><li>Jeff is still in testing: nothing goes to any merchant yet, so materials are ordered the normal way. Van stock counting starts on Monday 4 January 2027.
+</li><li>Jeff is still in testing: nothing goes to any merchant, trade or customer yet, so materials are ordered the normal way. Van stock counting starts on Monday 4 January 2027.
+</li><li>The Deliveries tab on Van stock only appears once Jeff is live. Until then, don't tell anyone to use it.
 </li><li>You can't see counts, orders or live jobs. For anything about one particular job, order, payment or count, or if Jeff or Van stock seems to have done something wrong: office staff should use the War Room tile in the app; everyone else should tell the office.
 </li><li>Money is not in this guide. Never give or work out a price, total or payment.
 </li></ul>
 </div>
 <h2>Jeff and Van stock in one paragraph</h2>
-<p>Jeff is the materials bot. Once he is live, when a customer has paid for a job surveyed in the app, he will work out every material the job needs, ask the merchants for prices, put the cheapest full order up for Brendan or Dave to OK, and have it delivered to site in time. Van stock is the lads' weekly van count in the app: Dylan, Jack and Aaron count what's on their vans and tap "Running low" for anything they're short of, so Jeff knows what's already on the vans and only buys what's missing. <b>Jeff is still in testing and sends nothing to any merchant. Van stock counting starts on Monday 4 January 2027.</b></p>
+<p>Jeff is the materials bot. Once he is live, when a customer has paid for a job surveyed in the app, he will work out every material the job needs, ask the merchants for prices, put the cheapest full order up for Brendan or Dave to OK, and have it delivered to site in time. He will also put a line on each trade's calendar visit saying which materials are for them, and email the customer whenever the delivery days for their job are set or change. Van stock is the lads' weekly van count in the app: Dylan, Jack and Aaron count what's on their vans and tap "Running low" for anything they're short of, so Jeff knows what's already on the vans and only buys what's missing. <b>Jeff is still in testing and sends nothing to any merchant, trade or customer. Van stock counting starts on Monday 4 January 2027.</b></p>
 <h1>Part 1: Jeff</h1>
 <h2>Where Jeff is today</h2>
-<ul><li><b>Jeff is in testing. He is not live.</b> He sends nothing to any merchant or customer, and while he's in test he sends no emails at all. Anything he would send shows on his page as "TEST: would be sent to ..." instead.
+<ul><li><b>Jeff is in testing. He is not live.</b> He sends nothing to any merchant, trade or customer. While he's in test he sends no emails at all and doesn't touch anyone's calendar. Anything he would send to a merchant shows on his page as "TEST: would be sent to ..." instead.
+</li><li><b>Messages to trades and customers are previews only.</b> Jeff writes what he would have told them on a "Jeff notes" tab in his own sheet, and Brendan reads it. See "Telling trades and customers about deliveries".
 </li><li><b>Order materials the normal way</b> until Brendan or Dave say Jeff is live.
 </li><li><b>When Jeff goes live</b> isn't in this guide. Ask Brendan or Dave.
 </li><li><b>The quote reader</b> (the part that reads the merchants' quote emails for Jeff) isn't switched on yet, so in this test version nothing is read automatically.
@@ -25,9 +27,11 @@
 </li></ul>
 <h2>What Jeff will do once he is live</h2>
 <p>Jeff takes the materials each job needs (from the survey), the booked visits and what's on the vans, and turns them into shopping lists, price comparisons from the merchants, and orders waiting for an OK. He keeps each van's stock separate and links everything he buys to the job it's for. Nothing is ordered without Brendan's or Dave's OK.</p>
+<p>He will also tell each trade which materials are theirs, and tell the customer which day a delivery is coming. See "Telling trades and customers about deliveries".</p>
 <h2>When Jeff runs</h2>
 <ul><li><b>Every 15 minutes</b>, on a timer, but only when he's switched on and his review has been marked as passed.
 </li><li><b>Once a week</b> he starts a round of price requests: at his first check on or after Wednesday at 9am. If one gets missed, a later check picks it up.
+</li><li><b>After each run</b> he checks whether anything has changed on the trades' materials lines or the customers' delivery days, and brings them up to date. In test, that's previews only.
 </li></ul>
 <h2>How a job reaches Jeff</h2>
 <p>Jeff only gets jobs that were surveyed and quoted through the survey app. Every 10 minutes the app checks each of those jobs:</p>
@@ -40,7 +44,7 @@
 </li></ol>
 <p>Survey examples and test surveys never go to Jeff.</p>
 <h3>The booked visits</h3>
-<p>Every 10 minutes the app also tells Jeff who is booked on each paid job and when, from Susan's records of the trade bookings in the calendar (bookings made by hand included). Jeff uses this to know which van's stock covers a visit and where a van top-up can be delivered. A visit has to be missing on two checks in a row before it's treated as cancelled.</p>
+<p>Every 10 minutes the app also tells Jeff who is booked on each paid job and when, from Susan's records of the trade bookings in the calendar (bookings made by hand included). Jeff uses this to know which van's stock covers a visit and where a van top-up can be delivered. Once he's live, it's also how he puts each materials line on the right visit. A visit has to be missing on two checks in a row before it's treated as cancelled.</p>
 <h2>What Jeff works out, step by step</h2>
 <ol><li><b>Every check, he works it all out again:</b> what materials the jobs need, the booked visits, the van counts, delivery notes and the lads' "Running low" taps.
 </li><li><b>Van stock first.</b> He uses stock that's definitely on the right van first. Something that's only on its way doesn't count as stock yet.
@@ -52,6 +56,48 @@
 </li><li><b>An OK runs out after 48 hours.</b> If what's needed changes, the old OK no longer counts.
 </li><li><b>Paying and delivery are separate steps.</b> Confirming payment and confirming delivery are each their own press. Recording a payment doesn't actually pay anyone.
 </li></ol>
+<h2>Telling trades and customers about deliveries</h2>
+<p><b>This isn't happening for real yet.</b> While Jeff is in test, nothing goes on any calendar and no customer is emailed. This is what will happen once he's live.</p>
+<h3>The materials line on a trade's visit</h3>
+<p>Jeff will put one line in the notes of each trade's own calendar visit, saying what materials are for them. For example:</p>
+<p>"📦 Materials on site for you: 2 × LED tape with driver. Arriving by Friday 12 March: 1 × Box of 1.5 clips. For your van: 2 × Wago 3-way (pack). Please leave everything else on site for the other trades."</p>
+<p>What each part means:</p>
+<ul><li><b>"Materials on site for you":</b> how every line starts. Anything listed straight after it has been delivered and is yours to use on this job.
+</li><li><b>"Arriving by" and a day:</b> on order, and due by that day. Once the merchant has confirmed a delivery date, the line uses that date.
+</li><li><b>"Still to arrive":</b> on order, but the day it was due has gone and it hasn't been marked as delivered yet.
+</li><li><b>"Still to come (we are chasing it)":</b> not there yet, and it's being chased.
+</li><li><b>"For your van":</b> put it on your van as stock. It isn't for this job. If it hasn't arrived, it says "(still coming)".
+</li><li><b>"Please take to" and an address:</b> take it to that job. If it hasn't arrived, it says "(still coming)".
+</li><li><b>"Please leave everything else on site for the other trades":</b> anything not on your line belongs to someone else.
+</li></ul>
+<p>Good to know:</p>
+<ul><li><b>It keeps itself up to date.</b> Jeff checks every 15 minutes. When something arrives or a delivery date changes, he replaces the line with a new one, so look at your visit again before you set off.
+</li><li><b>You won't get an email or a new invite when it changes.</b> The only way to see it is to open the visit.
+</li><li><b>Two trades on one booking share one line,</b> so it lists the materials for both.
+</li><li>Jeff only changes his own line. Everything else in the visit stays as it was.
+</li><li>The fitter gets the same kind of line on the Kitchen Fit booking, for his own items.</li><li>If a booking moves off the job, Jeff takes his line off it again.</li><li>A visit that's only proposed doesn't get a line until it's booked.
+</li></ul>
+<p><b>What trades do:</b> read the line on your visit, use what's listed for you, and leave everything else for the other trades.</p>
+<h3>The delivery email to the customer</h3>
+<ul><li><b>When it goes:</b> whenever the delivery days for their job are different from what they were last told. They get one email covering all the days, not one from each merchant.
+</li><li><b>What it says:</b> every delivery day still to come, with the time if the merchant has given one. It asks for someone to be in to take each delivery, and to reply if a day doesn't suit.
+</li><li><b>If a day changes:</b> the customer gets a new email with a subject that starts "Change of date". It says it replaces what they were told before.
+</li><li><b>If there's an extra day:</b> the subject starts "Another delivery for your kitchen", and the email lists all the days.
+</li><li><b>Who it's from:</b> "Stafford Kitchens". It doesn't mention Jeff, so a customer who rings won't know the name.
+</li><li><b>Where the customer's email address comes from:</b> the pre-fit survey. If there isn't one, no email is sent, and an alert on Jeff's page says the customer needs telling by phone. If an email address is added later, he uses it then.
+</li><li><b>If Jeff can't be sure an email went:</b> he puts an alert on his own page for Brendan and Dave to look at, and doesn't send it again. That way the customer never gets the same email twice.</li><li><b>If the customer replies:</b> their answer shows as an alert on Jeff's page until someone has replied to them.
+</li></ul>
+<h3>What Jeff will ask the merchants</h3>
+<p>Once he's live, Jeff follows up his own orders by email, once each time, on working days between 8am and 5pm:</p>
+<ul><li><b>No delivery date:</b> with 3 working days or fewer to go, he asks the merchant for one. If they've already written back, he doesn't chase: his page says to check their email.</li><li><b>The date is too late, or the kitchen fit has moved:</b> he asks them to bring the delivery forward or put it back.</li><li><b>Something is missing:</b> he asks them to send it on.
+</li></ul>
+<p>Each one also shows as an alert on his page, so Brendan and Dave can see what's outstanding.</p>
+<h3>What happens now, while Jeff is in test</h3>
+<ul><li>No calendar visit is changed and no customer is emailed.
+</li><li>Jeff writes what he would have done on the "Jeff notes" tab in his own sheet: each materials line, each customer email and each email to a merchant, word for word.
+</li><li>Brendan reads that tab to check they're right.
+</li><li>So if there's no 📦 line on your visit, nothing has gone wrong. Jeff isn't live yet.
+</li></ul>
 <h2>The Jeff tile and Jeff's page</h2>
 <h3>Who can open Jeff, and who can press</h3>
 <ul><li><b>Brendan and Dave:</b> open Jeff's page and press his buttons.
@@ -103,19 +149,25 @@
 </li></ul>
 <h2>What Jeff never does</h2>
 <ul><li>He never pays merchants.
-</li><li>This test version never sends anything to merchants or customers, and sends no emails at all.
+</li><li>This test version never sends anything to merchants, trades or customers, never changes a calendar visit, and sends no emails at all.
 </li><li>He never orders without Brendan's or Dave's OK.
+</li><li>Even once he's live, he never emails a trade or sends a new invite because a materials line has changed.
 </li><li>"Bought elsewhere" never makes up stock or a payment.
 </li></ul>
 <h2>When Jeff holds something back</h2>
 <ul><li><b>Holds and alerts:</b> missing or conflicting information, materials he can't match for certain, paperwork he can't use, and jobs that are needed too soon.
 </li><li><b>Whole packs only:</b> every delivery address has to get whole packs or lengths. Measured amounts with decimals are fine, but he won't round a split that doesn't make sense into an order.
-</li><li><b>Unsure emails:</b> if he isn't sure whether an email went, he holds it for checking rather than sending it again.
+</li><li><b>Unsure emails:</b> if he isn't sure whether an email to a merchant went, he holds it for checking rather than sending it again.
+</li><li><b>Unsure customer emails</b> (once he's live): if he can't be sure a delivery email went, he puts an alert on his page for Brendan and Dave, and doesn't send it twice.
+</li><li><b>No email address for the customer</b> (once he's live): no delivery email is sent. An alert on Jeff's page says they need telling by phone. If an email address is added later, he uses it then.
 </li><li><b>The invoice doesn't match the survey:</b> the job is held until the survey is changed to what the customer is having (see "How a job reaches Jeff").
 </li></ul>
 <h2>What to do about Jeff today</h2>
 <ul><li><b>Everyone:</b> order materials the normal way. Jeff is in testing.
 </li><li><b>The lads:</b> from January, keep your Van stock counts and "Running low" taps up to date. That's what Jeff will use.
+</li><li><b>Trades:</b> don't look for a 📦 materials line on your visits yet. Once Jeff is live, read it before each visit and leave the other trades' materials alone.
+</li><li><b>Office:</b> Jeff isn't telling customers about deliveries yet, so don't count on him for it.
+</li><li><b>Brendan:</b> read the previews on Jeff's "Jeff notes" tab.
 </li><li><b>Sophie:</b> match customer payments in Xero as usual. A matched payment is what will count as paid for Jeff.
 </li><li><b>Brendan and Dave, once he's live:</b> press OK on the order you want within 48 hours.
 </li></ul>
@@ -159,7 +211,7 @@
 </li><li><b>Your van's name</b> (Dylan &amp; Jack's van, or Aaron's van).
 </li><li><b>"Friday count · send it by 3pm on Friday"</b> and the date.
 </li><li><b>Who you're counting as:</b> "You're counting as" your name. Dylan and Jack also see that the other "counts on his own phone. Neither of you sees the other's numbers." Then: "Count only what's in the van. Don't count materials waiting at a customer's house for a job."
-</li><li><b>Two tabs: Friday count and Running low.</b>
+</li><li><b>Two tabs: Friday count and Running low.</b> Once Jeff is live there's a third, <b>Deliveries</b>.
 </li><li><b>How far you've got:</b> "so many of so many counted" and a gold bar.
 </li><li><b>YOUR SAFETY KIT</b> (with your first count of the week).
 </li><li><b>The main list,</b> in sections.
@@ -241,10 +293,33 @@
 <p>What happens to a request:</p>
 <ul><li><b>From Monday 4 January 2027</b>, each tap goes to Jeff as one request for one whole pack. While Jeff is in testing nothing is ordered from it.
 </li><li><b>Until Jeff is live,</b> anything running low has to be ordered the normal way. Friday's report lists every open request for the office, and once it's listed the request is closed, so you can ask again the next week if you still need it.
-</li><li><b>Once Jeff is live,</b> a request closes when Jeff records the top-up delivered to your van.
+</li><li><b>Once Jeff is live,</b> a request closes when Jeff records the top-up delivered to your van. The materials line on your calendar visit will show what's "For your van".
 </li><li><b>Urgent?</b> Tell the office as well. Don't wait for Friday's report.
 </li><li>Any taps made before Monday 4 January are cleared on that day, so practice taps don't count.
 </li></ul>
+<h2>Deliveries: checking what turned up (once Jeff is live)</h2>
+<p><b>This tab isn't on your screen yet. It only appears once Jeff is live.</b> Until then there's nothing to check and nothing to tap.</p>
+<p>It's a third tab at the top of the lads' Van stock screen, next to Friday count and Running low. When Jeff has had materials delivered to a job, whichever lad is first on site checks them against the list and says whether it's all there.</p>
+<h3>What to do, step by step</h3>
+<ol><li><b>Open Van stock and tap Deliveries.</b> The number in brackets is how many deliveries still need checking.
+</li><li><b>Find your job.</b> Each delivery has its own box, with the job's address, the day it's due, and every item with how many there should be.
+</li><li><b>Check what's there against the list.</b> Count only what's been delivered to the job, not what's on your van.
+</li><li><b>If it's all there,</b> tap <b>All here</b>. The bar at the bottom says "Only if everything on the list is there". Tap <b>Send: all here</b>.
+</li><li><b>If anything's short,</b> tap <b>Something missing</b>. Under each item that's short, put how many are short with <b>+</b> and <b>−</b>, or type the number. If none of an item came, tap <b>None of it came</b>. Leave the rest at 0. Then tap <b>Send: something missing</b>.
+</li><li><b>Done.</b> You'll see "Sent to Jeff. Thanks", and the box shows a tick with your name, the time, and "all here" or what was missing.
+</li></ol>
+<p>Tapped the wrong one? Tap <b>Cancel</b> before you send.</p>
+<h3>Good to know</h3>
+<ul><li><b>When a delivery shows:</b> from 3 days before it's due.
+</li><li><b>"for the van"</b> under an item means it's stock for the van, not for this job. <b>"to take to"</b> and an address means it's to go to that job.
+</li><li><b>One of you is enough.</b> Once one of you has sent it, the others see who checked it and when, and can't send another for the same list.</li><li><b>One box is one address.</b> If we've two jobs there, their materials are on the same list.
+</li><li><b>Then it moves down to "Checked today".</b> Jeff checks every 15 minutes. Once he's picked your check up, the box goes and one line stays under "Checked today" until the end of the day.</li><li><b>Anything you said was missing stays on the list,</b> marked "Still to come". When it turns up, the same day or later, check it the same way.</li><li><b>Tapped All here by mistake and already sent it?</b> Tell the office. It can't be taken back in the app.
+</li><li><b>What happens next:</b> your check goes to Jeff. What came is recorded as delivered, and what's short is recorded as missing.
+</li><li><b>It's separate from your Friday count.</b> You still count your van every week.
+</li><li>Sending a check doesn't email anyone.
+</li></ul>
+<h3>What the office sees</h3>
+<p>In the office view, "The lads' screen" has the same Deliveries tab, but only to look at. It shows each delivery, the day it's due and what should be there. Once a lad has checked it, it also shows who checked it, when, and either "all here" or exactly what was missing. Once Jeff has picked the check up, it shows as one line under "Checked today", and anything missing stays on the list as "Still to come". If something was missing, Jeff keeps it as an alert. The office can't send a check. This only appears once Jeff is live too.</p>
 <h2>The Friday reminder</h2>
 <ul><li>From Friday 8 January 2027, between 3pm and 6pm on a Friday, anyone who still owes a count or a recount gets one reminder email to their own email.
 </li><li>The subject is "Van stock: count needed today". It says either that your van count isn't in yet, or that a few items you and the other lad counted differently still need counting again, and to open the app, tap Van stock and send it before you finish today. It says it takes about 10 minutes.
@@ -264,7 +339,7 @@
 </li><li>"Nothing counted yet, so everything shows 0."
 </li><li>After that: "Part-used drums and boxes are rounded down", who hasn't sent or didn't count, and which items were counted differently.
 </li></ul>
-</li><li><b>Two tabs: Friday count and Running low</b>, each marked "Lads only · can't edit".
+</li><li><b>Two tabs: Friday count and Running low</b>, each marked "Lads only · can't edit". Once Jeff is live there's a third, <b>Deliveries</b>, which is only to look at as well.
 </li><li><b>SAFETY KIT:</b> each lad's answers for the week: "has everything", "needs" and the kit, or "not answered yet this week".
 </li><li><b>Every item on that van</b>, with what was counted (shown the way the lad tapped it), "That's about" the figure for part-used drums and boxes, and "Last week" where it changed.
 </li><li><b>ANYTHING ELSE ON THE VAN:</b> the items they've got, with <b>Show the list</b> for the rest.
@@ -277,16 +352,25 @@
 </li><li><b>What's in it, for each van:</b>
 <ul><li>"Nobody counted this week", or who didn't count;
 </li><li>anything counted differently, with both answers and the lower number used;
-</li><li>a table of every item: Counted (marked "about" for part-used drums and boxes), Last count, Difference, and "Jeff expected", which shows "not live yet";
+</li><li>a table of every item: Counted (marked "about" for part-used drums and boxes), Last count, Difference, and "Jeff expected" (see "What 'Jeff expected' means" below);
 </li><li>safety kit for each lad: has everything, needs something, or didn't answer;
 </li><li>running low: each item and who asked.
 </li></ul>
-</li><li>At the bottom: "Jeff isn't live yet, so 'Jeff expected' is blank and anything running low needs ordering the normal way."
+</li><li>At the bottom, while Jeff is in test: a note that "Jeff expected (test)" is a trial run, that nothing was ordered from it, and that anything running low needs ordering the normal way.
 </li><li>Once the report has gone, the running-low requests it listed are closed, so the lads can ask again next week.
+</li></ul>
+<h3>What 'Jeff expected' means</h3>
+<p>It's how much of each item Jeff thought was on the van when that week's count came in. Next to what the lads counted, it shows whether the van has more or less on it than Jeff thought.</p>
+<ul><li><b>While Jeff is in test</b> it says "Jeff expected (test)". It's a trial run, so nothing is ordered from it. Once he's live it just says "Jeff expected".
+</li><li><b>The first report (Friday 8 January 2027) has no Jeff figures.</b> The first count is his starting point. His figures start with the week ending Friday 15 January 2027.
+</li><li><b>A dash</b> means there's no Jeff figure for that item.
+</li><li><b>If Jeff hasn't taken the week's count in by 6pm,</b> the report still comes out, and his figures are filled in later. A new count can take up to half an hour to reach him.
+</li><li><b>If Jeff's figures can't be read at all,</b> the report still comes out without them.
 </li></ul>
 <h2>What goes to Jeff from Van stock</h2>
 <ul><li><b>Counts:</b> once a van's count is final, every item counted on that van goes to Jeff once, changed into Jeff's units: drums in metres, boxed items as single items (cable clips and long socket screws in boxes), and 40 mm bends in packs of 5 (the lads count single bends). Part-used figures are marked as rough. It never changes figures already sent.
 </li><li><b>Running low:</b> each tap goes to Jeff as one request for one whole pack.
+</li><li><b>Delivery checks</b> (only once Jeff is live): each check a lad sends from the Deliveries tab goes to Jeff once.
 </li><li><b>No emails:</b> passing figures to Jeff sends no emails.
 </li><li>If Jeff's sheet isn't laid out the way Van stock expects, it stops passing figures and logs an error rather than write anything wrong.
 </li></ul>
@@ -307,11 +391,22 @@
 </li><li><b>"Your count for this week is already in. Thanks."</b>: you've already sent this week's count.
 </li><li><b>"That is not on your van list."</b> or <b>"That didn't go. Try again."</b> (Running low): try again, or tell the office.
 </li><li><b>"Only the lads count the vans."</b>: the office can't send counts.
+</li><li><b>On the Deliveries tab</b> (only once Jeff is live):
+<ul><li><b>"No signal, so it was not sent. Check your connection and try again."</b>: what you tapped is still there. Send it again when you have signal.
+</li><li><b>"You already checked this delivery at"</b> a time: it went through the first time. Nothing more to do.
+</li><li><b>"Dylan already checked this delivery at"</b> a time (or another name): it's been done. Nothing more to do.
+</li><li><b>"That didn't go through to Jeff."</b> or <b>"Jeff's delivery list couldn't be opened just now."</b>: try again in a minute.
+</li><li><b>"That delivery isn't on Jeff's list any more. It may have been checked already."</b>: Jeff has most likely picked up a check already. Look at the list again.
+</li><li><b>An item is "on here for two vans"</b> or <b>"coming in more than one lot"</b>: if it's short, don't send the check. Ring the office.</li><li><b>"The list for this delivery has just changed"</b>: something was added since you opened it. Look through it again, then send.
+</li><li><b>"No deliveries to check at the moment."</b>: nothing is due in the next 3 days or waiting to be checked.
+</li></ul>
 </li><li><b>You missed Friday:</b> a count on Saturday or Sunday goes in the next week. That week's report shows you didn't count.
 </li></ul>
 <h2>Questions about Jeff</h2>
 <p><b>Is Jeff ordering materials yet?</b></p>
 <p>No. Jeff is in testing and sends nothing to any merchant. Order materials the normal way.</p>
+<p><b>Does Jeff tell trades or customers about deliveries yet?</b></p>
+<p>No. He only writes previews on the "Jeff notes" tab in his own sheet, which Brendan reads. No visit is changed and no customer is emailed until he's live.</p>
 <p><b>When will Jeff be live?</b></p>
 <p>That isn't in this guide. Ask Brendan or Dave.</p>
 <p><b>Who can say yes to an order?</b></p>
@@ -336,6 +431,18 @@
 <p>It records that what was still needed was bought another way. It doesn't make up stock or a payment.</p>
 <p><b>What does "TEST: would be sent to" mean?</b></p>
 <p>Jeff is in test. That's what he would have sent to a merchant. Nothing was actually sent.</p>
+<p><b>What will the 📦 line on my visit be for?</b></p>
+<p>Once Jeff is live, it tells you which materials on the job are yours, what's still coming and what's for your van. Leave everything else on site for the other trades.</p>
+<p><b>Will I be told when my materials line changes?</b></p>
+<p>No. There's no email and no new invite. Open the visit again to see the latest line.</p>
+<p><b>Why does my line list another trade's materials?</b></p>
+<p>If one booking covers two trades, they share one line.</p>
+<p><b>What will the customer be told about a delivery?</b></p>
+<p>Once Jeff is live, they get one email covering all their delivery days. It asks for someone to be in, and to reply if a day doesn't suit. If a day changes they get a "Change of date" email that replaces the earlier one. If a day is added they get "Another delivery for your kitchen".</p>
+<p><b>What if we don't have the customer's email address?</b></p>
+<p>No email is sent. An alert on Jeff's page says they need telling by phone. If an email address is added later, he uses it then.</p>
+<p><b>Could a customer get the same delivery email twice?</b></p>
+<p>No. If Jeff can't be sure an email went, he puts an alert on his page for Brendan and Dave, and doesn't send it again. The customer only gets a new email when their delivery days change.</p>
 <p><b>Why is there a red number on the Jeff tile?</b></p>
 <p>Things are waiting in Jeff: orders to OK, payments, alerts or questions to confirm.</p>
 <p><b>Why is the Jeff tile showing "!"?</b></p>
@@ -384,6 +491,16 @@
 <p><b>Does Van stock order anything?</b></p>
 <p>No. It never orders or moves money. It passes the figures and running-low taps to Jeff, and Jeff is still in testing.</p>
 <p><b>Why is "Jeff expected" blank in the report?</b></p>
-<p>Jeff isn't live yet.</p>
+<p>A dash means there's no Jeff figure for that item. The first report has none at all, because the first count is his starting point. His figures start with the week ending Friday 15 January 2027.</p>
+<p><b>What does "Jeff expected (test)" mean?</b></p>
+<p>Jeff is in test, so the figure is a trial run. Nothing is ordered from it.</p>
+<p><b>Where's the Deliveries tab?</b></p>
+<p>It isn't there yet. It only appears once Jeff is live.</p>
+<p><b>Some of the delivery is missing. What do I tap?</b></p>
+<p>Once Jeff is live: open Van stock, tap Deliveries, find the job and tap Something missing. Put how many are short of each item, or tap None of it came, then tap Send: something missing.</p>
+<p><b>Dylan already checked the delivery. Do I need to?</b></p>
+<p>No. One of you is enough. The screen shows who checked it and when. If something was missing and it turns up later, whoever is there can check that in.</p>
+<p><b>Can the office send a delivery check?</b></p>
+<p>No. The office can see the checks, but only the lads can send them.</p>
 
 </body></html>
