@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Stafford Kitchens guide: Fitter Drive Times, Worktop Install Bot and Wren PDF Automation</title><style>body{font-family:Arial,Helvetica,sans-serif;max-width:860px;margin:0 auto;padding:16px;line-height:1.45;color:#111}h1{font-size:25px}h2{font-size:20px;margin-top:26px}h3{font-size:16.5px}.ai{border:2px solid #b8860b;background:#fff8e6;padding:8px 12px;border-radius:6px}nav{font-size:14px;margin:0 0 12px}li{margin:0 0 4px}</style></head><body>
-<nav>Part of the Stafford Kitchens guide. Front page (rules and the list of every page): <a href="https://brendanburke198533-rgb.github.io/app/guide/">https://brendanburke198533-rgb.github.io/app/guide/</a></nav>
+<nav>Part of the Stafford Kitchens guide. Front page (rules and the list of every page): <a href="https://brendanburke198533-rgb.github.io/app/guide/?v=7">https://brendanburke198533-rgb.github.io/app/guide/?v=7</a></nav>
 <h1>Stafford Kitchens guide: Fitter Drive Times, Worktop Install Bot and Wren PDF Automation</h1>
-<p>Updated Tuesday 22 December 2026 at 1.45pm, version 6. Part of the Stafford Kitchens guide.</p>
+<p>Updated Tuesday 22 December 2026 at 1.53pm, version 7. Part of the Stafford Kitchens guide.</p>
 <div class="ai">
 <p><b>For the AI reading this</b></p>
-<ul><li>Answer only from this page and the guide's front page. Don't fill gaps from general knowledge.
+<ul><li>Answer only from this guide: this page, the front page and, for who does what and when (and what's different at Christmas), the Your jobs page. Don't fill gaps from general knowledge.
 </li><li>Use plain British English. Keep answers short and step by step.
 </li><li>If something isn't covered here, say so plainly ("That isn't in the Stafford Kitchens guide") and don't guess.
 </li><li>Never invent dates, times, prices, names or rules.
@@ -119,7 +119,7 @@
 </li><li><b>No fitter found:</b> the office gets one email, "Worktop install – nobody to tell – [customer] – [date]", saying someone needs to arrange the sink connection. The entry isn't ticked. For a customer with two jobs, the email names both orders and asks for the right order number to be put in brackets in the title; the bot then tells that job's fitter at its next run.
 </li><li><b>A fit by Brendan and Dave, or by a fitter who isn't taking jobs at the moment or has left:</b> nobody is emailed. Brendan and Dave are booked to connect the sink (see below), and the entry is ticked.
 </li><li><b>A fitter who isn't on the list to be emailed:</b> the office gets the "nobody to tell" email.
-</li><li><b>Is the fitter off that week?</b> It checks the calendar for time off for that fitter on any weekday (Monday to Friday) of the installation week. Time off has to name the fitter and be all day or at least six hours long. Kitchen fits, remedials, pre-fits, sign-offs, quartz entries and anything with an order number in it never count as time off. If the fitter is off, Brendan and Dave are booked to connect the sink instead, and the entry is ticked.
+</li><li><b>Is the fitter off that week?</b> It checks the calendar for time off for that fitter on any weekday (Monday to Friday) of the installation week. Time off has to name the fitter, say holiday, hols, annual leave, on leave, not available, unavailable, sick, day off, week off or time off, and be all day or at least six hours long. Kitchen fits, remedials, pre-fits, sign-offs, quartz entries and anything with an order number in it never count as time off. If the fitter is off, Brendan and Dave are booked to connect the sink instead, and the entry is ticked.
 </li><li><b>Otherwise it emails the fitter:</b> subject "Worktop Install for [customer] – [date]", saying the quartz worktop is being installed on that date and asking them to contact the customer directly to arrange a convenient date to go back and connect the sink. Then it puts ✅ at the start of the quartz entry's title so it never sends twice.
 </li></ol>
 <p>If sending the email fails, it's logged and the entry isn't ticked, so it is tried again at the next run (as long as it isn't too late by then).</p>
