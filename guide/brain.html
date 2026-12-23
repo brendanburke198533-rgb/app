@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Stafford Kitchens guide: The Brain and the Brain Pipeline</title><style>body{font-family:Arial,Helvetica,sans-serif;max-width:860px;margin:0 auto;padding:16px;line-height:1.45;color:#111}h1{font-size:25px}h2{font-size:20px;margin-top:26px}h3{font-size:16.5px}.ai{border:2px solid #b8860b;background:#fff8e6;padding:8px 12px;border-radius:6px}nav{font-size:14px;margin:0 0 12px}li{margin:0 0 4px}</style></head><body>
-<nav>Part of the Stafford Kitchens guide. Front page (rules and the list of every page): <a href="https://brendanburke198533-rgb.github.io/app/guide/?v=14">https://brendanburke198533-rgb.github.io/app/guide/?v=14</a></nav>
+<nav>Part of the Stafford Kitchens guide. Front page (rules and the list of every page): <a href="https://brendanburke198533-rgb.github.io/app/guide/?v=15">https://brendanburke198533-rgb.github.io/app/guide/?v=15</a></nav>
 <h1>Stafford Kitchens guide: The Brain and the Brain Pipeline</h1>
-<p>Updated Tuesday 22 December 2026 at 9.45pm, version 14. Part of the Stafford Kitchens guide.</p>
+<p>Updated Wednesday 23 December 2026 at 12.34am, version 15. Part of the Stafford Kitchens guide.</p>
 <div class="ai">
 <p><b>For the AI reading this</b></p>
 <ul><li>Answer only from this guide: this page, the front page and, for who does what and when (and what's different at Christmas), the Your jobs page. Don't fill gaps from general knowledge.
@@ -23,12 +23,13 @@
 <h2>Who can see and change the Brain</h2>
 <ul><li><b>In the app:</b> the Brain tile opens for Brendan, Dave, Hannah, Jenna and Sophie. It never opens for the lads (Dylan, Jack and Aaron), because it holds customers' addresses and phone numbers. Fitters and outside trades don't have the app.
 </li><li><b>Who can change it:</b> everyone who can open the tile can change a cell or tick a box.
-</li><li><b>The bots:</b> the Brain Pipeline adds, changes and moves rows every hour. Helen also writes the fitter's name when she gives a fit to a fitter.
+</li><li><b>The bots:</b> the Brain Pipeline adds, changes and moves rows every hour. Helen also writes the fitter's name when she gives a fit to a fitter. The app itself only ever ticks one thing: Prefit invoiced.
 </li></ul>
 <h2>How a job row fills up over time</h2>
 <ol><li>Wren email the pre-fit pack. At the next hourly run, Data Extractor adds a row: fit date, customer, order number, address, postcode, phone, fit value and rip-out. Every tick starts empty.
 </li><li>Allocated Fitter fills in the fitter once the kitchen fit in the calendar has one.
 </li><li>After the pre-fit visit, the office's "Estimate" email arrives and Prefit writes Completed in the pre-fit column.
+</li><li>Once the pre-fit invoice has been emailed to Wren, the app ticks Prefit invoiced. Sophie ticks Prefit uploaded by hand.
 </li><li>If the customer wants no extra work, No Subs puts NO in the supplementary works column.
 </li><li>When the quote goes to the customer, the Xero / QuickBooks Bot ticks Estimate sent.
 </li><li>When the deposit is paid, Deposit Colour ticks Deposit received and puts YES in supplementary works.
@@ -59,7 +60,13 @@
 <h3>PREFIT VISIT</h3>
 <p>Says <b>Completed</b> once the pre-fit visit is done. Prefit writes it when the office's "Estimate" email for the job arrives (the survey app sends it when the survey is sent, including "No subs"). Until then it is blank. If someone types Completed by hand, Prefit treats the pre-fit as done and marks its calendar entry completed and purple.</p>
 <h3>PREFIT UPLOADED and PREFIT INVOICED</h3>
-<p>Tick boxes for the pre-fit paperwork. No bot puts these ticks on the Brain today: the Xero / QuickBooks Bot works them out from Wren's invoices, but only as a preview that isn't written to the Brain. None of the Brain bots go by them.</p>
+<p>Tick boxes for the pre-fit paperwork.</p>
+<ul><li><b>PREFIT INVOICED</b> is ticked by the app, by itself. Every 10 minutes it looks for a pre-fit invoice that's been emailed from the office email to Wren's pre-fit payments address, finds the job by the order number on the invoice, and ticks it. It works for an invoice made by hand too. Approving the invoice in Xero isn't enough: it has to have been emailed.
+</li><li><b>It never unticks one.</b> If someone takes the tick off by hand, it stays off. If the invoice went to Wren another way, tick it by hand.
+</li><li><b>If it's already ticked,</b> the survey app doesn't make a draft pre-fit invoice for that job.
+</li><li><b>PREFIT UPLOADED</b> is ticked by hand. Sophie ticks it once she's uploaded the pre-fit on the iPad. No bot can see that.
+</li></ul>
+<p>None of the Brain bots go by these two.</p>
 <h3>SUPPLEMENTARY WORKS</h3>
 <p>Says whether the customer is having extra work from us (the "subs"): YES, NO or blank.</p>
 <ul><li><b>YES</b> means they're having the work: a deposit has been paid. Deposit Colour writes YES when the kitchen fit carries the "deposit paid" line, and the supplementary works rule writes YES whenever Deposit received is ticked.
@@ -335,7 +342,7 @@
 <p>It never looks at the bank, never collects deposits and never emails customers. Its decisions come only from the ticks on the Brain and the wording on the calendar entries. If the Brain already says YES, it doesn't add a missing deposit tick from the paid line (the supplementary works rule only adds it when the cell is blank).</p>
 <h2>Part 5: Prefit</h2>
 <h3>What Prefit does</h3>
-<p>Prefit makes sure no pre-fit gets missed. For every new job it puts a pre-fit entry in the calendar with the customer's details and Wren's pack, emails the office to contact the customer within 48 hours, colours each pre-fit by how soon the fit is, and turns it purple once it's done.</p>
+<p>Prefit makes sure no pre-fit gets missed. For every new job it puts a pre-fit entry in the calendar with the customer's details and Wren's pack, colours each pre-fit by how soon the fit is, and turns it purple once it's done.</p>
 <h3>The pre-fit parking week</h3>
 <p>Pre-fit entries are parked in a to-do week in December 2026, one day for each area. The day is a parking place, not the date of the visit. Entries stay there until the pre-fit is done.</p>
 <ul><li><b>Stafford:</b> Monday 14 December 2026
@@ -364,7 +371,7 @@
 <p>These colours show how urgent the pre-fit is. They are not the kitchen fit colours from Deposit Colour. The colour goes by the fit date written on the pre-fit entry when it was made.</p>
 <h3>How Prefit works, step by step</h3>
 <p>Each hour it does four things, in this order. Each one catches its own errors, so the next one still gets its turn.</p>
-<ol><li><b>New pre-fit entries and the 48-hour email.</b> For each Brain row with a customer name, a fit date (on or after 8 June 2026), a postcode in one of our areas, and PREFIT VISIT not yet Completed, it checks there isn't already a pre-fit entry for that job, then makes one on the area's day, coloured by urgency. As soon as it makes an entry, it emails the office "48-Hour Contact Deadline -- [customer]": a new pre-fit has been added and the customer needs contacting within 48 hours, with the phone number, order number and fit date. That email goes straight away, not after 48 hours.
+<ol><li><b>New pre-fit entries.</b> For each Brain row with a customer name, a fit date (on or after 8 June 2026), a postcode in one of our areas, and PREFIT VISIT not yet Completed, it checks there isn't already a pre-fit entry for that job, then makes one on the area's day, coloured by urgency. As soon as it makes an entry, it also sends the office an email, "48-Hour Contact Deadline -- [customer]". Nobody has to do anything with it: Brendan and Dave book their own pre-fits in. It goes straight in the Brain Pipeline's folder in Gmail.
 </li><li><b>Colours.</b> It recolours every pre-fit entry in December that isn't done, by urgency.
 </li><li><b>Marking pre-fits done</b> (see "How Prefit knows a pre-fit is done" below).
 </li><li><b>Pack links.</b> It goes back to entries still waiting for their pack (see "The pack link on a pre-fit entry" below).
@@ -428,7 +435,7 @@
 </li></ul>
 <p>The same colour means different things on a kitchen fit and on a pre-fit entry.</p>
 <h2>The emails the Brain Pipeline sends</h2>
-<p>All of these go to the office email, except the getting-ready email, which goes to the customer. The office ones also show in Sophie's Alerts box in the app. "A step went wrong" shows in Brendan's.</p>
+<p>All of these go to the office email, except the getting-ready email, which goes to the customer. What they need shows in Sophie's Alerts box in the app, under Other things ("A step went wrong" is in Dave and Brendan's). Read them there. Once they're on the app, the emails go in the Brain Pipeline's folder, under Bots in the office's Gmail.</p>
 <ul><li><b>"Order Tracker Reset — [customer] removed"</b> (Data Extractor): a reset or cancelled job was taken off the Brain and the calendar.
 </li><li><b>"Order Tracker Reset — nothing deleted for [number] customer(s)"</b> (Data Extractor): a reset for a customer with two jobs; remove the right one by hand.
 </li><li><b>"Install Date Updated — [number] job(s)"</b> (Data Extractor): new Wren dates written on the Brain.
@@ -441,7 +448,7 @@
 </li><li><b>"No-subs customer email — please check it went to [customer]"</b> (No Subs): check the sent mail.
 </li><li><b>"Your kitchen fit starting [date] — getting your home ready"</b> (No Subs, to the customer).
 </li><li><b>"FAO Sophie — fits still yellow 2 weeks before the fit — [date]"</b> (Deposit Colour).
-</li><li><b>"48-Hour Contact Deadline -- [customer]"</b> (Prefit): contact the customer within 48 hours.
+</li><li><b>"48-Hour Contact Deadline -- [customer]"</b> (Prefit): nothing to do. It isn't in the Alerts box, and it goes straight in the folder.
 </li><li><b>"Pre-Fit Pack Missing from Drive -- [customer]"</b> (Prefit).
 </li><li><b>"Pre-fit NOT marked completed — [customer] has [number] jobs"</b> and <b>"Pre-fit event NOT made — [customer] has [number] jobs"</b> (Prefit).
 </li><li><b>"Brain Pipeline — a step went wrong ([date])"</b> (the Pipeline itself, for Brendan, at most once a day).
@@ -453,7 +460,7 @@
 </li><li>It never guesses between a customer's two jobs: it asks the office instead.
 </li></ul>
 <h2>Common problems and how to sort them</h2>
-<ul><li><b>A job is missing from the Brain:</b> check the office email for a "not added" email from Data Extractor. If Wren's pack came in more than an hour ago and there's nothing, add the job by hand or send it to the War Room.
+<ul><li><b>A job is missing from the Brain:</b> look in Sophie's Alerts box, under Other things, for "A Wren pack didn't go on The Brain". If Wren's pack came in more than an hour ago and there's nothing, add the job by hand or send it to the War Room.
 </li><li><b>A fit isn't the colour you expect:</b> check the ticks on the Brain (Estimate sent, Deposit received, supplementary works). The colour follows them at the next hourly run.
 </li><li><b>The fitter on the Brain is wrong:</b> change the kitchen fit in the calendar, not the Brain.
 </li><li><b>A pre-fit hasn't turned purple:</b> make sure the survey has been sent from the survey app, and for a customer with two jobs, that the order number was on the survey.
@@ -483,7 +490,7 @@
 <p><b>Where should I change a fit date, the Brain or the calendar?</b></p>
 <p>On the Brain. Helen moves the calendar fit on her next Monday run.</p>
 <p><b>A new job isn't on the Brain yet.</b></p>
-<p>It's added at the next hourly run after Wren's pre-fit pack arrives. If it's been longer, check the office email for a "Pre-Fit Pack — … not added" email. If there's nothing, send it to the War Room.</p>
+<p>It's added at the next hourly run after Wren's pre-fit pack arrives. If it's been longer, look in Sophie's Alerts box, under Other things, for "A Wren pack didn't go on The Brain". If there's nothing, send it to the War Room.</p>
 <p><b>The customer has a kitchen and a utility room. What's different?</b></p>
 <p>Each is its own job with its own row and order number. The second one is added with no fit date, and the office is asked to type it. Wren's emails that only name the customer (date changes, resets) can't be applied to either job automatically, so the office is told instead. Order numbers in fit titles and estimate subjects let the bots tell the two apart.</p>
 <p><b>I typed a fitter's name on the Brain and it changed back.</b></p>
@@ -515,7 +522,7 @@
 <p><b>We did the pre-fit but it hasn't turned purple.</b></p>
 <p>It turns purple when the survey app's estimate (or No subs) email reaches the office, at the next hourly run. If the survey hasn't been sent, send it. If the customer has two jobs, the survey needs the job's order number. Typing Completed in PREFIT VISIT on the Brain also works. Otherwise, send it to the War Room.</p>
 <p><b>Who books the pre-fit visit with the customer?</b></p>
-<p>The office. Prefit emails the office the "48-Hour Contact Deadline" email; it never contacts the customer or books a time itself.</p>
+<p>Brendan and Dave book their own pre-fits in. Prefit never contacts the customer or books a time itself.</p>
 <p><b>The pre-fit entry says the pack isn't in Drive yet.</b></p>
 <p>Wren's pack is often saved later the same day or the next morning. Prefit adds the link when it arrives. If it's still missing after 48 hours, the office gets a "Pre-Fit Pack Missing from Drive" email.</p>
 <p><b>Wren reset the job. What happens to the calendar?</b></p>
@@ -526,8 +533,12 @@
 <p>Old Jobs is a separate Google Sheet; it isn't in the app. A job doesn't come back by itself. If one needs to, a person moves it.</p>
 <p><b>Why does a date on Old Jobs show the day before at 11pm?</b></p>
 <p>A time-zone setting on Old Jobs shows some older (mostly summer) dates that way. The real fit date is the next day.</p>
+<p><b>Who ticks PREFIT INVOICED?</b></p>
+<p>The app, by itself, within about 10 minutes of the invoice being emailed to Wren from the office email. It never unticks one.</p>
+<p><b>Who ticks PREFIT UPLOADED?</b></p>
+<p>Sophie, by hand, once she's uploaded the pre-fit on the iPad.</p>
 <p><b>Who gets the Brain Pipeline's emails?</b></p>
-<p>The office email, for Jenna, Hannah or Sophie. The error email is for Brendan. The only email to a customer is No Subs's getting-ready email.</p>
+<p>They go to the office email. What they need shows in Sophie's Alerts box in the app, and the error one in Dave and Brendan's. The only email to a customer is No Subs's getting-ready email.</p>
 <p><b>What does "SKIPPED" mean in the Pipeline's run log?</b></p>
 <p>The run had already gone past four minutes, so that part wasn't started. It runs at the next hourly run.</p>
 <p><b>Why does each of the six small bots show the same efficiency rating?</b></p>

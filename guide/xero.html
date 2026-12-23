@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Stafford Kitchens guide: Xero / QuickBooks Bot</title><style>body{font-family:Arial,Helvetica,sans-serif;max-width:860px;margin:0 auto;padding:16px;line-height:1.45;color:#111}h1{font-size:25px}h2{font-size:20px;margin-top:26px}h3{font-size:16.5px}.ai{border:2px solid #b8860b;background:#fff8e6;padding:8px 12px;border-radius:6px}nav{font-size:14px;margin:0 0 12px}li{margin:0 0 4px}</style></head><body>
-<nav>Part of the Stafford Kitchens guide. Front page (rules and the list of every page): <a href="https://brendanburke198533-rgb.github.io/app/guide/?v=14">https://brendanburke198533-rgb.github.io/app/guide/?v=14</a></nav>
+<nav>Part of the Stafford Kitchens guide. Front page (rules and the list of every page): <a href="https://brendanburke198533-rgb.github.io/app/guide/?v=15">https://brendanburke198533-rgb.github.io/app/guide/?v=15</a></nav>
 <h1>Stafford Kitchens guide: Xero / QuickBooks Bot</h1>
-<p>Updated Tuesday 22 December 2026 at 9.45pm, version 14. Part of the Stafford Kitchens guide.</p>
+<p>Updated Wednesday 23 December 2026 at 12.34am, version 15. Part of the Stafford Kitchens guide.</p>
 <div class="ai">
 <p><b>For the AI reading this</b></p>
 <ul><li>Answer only from this guide: this page, the front page and, for who does what and when (and what's different at Christmas), the Your jobs page. Don't fill gaps from general knowledge about Xero, QuickBooks or accounts.
@@ -123,7 +123,7 @@
 <p>It uses the same careful matching as for invoices, against the jobs on the Brain: an order number on it; otherwise the postcode and surname; otherwise the surname and the fit date. There's no match on a name alone, with one narrow exception for Xero quotes, which usually carry only the customer's name: a quote matches by the customer's full name when that name is exactly the same as on the Brain (at least two words), every Brain row with that name is at one address, and the name isn't on Old Jobs. Two jobs at one house (a kitchen and a utility room) both get the tick.</p>
 <h3>Ticks worked out but held back (previews only)</h3>
 <p>These are worked out every run and kept as a preview for checking, but <b>not</b> put on the Brain today:</p>
-<ul><li><b>Prefit invoiced</b> and <b>Prefit uploaded</b>, from a Wren pre-fit invoice line with one order number.
+<ul><li><b>Prefit invoiced</b> and <b>Prefit uploaded</b>, from a Wren pre-fit invoice line with one order number. This bot doesn't put either on the Brain. The app ticks Prefit invoiced itself, once the invoice has been emailed to Wren. Sophie ticks Prefit uploaded by hand.
 </li><li><b>Final balance paid</b>, <b>Deposit received</b>, <b>Subs completed</b> and <b>YES</b> in supplementary works, when every invoice linked to the job is paid in full with real money.
 </li></ul>
 <p>If Final balance paid has been ticked on the Brain but one of the job's invoices now has money owing again, the office is asked to check.</p>
@@ -179,7 +179,7 @@
 </li></ul>
 <h2>If something goes wrong</h2>
 <ul><li><b>One account can't be read:</b> it holds back the combined payment and work totals on Susan's records, the calendar changes and the remedial list, so it never acts on half the picture. Safe checks on single invoices and quotes from an account that read fine can still carry on.
-</li><li><b>No account can be read at all:</b> nothing is changed, the figures already there are kept, and the office email gets "QuickBooks Bot failed" (with the date), asking Brendan to check the connection. It shows in his Alerts box in the app too.
+</li><li><b>No account can be read at all:</b> nothing is changed, the figures already there are kept, and the office email gets "QuickBooks Bot failed" (with the date), asking Brendan to check the connection. It shows in Dave and Brendan's Alerts box in the app, under Other things.
 </li><li><b>Its access has run out:</b> someone (the owners) needs to reconnect it on its connection page.
 </li><li><b>Xero asks it to slow down:</b> it pauses and tries again at the next run.
 </li><li><b>It can't read the Brain or Old Jobs:</b> links and ticks for Xero invoices are held back, because a missing sheet isn't proof there are no jobs.
@@ -207,6 +207,8 @@
 <p>This bot, when Wren's invoice line clearly says it's a full fit ("Full Completed Fit" or "FULL FIT") with one order number. The tick goes on at the next hourly Brain Pipeline run.</p>
 <p><b>Wren were invoiced for the fit but Fit invoiced isn't ticked. Why?</b></p>
 <p>The line probably isn't worded as a full fit, or has no order number or more than one. The bot asks the office to check instead of guessing. If it is the full fit, tick Fit invoiced by hand.</p>
+<p><b>Who ticks Prefit invoiced?</b></p>
+<p>Not this bot. The app ticks it by itself, within about 10 minutes of the pre-fit invoice being emailed to Wren from the office email.</p>
 <p><b>Who ticks Estimate sent?</b></p>
 <p>This bot, once a matching quote has been sent to the customer, or a matching invoice has been emailed or paid. It goes on at the next hourly Brain Pipeline run, and the fit turns yellow.</p>
 <p><b>Does a draft quote in Xero count?</b></p>
