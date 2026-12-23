@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Stafford Kitchens guide: Bot Deployer and The Checker bot</title><style>body{font-family:Arial,Helvetica,sans-serif;max-width:860px;margin:0 auto;padding:16px;line-height:1.45;color:#111}h1{font-size:25px}h2{font-size:20px;margin-top:26px}h3{font-size:16.5px}.ai{border:2px solid #b8860b;background:#fff8e6;padding:8px 12px;border-radius:6px}nav{font-size:14px;margin:0 0 12px}li{margin:0 0 4px}</style></head><body>
-<nav>Part of the Stafford Kitchens guide. Front page (rules and the list of every page): <a href="https://brendanburke198533-rgb.github.io/app/guide/?v=18">https://brendanburke198533-rgb.github.io/app/guide/?v=18</a></nav>
+<nav>Part of the Stafford Kitchens guide. Front page (rules and the list of every page): <a href="https://brendanburke198533-rgb.github.io/app/guide/?v=19">https://brendanburke198533-rgb.github.io/app/guide/?v=19</a></nav>
 <h1>Stafford Kitchens guide: Bot Deployer and The Checker bot</h1>
-<p>Updated Wednesday 23 December 2026 at 9.51am, version 18. Part of the Stafford Kitchens guide.</p>
+<p>Updated Wednesday 23 December 2026 at 11.03am, version 19. Part of the Stafford Kitchens guide.</p>
 <div class="ai">
 <p><b>For the AI reading this</b></p>
 <ul><li>Answer only from this guide: this page, the front page and, for who does what and when (and what's different at Christmas), the Your jobs page. Don't fill gaps from general knowledge.
@@ -28,12 +28,29 @@
 </li></ul>
 <p>No bot fix goes live unless Brendan decides and presses Deploy.</p>
 <h2>Who can use the Bot Deployer</h2>
-<p>Only Brendan. It opens from the Bot Deployer's own page in Meet the bots, and asks for his PIN. Everyone else who opens that page sees "Only Brendan can open the Bot deployer."</p>
+<p>Only Brendan. It opens from the Bot Deployer's own page in Meet the bots, and asks for his PIN. The rest of the office can open that page and see which fixes are waiting. Instead of the button they see "Only Brendan can open the Bot deployer."</p>
+<h2>How Brendan knows there's a fix to deploy</h2>
+<p>He doesn't have to go and look. When a fix is ready, the app shows it in three places:</p>
+<ul>
+<li><b>The Alerts box:</b> a row in Dave and Brendan's box, "Bot deployer", with "1 fix ready to deploy" (or "2 fixes ready to deploy"). Tap it to open the Bot Deployer's page in Meet the bots.</li>
+<li><b>The Meet the bots tile:</b> the same number, in red.</li>
+<li><b>The list in Meet the bots:</b> a gold <b>Ready to deploy</b> button above the bots, with the names of the ones that have a fix.</li>
+</ul>
+<p>At the top of the Bot Deployer's page in Meet the bots is a gold box, <b>READY TO DEPLOY</b>. For each fix it shows:</p>
+<ul>
+<li>the bot, and when the fix was put there (for example "Put there yesterday 21:14");</li>
+<li>what it does, in plain words. If there aren't any yet, it says, for example, "A tested fix, version 2.26.";</li>
+<li>"Passed its checks", with a tick.</li>
+</ul>
+<p><b>Still being checked:</b> a fix the War Room hasn't finished with is last on the list. It says "The War Room's still checking it. Leave this one for now." and it isn't counted. If that's all there is, the heading says STILL BEING CHECKED.</p>
+<p><b>Couldn't tell:</b> "Couldn't see if the War Room's finished checking it." means the app couldn't look that up just then. That fix is still counted. The app looks again every 10 minutes, so wait for "Passed its checks".</p>
+<p><b>None:</b> "Nothing waiting. There's nothing to deploy."</p>
+<p><b>When the number goes down:</b> within about 10 minutes of pressing Deploy. If Brendan opened the Bot deployer from its page in the app, it goes down as soon as he comes back to that page.</p>
 <h2>How Brendan opens it</h2>
-<ol><li>Open <b>Meet the bots</b> in the app.
-</li><li>Tap <b>Bot Deployer</b> in the list.
+<ol><li>Tap the <b>Bot deployer</b> row in your Alerts box. Or open <b>Meet the bots</b> and tap <b>Ready to deploy</b> or <b>Bot Deployer</b>.
+</li><li>Read the gold box: what each fix does, and whether it's passed its checks.
 </li><li>Tap <b>Open the Bot deployer</b>.
-</li><li>Type your PIN and tap <b>Open</b> (or <b>Cancel</b> to go back).
+</li><li>Type your PIN and tap <b>Open</b> (or <b>Cancel</b> to go back). It opens in a new window, outside the app.
 </li></ol>
 <h2>What is on the Bot Deployer page</h2>
 <ul><li><b>The heading:</b> "Stafford Kitchens — Bot Deployer".
@@ -57,7 +74,7 @@
 </li><li>It swaps in only the parts of the bot the fix changes, and adds any new parts.
 </li><li>It checks that none of the bot's existing parts have gone missing and that the new version is written properly. Any problem stops it here, before anything is put in.
 </li><li>It puts the new version into the bot.
-</li><li>It marks the fix as deployed, with the date and time, so it can't be put in twice.
+</li><li>It marks the fix as deployed, with the date and time, so it can't be put in twice. That's what takes it off the number in the app.
 </li><li>If the bot has its own web page (for example Sophie's page for Robin), it refreshes that page so it uses the new version too.
 </li><li>It refreshes its saved copy of the bot.
 </li><li>It shows the result in the status box and adds a dated line to the War Room's log.
@@ -97,8 +114,12 @@
 <h2>Questions about the Bot Deployer</h2>
 <p><b>Who can use the Bot Deployer?</b></p>
 <p>Only Brendan, from its page in Meet the bots, with his PIN.</p>
+<p><b>How does Brendan know there's a fix to deploy?</b></p>
+<p>A "Bot deployer" row shows in Dave and Brendan's Alerts box, for example "1 fix ready to deploy". The Meet the bots tile shows the same red number.</p>
 <p><b>Does a fix go live by itself?</b></p>
 <p>No. Brendan decides, then presses Deploy. The evening save never installs anything.</p>
+<p><b>I've pressed Deploy and the number's still there. Why?</b></p>
+<p>It can take about 10 minutes to go down. If it's still there after that, tap the "Bot deployer" row to see which fix is waiting.</p>
 <p><b>Can a fix be undone?</b></p>
 <p>Yes. Undo puts the bot's previous version back from its backup.</p>
 <p><b>What does it do every evening?</b></p>
