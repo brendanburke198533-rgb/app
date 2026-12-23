@@ -1,0 +1,13 @@
+{
+  "name": "Stafford Kitchens",
+  "short_name": "Stafford Kitchens",
+  "description": "Stafford Kitchens team app.",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090b0e",
+  "theme_color": "#090b0e",
+  "icons": [
+    { "src": "icon-192-v2.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512-v2.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -10,6 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Stafford Kitchens">
 <link rel="manifest" href="manifest.webmanifest" id="sk-manifest">
+<script>/* iPhone, in Safari (23/12/2026): its own settings file, which leaves the start address out, so the icon starts from this page's own address, set-up code and all. An iPhone only lets an app buzz if it was added with one. Not when it's opened from an icon: that carries on as it always has. */
+if ((/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && navigator.standalone !== true) document.getElementById('sk-manifest').href = 'manifest-iphone.webmanifest';</script>
 <link rel="icon" type="image/png" href="icon-192-v2.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-v3.png">
 <title>Stafford Kitchens</title>
@@ -99,7 +101,7 @@ a.sk-btn{display:block;text-decoration:none;text-align:center}
   }
   // Hand the whole page over to the app's screens. The few lines added to the top keep it an installable app with our icon.
   function render(html) {
-    var head = (isIOS ? '' : '<link rel="manifest" href="manifest.webmanifest">') +
+    var head = (isIOS ? standalone ? '' : '<link rel="manifest" href="manifest-iphone.webmanifest">' : '<link rel="manifest" href="manifest.webmanifest">') +
       '<link rel="icon" type="image/png" href="icon-192-v2.png"><link rel="apple-touch-icon" href="apple-touch-icon-v3.png">' +
       '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Stafford Kitchens"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">';
     html = html.replace(/<meta name="theme-color"[^>]*>/i, '<meta name="theme-color" content="#090b0e">').replace(/<head>/i, '<head>' + head);
@@ -160,7 +162,7 @@ a.sk-btn{display:block;text-decoration:none;text-align:center}
         // Android and computers: take the code out of the address bar once it is saved. iPhone: leave it there (and put it there), because
         // "Add to Home Screen" remembers the address it was added from and the home-screen app has its own, empty, storage.
         try {
-          if (isIOS) { var mf = document.getElementById('sk-manifest'); if (mf) mf.remove(); if (k && fromLink !== k) history.replaceState(null, '', location.pathname + '?k=' + k); }
+          if (isIOS) { var mf = document.getElementById('sk-manifest'); if (mf && standalone) mf.remove(); if (k && fromLink !== k) history.replaceState(null, '', location.pathname + '?k=' + k); }
           else if (fromLink) history.replaceState(null, '', location.pathname);
         } catch (e) {}
         current = k;
