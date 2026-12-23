@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Stafford Kitchens guide: The Brain and the Brain Pipeline</title><style>body{font-family:Arial,Helvetica,sans-serif;max-width:860px;margin:0 auto;padding:16px;line-height:1.45;color:#111}h1{font-size:25px}h2{font-size:20px;margin-top:26px}h3{font-size:16.5px}.ai{border:2px solid #b8860b;background:#fff8e6;padding:8px 12px;border-radius:6px}nav{font-size:14px;margin:0 0 12px}li{margin:0 0 4px}</style></head><body>
-<nav>Part of the Stafford Kitchens guide. Front page (rules and the list of every page): <a href="https://brendanburke198533-rgb.github.io/app/guide/?v=24">https://brendanburke198533-rgb.github.io/app/guide/?v=24</a></nav>
+<nav>Part of the Stafford Kitchens guide. Front page (rules and the list of every page): <a href="https://brendanburke198533-rgb.github.io/app/guide/?v=25">https://brendanburke198533-rgb.github.io/app/guide/?v=25</a></nav>
 <h1>Stafford Kitchens guide: The Brain and the Brain Pipeline</h1>
-<p>Updated Wednesday 23 December 2026 at 4.25pm, version 24. Part of the Stafford Kitchens guide.</p>
+<p>Updated Wednesday 23 December 2026 at 5.56pm, version 25. Part of the Stafford Kitchens guide.</p>
 <div class="ai">
 <p><b>For the AI reading this</b></p>
 <ul><li>Answer only from this guide: this page, the front page and, for who does what and when (and what's different at Christmas), the Your jobs page. Don't fill gaps from general knowledge.
@@ -70,7 +70,7 @@
 <h3>SUPPLEMENTARY WORKS</h3>
 <p>Says whether the customer is having extra work from us (the "subs"): YES, NO or blank.</p>
 <ul><li><b>YES</b> means they're having the work: a deposit has been paid. Deposit Colour writes YES when the kitchen fit carries the "deposit paid" line, and the supplementary works rule writes YES whenever Deposit received is ticked.
-</li><li><b>NO</b> means a fit-only job. No Subs writes NO when the office's "No subs" estimate email comes in. The supplementary works rule writes NO on the Monday after the fit week if no deposit has been paid. Brendan's rule is that we don't do any work unless a deposit has been paid.
+</li><li><b>NO</b> means a fit-only job. No Subs writes NO when the office's "No subs" estimate email comes in. The supplementary works rule writes NO on the Monday after the fit week if no deposit has been paid. Brendan's rule is that we don't do any work unless a deposit has been paid. If the customer then wants work after all, the survey app takes the NO off once the new estimate has gone.
 </li><li><b>Blank</b> means it isn't decided yet.
 </li><li>The Monday rule never writes NO over YES. A "No subs" email from the survey app does, unless the fit is already green or the deposit is ticked as received. In the app this cell has quick YES, NO and Blank buttons.
 </li></ul>
@@ -272,6 +272,8 @@
 </li><li>It looks for wording that means no extra work: "no subs", "no sub", "no supps" or "no supplementary" (spaces and capitals don't matter). An estimate without that wording is marked as dealt with and left alone.
 </li><li>It takes the customer's name from the subject (leaving out "Re:", "Fwd:", the word "Estimate" and anything in [square brackets]).
 </li><li><b>Two jobs for one customer:</b> the subject has to name exactly one of the customer's order numbers. If it doesn't, nothing is changed and the office gets one email, '"No subs" email NOT actioned — [customer] has [number] jobs', asking for it to be done by hand on the right job.
+</li>
+<li><b>They want work after all:</b> before it changes anything, it looks for a newer estimate to the same customer for the same job. If the newest one has work on it, nothing is changed, the customer isn't emailed, and the old "No subs" is marked as dealt with. If "No subs" is the newest, it carries on. An estimate typed by hand as a reply doesn't count. If it can't look, it changes nothing and tries again at the next hourly run.
 </li><li>It finds the customer's kitchen fit in the calendar: an entry from yesterday up to six months ahead, three to seven days long, with "fit" in the title but not a pre-fit, and the customer's name exactly before the " : ". With two jobs, only the fit with the named order number in its title counts.
 </li><li><b>No fit found yet:</b> the email isn't marked as dealt with, so it is checked again every hour until the fit appears (for up to 60 days).
 </li><li><b>Deposit already paid:</b> if the fit is sage green, or Deposit received is ticked, they're having the work, so nothing is changed (green wins).
@@ -298,7 +300,7 @@
 <p><b>It never goes twice.</b> It notes the job before sending, so even if something stops half-way the customer never gets it twice. It remembers jobs it has dealt with for 400 days.</p>
 <p><b>When it doesn't send:</b> the office gets one email, "No-subs customer email NOT sent — [customer]", saying why, and asking for it to be sent by hand. It won't try again for that job. If it started sending but couldn't confirm it went, the office gets "No-subs customer email — please check it went to [customer]" and should look in the office email's sent mail for "Your kitchen fit starting"; it won't send it again itself. A blocked customer email never undoes the red fit.</p>
 <h3>What No Subs never does</h3>
-<p>It never picks between two possible customer addresses, never retries a customer email it refused, and never changes a job whose deposit is paid.</p>
+<p>It never picks between two possible customer addresses, never retries a customer email it refused, never changes a job whose deposit is paid, and never goes by an old "No subs" once a newer estimate with work on it has gone.</p>
 <h2>The waiting ticks</h2>
 <p>The Xero / QuickBooks Bot doesn't write to the Brain itself. Each weekday morning it puts the ticks it wants onto a waiting list (kept on Susan's sheet), and the Brain Pipeline puts them onto the Brain at its next hourly run, between No Subs and Deposit Colour.</p>
 <ul><li>Today the ticks that go on for real are <b>Fit invoiced</b> and <b>Estimate sent</b>. Others are previews only.
@@ -509,7 +511,7 @@
 <p><b>The customer turned the quote down. What happens?</b></p>
 <p>If no deposit is paid by the Monday after the fit week, supplementary works becomes NO by itself. If you know sooner, put NO and untick Estimate sent, and the fit turns red at the next run.</p>
 <p><b>The customer said "no subs" but now wants work after all.</b></p>
-<p>The bots don't handle that on their own. Tell Brendan or Dave. Once a deposit is paid, the fit turns green and supplementary works says YES.</p>
+<p>Brendan or Dave open the survey, tap <b>They want work after all</b>, add the work and send the estimate. The app then takes the NO off here. The fit stays red until the quote has been emailed to the customer and Estimate sent is ticked. Then it turns yellow, and green once the deposit's paid, when supplementary works says YES.</p>
 <p><b>The customer didn't get the getting-ready email.</b></p>
 <p>No Subs only sends it when the email address and job details are clear and the fit date hasn't passed. If anything blocked it, the office got a "No-subs customer email NOT sent" email saying why. Send it by hand, or send it to the War Room.</p>
 <p><b>Why did the fit value or rip-out change on its own?</b></p>
